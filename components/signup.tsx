@@ -1,0 +1,35 @@
+'use client';
+
+import { authClient } from '@/lib/auth/auth-client';
+import { useCallback } from 'react';
+import { Button } from './ui/button';
+
+export const Signup: React.FC = ({}) => {
+  const onSignUp = useCallback(async () => {
+    const { data, error } = await authClient.signUp.email(
+      {
+        email: 'rita@mail.ru',
+        password: 'Carrotyss2277',
+        name: 'Rita',
+        callbackURL: '/dashboard',
+      },
+      {
+        onRequest: (ctx) => {
+          console.log({ ctx });
+          //show loading
+        },
+        onSuccess: (ctx) => {
+          console.log({ ctx });
+          //redirect to the dashboard or sign in page
+        },
+        onError: (ctx) => {
+          console.log({ ctx });
+        },
+      }
+    );
+
+    console.log({ data, error });
+  }, []);
+
+  return <Button onClick={onSignUp}>signup</Button>;
+};
