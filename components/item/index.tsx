@@ -1,7 +1,7 @@
 import React from 'react';
-import { Card } from './ui/card';
 import { IItem } from '@/lib/db/types';
 import { cn } from '@/lib/utils';
+import { Card } from '../ui';
 
 export const Item: React.FC<IItem> = ({
   amount,

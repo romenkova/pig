@@ -7,14 +7,12 @@ import { MonthSummary } from '@/features/month-summary';
 export default async function Home() {
   return (
     <Container size="sm">
-      <main className="w-full">
-        <div className="w-full space-y-6">
-          <MonthSelector />
-          <MonthSummary />
-          <AddItem />
-          <Items />
-        </div>
-      </main>
+      <div className="space-y-6">
+        <MonthSelector />
+        <MonthSummary />
+        <AddItem />
+        <Items />
+      </div>
     </Container>
   );
 }

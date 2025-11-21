@@ -1,3 +1,4 @@
+'use client';
 import React, { useState } from 'react';
 import { Button, IProps as IButtonProps } from './button';
 import copy from 'copy-to-clipboard';
