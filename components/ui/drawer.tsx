@@ -25,7 +25,7 @@ export const Drawer: React.FC<IProps> = ({
         <>
           <motion.div
             animate={{ opacity: 1 }}
-            className="fixed inset-0 bg-neutral-700/70 -bottom-4"
+            className="fixed inset-0 bg-neutral-700/70 -bottom-10"
             exit={{ opacity: 0 }}
             initial={{ opacity: 0 }}
             style={{ zIndex: 100 }}
@@ -35,7 +35,7 @@ export const Drawer: React.FC<IProps> = ({
             dragDirectionLock
             animate={{ y: 2 }}
             className={cn(
-              'fixed inset-x-0 bottom-0 z-50 max-w-md mx-auto',
+              'fixed inset-x-0 z-50 max-w-md mx-auto -bottom-6',
               'bg-white shadow-2xl px-4 pt-4 rounded-t-[10px] max-h-[80vh] overflow-auto'
             )}
             drag="y"

@@ -5,11 +5,19 @@ import {
   text,
   timestamp,
   boolean,
+  pgEnum,
 } from 'drizzle-orm/pg-core';
 
-export const postsTable = pgTable('posts', {
+export const itemTypeEnum = pgEnum('type', ['income', 'expense']);
+
+export const itemsTable = pgTable('items', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  title: varchar({ length: 255 }).notNull(),
+  name: varchar({ length: 255 }).notNull(),
+  description: varchar({ length: 255 }).default(''),
+  type: itemTypeEnum().default('income'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  month: timestamp().defaultNow().notNull(),
+  amount: integer().default(0),
 });
 
 export const user = pgTable('user', {

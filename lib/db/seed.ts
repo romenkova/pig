@@ -1,14 +1,17 @@
 import 'dotenv/config';
-import { postsTable } from './schema';
 import { db } from './db';
+import { itemsTable } from './schema';
 
 async function main() {
-  const post: typeof postsTable.$inferInsert = {
-    title: 'Test',
+  const income: typeof itemsTable.$inferInsert = {
+    name: 'Test income',
+    description: 'Description',
+    type: 'income',
+    amount: 100,
   };
 
-  await db.insert(postsTable).values(post);
-  console.log('New post created!');
+  await db.insert(itemsTable).values(income);
+  console.log('New income created!');
 
   // const users = await db.select().from(usersTable);
   // console.log('Getting all users from the database: ', users);

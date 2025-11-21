@@ -11,6 +11,7 @@ interface IProps extends THTMLDivProps {
   title?: string;
   className?: string;
   size?: 'sm' | 'base';
+  hasBorder?: boolean;
 }
 
 export const Card: React.FC<IProps> = ({
@@ -18,15 +19,17 @@ export const Card: React.FC<IProps> = ({
   title,
   className,
   size = 'base',
+  hasBorder = true,
 }) => {
   return (
     <div
       className={cn(
         'rounded-xl bg-white border-primary-200 dark:border-primary-500',
         'dark:bg-neutral-800',
-        'text-primary-900 dark:text-primary-200 border',
+        'text-primary-900 dark:text-primary-200',
         size === 'base' && 'p-6',
         size === 'sm' && 'p-4',
+        hasBorder && 'border',
         className
       )}
     >
