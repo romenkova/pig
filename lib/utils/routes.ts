@@ -1,4 +1,9 @@
+export enum SearchParamsKey {
+  new = 'new',
+  id = 'id',
+}
+
 export const routes = {
-  createItem: () => `?new=true`,
-  updateItem: (id: number) => `?id=${id}`,
+  createItem: () => `?${SearchParamsKey.new}=true`,
+  updateItem: (id: number) => `?${SearchParamsKey.id}=${id}`,
 };

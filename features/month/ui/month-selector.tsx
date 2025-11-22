@@ -1,7 +1,8 @@
 'use client';
 
-import { Select } from '@/ui';
 import React from 'react';
+
+import { Select } from '@/ui';
 
 export const MonthSelector: React.FC = () => {
   return (

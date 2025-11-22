@@ -1,6 +1,7 @@
+import React from 'react';
+
 import { Item } from '@/ui/item';
 import { IItem } from '@/lib/db/types';
-import React from 'react';
 
 interface IProps {
   items: IItem[];

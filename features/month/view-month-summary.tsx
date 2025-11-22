@@ -1,7 +1,8 @@
 'use client';
 
-import { Card } from '@/ui';
 import React from 'react';
+
+import { Card } from '@/ui';
 import { MonthSelector } from './ui/month-selector';
 
 export const MonthSummaryView: React.FC = ({}) => {

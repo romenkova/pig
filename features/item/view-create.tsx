@@ -1,19 +1,20 @@
 'use client';
-
-import { CreateItemForm } from './form-create';
-import { Drawer } from '@/ui';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+
+import { SearchParamsKey } from '@/lib/utils';
+import { Drawer } from '@/ui';
+import { CreateItemForm } from './form-create';
 
 export const CreateItemView = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
-  const isCreating = !!searchParams.get('new');
+  const isCreating = !!searchParams.get(SearchParamsKey.new);
 
   const close = () => {
     const params = new URLSearchParams(searchParams.toString());
-    params.delete('new');
+    params.delete(SearchParamsKey.new);
     router.push(`${pathname}?${params.toString()}`);
   };
 
