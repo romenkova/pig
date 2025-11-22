@@ -4,6 +4,8 @@ import { useSession } from '@/lib/auth/auth-client';
 import { Button, Container, Logo } from '@/ui';
 import React from 'react';
 import { HeaderUserNav } from './header-user-nav';
+import { routes } from '@/lib/utils';
+import Link from 'next/link';
 
 export const Header: React.FC = () => {
   const { data, isPending } = useSession();
@@ -15,9 +17,11 @@ export const Header: React.FC = () => {
         <Logo />
         {isAuthenticated && !isPending && <HeaderUserNav />}
         {!isAuthenticated && !isPending && (
-          <Button size="sm" variant="secondary">
-            Sign In
-          </Button>
+          <Link href={routes.sign()}>
+            <Button size="sm" variant="secondary">
+              Sign In
+            </Button>
+          </Link>
         )}
       </Container>
     </div>

@@ -1,6 +1,7 @@
 import { Container } from '@/ui';
 import { routes } from '@/lib/utils';
 import Link from 'next/link';
+import { LogOutButton } from '@/features/user/ui/log-out-button';
 
 export default async function Home() {
   return (
@@ -10,6 +11,7 @@ export default async function Home() {
         <Link className="underline" href={routes.currentMonth()}>
           to current mo
         </Link>
+        <LogOutButton />
       </Container>
     </>
   );
