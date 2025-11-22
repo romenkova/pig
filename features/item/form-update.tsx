@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 
 import { updateItemAction } from './actions/update';
-import { Button, Input } from '@/ui';
+import { Button, Input, toast } from '@/ui';
 import { ItemSelect } from '@/lib/db/types';
 import { DeleteButton } from './ui/delete-button';
 import { deleteItemAction } from './actions/delete';
@@ -25,13 +25,19 @@ export const UpdateItemForm: React.FC<IProps> = ({ close, item }) => {
     formData.set('type', type ?? 'income');
     formData.set('id', item.id.toString());
     const res = await updateItemAction(formData);
-    if (res.ok) close();
+    if (res.ok) {
+      toast.success('Record updated');
+      close();
+    }
   }
 
   async function handleDelete() {
     if (!item?.id) return;
     const res = await deleteItemAction(item.id);
-    if (res?.ok) close();
+    if (res?.ok) {
+      toast.success('Record deleted');
+      close();
+    }
   }
 
   return (

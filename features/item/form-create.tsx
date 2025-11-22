@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 
 import { createItemAction } from './actions/create';
-import { Button, Input } from '@/ui';
+import { Button, Input, toast } from '@/ui';
 import { TypeSelector } from './ui/type-selector';
 import { ItemSelect } from '@/lib/db/types';
 import { useMonthSlug } from '@/hooks';
@@ -17,7 +17,10 @@ export function CreateItemForm({ close }: { close: () => void }) {
     formData.set('type', type ?? 'income');
     formData.set('month', month);
     const res = await createItemAction(formData);
-    if (res.ok) close();
+    if (res.ok) {
+      toast.success('Record created');
+      close();
+    }
   }
 
   return (
