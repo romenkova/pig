@@ -2,12 +2,19 @@ import 'server-only';
 
 import { db } from '../db';
 import { itemsTable } from '../schema';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
+import { getServerUID } from '@/lib/auth/get-server-uid';
 
 export async function updateItem(
   id: number,
   values: typeof itemsTable.$inferInsert
 ) {
-  await db.update(itemsTable).set(values).where(eq(itemsTable.id, id));
+  const userId = await getServerUID();
+
+  await db
+    .update(itemsTable)
+    .set(values)
+    .where(and(eq(itemsTable.id, id), eq(itemsTable.userId, userId)));
+
   return 'ok';
 }

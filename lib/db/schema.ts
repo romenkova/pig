@@ -1,3 +1,4 @@
+import { relations } from 'drizzle-orm';
 import {
   integer,
   pgTable,
@@ -18,6 +19,9 @@ export const itemsTable = pgTable('items', {
   createdAt: timestamp('created_at').defaultNow().notNull(),
   amount: integer().default(0),
   month: varchar({ length: 32 }).notNull(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
 });
 
 export const user = pgTable('user', {
@@ -32,6 +36,10 @@ export const user = pgTable('user', {
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
 });
+
+export const usersRelations = relations(user, ({ many }) => ({
+  posts: many(itemsTable),
+}));
 
 export const session = pgTable('session', {
   id: text('id').primaryKey(),

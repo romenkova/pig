@@ -4,6 +4,7 @@ import { Rubik } from 'next/font/google';
 
 import './globals.css';
 import { Toaster } from '@/ui';
+// import { Signup } from '@/features/signup-test';
 
 const font = Rubik({
   subsets: ['latin', 'cyrillic'],
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: TProps) {
   return (
     <html lang="en">
       <body className={`${font.className} bg-primary-50`}>
+        {/* <Signup /> */}
         <div className="mx-auto p-4 max-w-3xl">{children}</div>
         <Toaster />
       </body>

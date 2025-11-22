@@ -1,8 +1,8 @@
 'use client';
 
-import { authClient } from '@/lib/auth/auth-client';
+import { authClient, useSession } from '@/lib/auth/auth-client';
+import { Button } from '@/ui';
 import { useCallback } from 'react';
-import { Button } from './ui/button';
 
 export const Signup: React.FC = ({}) => {
   const onSignUp = useCallback(async () => {
@@ -30,6 +30,9 @@ export const Signup: React.FC = ({}) => {
 
     console.log({ data, error });
   }, []);
+
+  const { data } = useSession();
+  console.log({ data });
 
   return <Button onClick={onSignUp}>signup</Button>;
 };

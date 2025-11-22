@@ -2,12 +2,17 @@ import 'server-only';
 
 import { db } from '../db';
 import { itemsTable } from '../schema';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
+import { getServerUID } from '@/lib/auth/get-server-uid';
 
 export async function getItem(id: number | null) {
+  const userId = await getServerUID();
   if (!id) return null;
 
-  const posts = await db.select().from(itemsTable).where(eq(itemsTable.id, id));
+  const posts = await db
+    .select()
+    .from(itemsTable)
+    .where(and(eq(itemsTable.userId, userId), eq(itemsTable.id, id)));
 
   return posts[0];
 }
