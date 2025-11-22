@@ -5,16 +5,37 @@ import React from 'react';
 import { Card } from '@/ui';
 import { MonthSelector } from './ui/month-selector';
 import { useMonthSlug } from '@/hooks';
-import { formatSlugToLabel } from '@/lib/utils';
+import { formatCurrency, formatSlugToLabel } from '@/lib/utils';
+import { Summary } from './types';
 
-export const MonthSummaryView: React.FC = ({}) => {
+export const MonthSummaryView: React.FC<Summary> = ({
+  total,
+  daily,
+  diff,
+  daysCount,
+}) => {
   const { month } = useMonthSlug();
 
   return (
     <div className="space-y-10">
       <MonthSelector />
-      <Card className="my-4" title={formatSlugToLabel(month)}>
-        <div>Summary</div>
+      <Card className="my-4 space-y-2" title={formatSlugToLabel(month)}>
+        <div className="flex justify-between">
+          <div>Total income</div>
+          <div>{formatCurrency(total.income)}</div>
+        </div>
+        <div className="flex justify-between">
+          <div>Total expense</div>
+          <div>{formatCurrency(total.expense)}</div>
+        </div>
+        <div className="flex justify-between">
+          <div>Left</div>
+          <div>{formatCurrency(diff)}</div>
+        </div>
+        <div className="flex justify-between">
+          <div>Daily ({daysCount} days)</div>
+          <div>{formatCurrency(daily)}</div>
+        </div>
       </Card>
     </div>
   );

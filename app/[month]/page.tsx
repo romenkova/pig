@@ -20,7 +20,7 @@ export default async function Home({
   return (
     <>
       <Container size="sm">
-        <Month />
+        <Month month={month} />
         <CreateButton />
         <Items month={month} />
       </Container>

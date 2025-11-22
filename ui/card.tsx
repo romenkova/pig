@@ -33,7 +33,7 @@ export const Card: React.FC<IProps> = ({
         className
       )}
     >
-      {title && <div className="text-3xl font-bold mb-4">{title}</div>}
+      {title && <div className="text-2xl font-bold mb-4">{title}</div>}
       <div className="space-y-4 flex flex-col">{children}</div>
     </div>
   );
