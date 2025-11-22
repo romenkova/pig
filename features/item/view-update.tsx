@@ -19,7 +19,7 @@ export const UpdateItemView: React.FC<IProps> = ({ item }) => {
   const close = () => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete('id');
-    router.push(`${pathname}?${params.toString()}`);
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
   return (

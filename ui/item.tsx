@@ -15,6 +15,7 @@ export const Item: React.FC<IItem> = ({
       <div className="flex justify-between w-full items-center">
         <div>
           <Link
+            scroll={false}
             href={routes.updateItem(id)}
             className="font-bold hover:underline"
           >
