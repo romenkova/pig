@@ -1,0 +1,25 @@
+'use client';
+
+import { useSession } from '@/lib/auth/auth-client';
+import { Button, Container, Logo } from '@/ui';
+import React from 'react';
+import { HeaderUserNav } from './header-user-nav';
+
+export const Header: React.FC = () => {
+  const { data, isPending } = useSession();
+  const isAuthenticated = !!data?.session.id;
+
+  return (
+    <div className="w-full py-2 bg-white border-b border-primary-200">
+      <Container className="flex justify-between items-center min-h-9">
+        <Logo />
+        {isAuthenticated && !isPending && <HeaderUserNav />}
+        {!isAuthenticated && !isPending && (
+          <Button size="sm" variant="secondary">
+            Sign In
+          </Button>
+        )}
+      </Container>
+    </div>
+  );
+};

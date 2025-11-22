@@ -28,7 +28,7 @@ export const Tooltip: React.FC<IProps> = ({ children, text }) => {
             animate={{
               opacity: 1,
               translateY: '10px',
-              transition: { delay: 1.5, duration: 0.3 },
+              transition: { delay: 0.5, duration: 0.3 },
             }}
             exit={{
               translateY: '-10px',
