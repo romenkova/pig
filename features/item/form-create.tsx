@@ -1,14 +1,18 @@
 'use client';
 
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
 
 import { createItemAction } from './actions/create';
 import { Button, Input } from '@/ui';
+import { TypeSelector } from './ui/type-selector';
+import { ItemSelect } from '@/lib/db/types';
 
 export function CreateItemForm({ close }: { close: () => void }) {
   const [pending, startTransition] = useTransition();
+  const [type, setType] = useState<ItemSelect['type']>('income');
 
   async function handle(formData: FormData) {
+    formData.set('type', type ?? 'income');
     const res = await createItemAction(formData);
     if (res.ok) close();
   }
@@ -18,6 +22,7 @@ export function CreateItemForm({ close }: { close: () => void }) {
       action={(fd) => startTransition(() => handle(fd))}
       className="space-y-4 pb-4"
     >
+      <TypeSelector onChange={setType} value={type} />
       <Input name="name" label="Name" />
       <Input name="description" label="Description" />
       <Input name="amount" label="Amount" type="number" />

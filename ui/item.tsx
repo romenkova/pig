@@ -1,39 +1,47 @@
 import React from 'react';
-import { IItem } from '@/lib/db/types';
+import { ItemSelect } from '@/lib/db/types';
 import { cn, routes } from '@/lib/utils';
 import Link from 'next/link';
+import { CreditCardIcon } from '@heroicons/react/24/solid';
+import { Card } from './card';
 
-export const Item: React.FC<IItem> = ({
+export const Item: React.FC<ItemSelect> = ({
   amount,
   description,
   id,
   name,
   type,
 }) => {
+  const amountFormatted = new Intl.NumberFormat('ru-RU', {
+    style: 'currency',
+    currency: 'RUB',
+  }).format(amount ?? 0);
+
   return (
-    <div className="flex space-x-4 items-center">
-      <div className="flex justify-between w-full items-center">
-        <div>
-          <Link
-            scroll={false}
-            href={routes.updateItem(id)}
-            className="font-bold hover:underline"
-          >
-            {name}
-          </Link>
-          {description && (
-            <div className="text-sm text-primary-500">{description}</div>
-          )}
+    <Link className="block" scroll={false} href={routes.updateItem(id)}>
+      <Card className="hover:shadow-md/5 transition-shadow">
+        <div className="flex space-x-4 items-center">
+          <div className="bg-primary-100 border  border-primary-200 text-primary-400 aspect-square p-2 flex items-center justify-center rounded-lg">
+            <CreditCardIcon className="size-5" />
+          </div>
+          <div className="flex justify-between w-full items-center">
+            <div>
+              <div className="font-medium">{name}</div>
+              {description && (
+                <div className="text-sm text-primary-500">{description}</div>
+              )}
+            </div>
+            <div
+              className={cn(
+                'font-medium',
+                type === 'expense' ? 'text-red-500' : 'text-emerald-500'
+              )}
+            >
+              {type === 'expense' ? '-' : '+'} {amountFormatted}
+            </div>
+          </div>
         </div>
-        <div
-          className={cn(
-            'font-semibold',
-            type === 'expense' ? 'text-red-500' : 'text-green-500'
-          )}
-        >
-          {type === 'expense' ? '-' : '+'} {amount} $
-        </div>
-      </div>
-    </div>
+      </Card>
+    </Link>
   );
 };

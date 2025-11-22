@@ -1,5 +1,6 @@
 'use server';
 import { createItem } from '@/lib/db/item/create';
+import { ItemUpdate } from '@/lib/db/types';
 import { revalidatePath } from 'next/cache';
 
 export async function createItemAction(formData: FormData) {
@@ -7,9 +8,10 @@ export async function createItemAction(formData: FormData) {
     name: String(formData.get('name')),
     description: String(formData.get('description')),
     amount: Number(formData.get('amount')),
+    type: String(formData.get('type')),
   };
 
-  await createItem(payload);
+  await createItem(payload as ItemUpdate);
   revalidatePath('/');
 
   return { ok: true };

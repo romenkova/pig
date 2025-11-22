@@ -27,8 +27,8 @@ export const Card: React.FC<IProps> = ({
         'rounded-xl bg-white border-primary-200 dark:border-primary-500',
         'dark:bg-neutral-800',
         'text-primary-900 dark:text-primary-200',
-        size === 'base' && 'p-6',
-        size === 'sm' && 'p-4',
+        size === 'base' && 'p-4',
+        size === 'sm' && 'p-2',
         hasBorder && 'border',
         className
       )}

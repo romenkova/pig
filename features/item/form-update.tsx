@@ -1,30 +1,45 @@
 'use client';
 
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
 
 import { updateItemAction } from './actions/update';
 import { Button, Input } from '@/ui';
-import { IItem } from '@/lib/db/types';
+import { ItemSelect } from '@/lib/db/types';
+import { DeleteButton } from './ui/delete-button';
+import { deleteItemAction } from './actions/delete';
+import { TypeSelector } from './ui/type-selector';
 
 interface IProps {
-  item: IItem | null;
+  item: ItemSelect | null;
   close: () => void;
 }
 
 export const UpdateItemForm: React.FC<IProps> = ({ close, item }) => {
-  const [pending, startTransition] = useTransition();
+  const [isSavePending, startSaveTransition] = useTransition();
+  const [isDeletePending, startDeleteTransition] = useTransition();
 
-  async function handle(formData: FormData) {
+  const [type, setType] = useState<ItemSelect['type']>('income');
+
+  async function handleUpdate(formData: FormData) {
     if (!item?.id) return;
-    const res = await updateItemAction(item.id, formData);
+    formData.set('type', type ?? 'income');
+    formData.set('id', item.id.toString());
+    const res = await updateItemAction(formData);
     if (res.ok) close();
+  }
+
+  async function handleDelete() {
+    if (!item?.id) return;
+    const res = await deleteItemAction(item.id);
+    if (res?.ok) close();
   }
 
   return (
     <form
-      action={(fd) => startTransition(() => handle(fd))}
+      action={(fd) => startSaveTransition(() => handleUpdate(fd))}
       className="space-y-4 pb-4"
     >
+      <TypeSelector onChange={setType} value={type} />
       <Input name="name" label="Name" defaultValue={item?.name} />
       <Input
         name="description"
@@ -37,11 +52,15 @@ export const UpdateItemForm: React.FC<IProps> = ({ close, item }) => {
         type="number"
         defaultValue={item?.amount as number}
       />
+      <DeleteButton
+        isLoading={isDeletePending}
+        onClick={() => startDeleteTransition(handleDelete)}
+      />
       <div className="grid grid-cols-2 gap-4">
         <Button type="button" variant="secondary" onClick={close}>
           Cancel
         </Button>
-        <Button type="submit" isLoading={pending}>
+        <Button type="submit" isLoading={isSavePending}>
           Save
         </Button>
       </div>

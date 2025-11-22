@@ -57,16 +57,18 @@ export const Button: React.FC<IProps> = ({
   disabled,
   isLoading,
   Icon,
+  type = 'button',
   ...props
 }) => {
   return (
     <button
       {...props}
+      type={type}
       className={cn(
         sizeClasses[size],
         variantColorsClasses[variant],
         disabled && 'opacity-50 pointer-events-none',
-        'transition-all font-medium relative flex justify-center items-center cursor-pointer',
+        'transition-all relative flex justify-center items-center cursor-pointer',
         className
       )}
       onClick={isLoading ? undefined : onClick}
