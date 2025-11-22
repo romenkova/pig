@@ -1,8 +1,8 @@
 'use client';
 
 import { useTransition } from 'react';
-import { createItemAction } from './edit-item-action';
-import { Button, Input } from '@/components/ui';
+import { updateItemAction } from './actions/update';
+import { Button, Input } from '@/ui';
 import { IItem } from '@/lib/db/types';
 
 interface IProps {
@@ -10,12 +10,12 @@ interface IProps {
   close: () => void;
 }
 
-export const EditItemForm: React.FC<IProps> = ({ close, item }) => {
+export const UpdateItemForm: React.FC<IProps> = ({ close, item }) => {
   const [pending, startTransition] = useTransition();
 
   async function handle(formData: FormData) {
     if (!item?.id) return;
-    const res = await createItemAction(item.id, formData);
+    const res = await updateItemAction(item.id, formData);
     if (res.ok) close();
   }
 

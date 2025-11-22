@@ -1,9 +1,9 @@
 'use server';
 
-import { updateItem } from '@/lib/db/items/update-item';
+import { updateItem } from '@/lib/db/item/update';
 import { revalidatePath } from 'next/cache';
 
-export async function createItemAction(id: number, formData: FormData) {
+export async function updateItemAction(id: number, formData: FormData) {
   const payload = {
     name: String(formData.get('name')),
     description: String(formData.get('description')),

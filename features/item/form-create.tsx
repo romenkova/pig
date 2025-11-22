@@ -1,10 +1,10 @@
 'use client';
 
 import { useTransition } from 'react';
-import { createItemAction } from './create-item-action';
-import { Button, Input } from '@/components/ui';
+import { createItemAction } from './actions/create';
+import { Button, Input } from '@/ui';
 
-export function AddItemForm({ close }: { close: () => void }) {
+export function CreateItemForm({ close }: { close: () => void }) {
   const [pending, startTransition] = useTransition();
 
   async function handle(formData: FormData) {

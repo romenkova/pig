@@ -1,5 +1,5 @@
 'use server';
-import { createItem } from '@/lib/db/items/create-item';
+import { createItem } from '@/lib/db/item/create';
 import { revalidatePath } from 'next/cache';
 
 export async function createItemAction(formData: FormData) {

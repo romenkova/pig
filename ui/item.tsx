@@ -1,6 +1,6 @@
 import React from 'react';
 import { IItem } from '@/lib/db/types';
-import { cn } from '@/lib/utils';
+import { cn, routes } from '@/lib/utils';
 import Link from 'next/link';
 
 export const Item: React.FC<IItem> = ({
@@ -14,7 +14,10 @@ export const Item: React.FC<IItem> = ({
     <div className="flex space-x-4 items-center">
       <div className="flex justify-between w-full items-center">
         <div>
-          <Link href={`?id=${id}`} className="font-bold hover:underline">
+          <Link
+            href={routes.updateItem(id)}
+            className="font-bold hover:underline"
+          >
             {name}
           </Link>
           {description && (

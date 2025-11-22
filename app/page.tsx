@@ -1,28 +1,27 @@
-import { Container } from '@/components/ui/container';
-import { AddItem } from '@/features/add-item';
-import { EditItem } from '@/features/edit-item';
-import { Items } from '@/features/items-list';
-import { MonthSelector } from '@/features/month-selector';
-import { MonthSummary } from '@/features/month-summary';
+import { Container } from '@/ui';
+import { CreateButton } from '@/features/item/ui/create-button';
+
+import { CreateItem } from '@/features/item/entrypoint-create';
+import { EditItem } from '@/features/item/entrypoint-update';
+import { Items } from '@/features/items/entrypoint-items';
+import { Month } from '@/features/month/entrypoint-month';
 
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ [key: string]: string | undefined }>;
+  searchParams: Promise<{ id?: string }>;
 }) {
   const id = (await searchParams).id;
 
   return (
     <>
       <Container size="sm">
-        <div>
-          <MonthSelector />
-          <MonthSummary />
-          <AddItem />
-          <Items />
-        </div>
+        <Month />
+        <CreateButton />
+        <Items />
       </Container>
       <EditItem id={id} />
+      <CreateItem />
     </>
   );
 }
