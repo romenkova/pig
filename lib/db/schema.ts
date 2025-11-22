@@ -16,8 +16,8 @@ export const itemsTable = pgTable('items', {
   description: varchar({ length: 255 }).default(''),
   type: itemTypeEnum().default('income'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
-  month: timestamp().defaultNow().notNull(),
   amount: integer().default(0),
+  month: varchar({ length: 32 }).notNull(),
 });
 
 export const user = pgTable('user', {

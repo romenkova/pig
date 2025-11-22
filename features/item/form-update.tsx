@@ -18,7 +18,7 @@ export const UpdateItemForm: React.FC<IProps> = ({ close, item }) => {
   const [isSavePending, startSaveTransition] = useTransition();
   const [isDeletePending, startDeleteTransition] = useTransition();
 
-  const [type, setType] = useState<ItemSelect['type']>('income');
+  const [type, setType] = useState<ItemSelect['type']>(item?.type ?? 'income');
 
   async function handleUpdate(formData: FormData) {
     if (!item?.id) return;

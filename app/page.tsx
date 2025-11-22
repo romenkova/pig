@@ -1,28 +1,16 @@
 import { Container } from '@/ui';
-import { CreateButton } from '@/features/item/ui/create-button';
+import { routes } from '@/lib/utils';
+import Link from 'next/link';
 
-import { CreateItem } from '@/features/item/entrypoint-create';
-import { EditItem } from '@/features/item/entrypoint-update';
-import { Items } from '@/features/items/entrypoint-items';
-import { Month } from '@/features/month/entrypoint-month';
-import { SearchParamsKey } from '@/lib/utils';
-
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{ [SearchParamsKey.id]?: string }>;
-}) {
-  const id = (await searchParams)[SearchParamsKey.id];
-
+export default async function Home() {
   return (
     <>
       <Container size="sm">
-        <Month />
-        <CreateButton />
-        <Items />
+        <div>homepage</div>
+        <Link className="underline" href={routes.currentMonth()}>
+          to current mo
+        </Link>
       </Container>
-      <EditItem id={id} />
-      <CreateItem />
     </>
   );
 }

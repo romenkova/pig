@@ -9,6 +9,7 @@ export async function createItemAction(formData: FormData) {
     description: String(formData.get('description')),
     amount: Number(formData.get('amount')),
     type: String(formData.get('type')),
+    month: String(formData.get('month')),
   };
 
   await createItem(payload as ItemUpdate);
