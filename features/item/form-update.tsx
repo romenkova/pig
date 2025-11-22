@@ -40,17 +40,24 @@ export const UpdateItemForm: React.FC<IProps> = ({ close, item }) => {
       className="space-y-4 pb-4"
     >
       <TypeSelector onChange={setType} value={type} />
-      <Input name="name" label="Name" defaultValue={item?.name} />
+      <Input
+        name="name"
+        label="Name"
+        defaultValue={item?.name}
+        placeholder="Salary"
+      />
       <Input
         name="description"
         label="Description"
         defaultValue={item?.description as string}
+        placeholder="Salary for this month"
       />
       <Input
         name="amount"
         label="Amount"
         type="number"
         defaultValue={item?.amount as number}
+        placeholder="1000"
       />
       <DeleteButton
         isLoading={isDeletePending}

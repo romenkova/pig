@@ -23,9 +23,13 @@ export function CreateItemForm({ close }: { close: () => void }) {
       className="space-y-4 pb-4"
     >
       <TypeSelector onChange={setType} value={type} />
-      <Input name="name" label="Name" />
-      <Input name="description" label="Description" />
-      <Input name="amount" label="Amount" type="number" />
+      <Input name="name" label="Name" placeholder="Salary" />
+      <Input
+        name="description"
+        label="Description"
+        placeholder="Salary for this month"
+      />
+      <Input name="amount" label="Amount" type="number" placeholder="1000" />
 
       <div className="grid grid-cols-2 gap-4">
         <Button type="button" variant="secondary" onClick={close}>

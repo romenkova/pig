@@ -20,7 +20,7 @@ export const CreateItemView = () => {
 
   return (
     <Drawer isOpen={isCreating} onOpenChange={close}>
-      <div className="text-xl font-bold mb-4">Add item</div>
+      <div className="text-xl font-bold mb-4">Add new record</div>
       <CreateItemForm close={close} />
     </Drawer>
   );
