@@ -8,7 +8,7 @@ interface IProps {
 
 export const ItemsList: React.FC<IProps> = async ({ items }) => {
   return (
-    <div className="space-y-4">
+    <div className="space-y-6 py-4">
       {items.map(({ id, ...item }) => (
         <Item key={id} id={id} {...item} />
       ))}

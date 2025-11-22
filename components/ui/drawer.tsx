@@ -15,9 +15,7 @@ export const Drawer: React.FC<IProps> = ({
   onOpenChange,
 }) => {
   const onClose = useCallback(() => {
-    setTimeout(() => {
-      onOpenChange(false);
-    }, 200);
+    onOpenChange(false);
   }, [onOpenChange]);
 
   return (

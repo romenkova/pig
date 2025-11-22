@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { Nunito_Sans } from 'next/font/google';
+import { Rubik } from 'next/font/google';
 import './globals.css';
 
-const font = Nunito_Sans({
+const font = Rubik({
   subsets: ['latin', 'cyrillic'],
-  weight: ['200', '300', '500', '800', '1000'],
+  weight: ['300', '400', '500', '600'],
 });
 export const metadata: Metadata = {
   title: 'Create Next App',

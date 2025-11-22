@@ -14,7 +14,7 @@ export const AddItem = () => {
         Add new record
       </Button>
       <Drawer isOpen={isOpen} onOpenChange={setIsOpen}>
-        <div>Add item</div>
+        <div className="text-xl font-bold mb-4">Add item</div>
         <AddItemForm close={close} />
       </Drawer>
     </>
