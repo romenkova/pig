@@ -5,7 +5,7 @@ import { sendOtpAction } from './actions/send-otp-action';
 import { Button, Input, toast } from '@/ui';
 
 interface IProps {
-  onSent: () => void;
+  onSent: (email: string) => void;
 }
 
 export function AuthForm({ onSent }: IProps) {
@@ -15,7 +15,7 @@ export function AuthForm({ onSent }: IProps) {
     const res = await sendOtpAction(formData);
     if (res.ok) {
       toast.success('Email sent');
-      onSent();
+      onSent(res.email);
     }
   }
 

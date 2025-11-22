@@ -4,6 +4,7 @@ import { db } from '../db/db';
 import * as schema from '../db/schema';
 import { emailOTP } from 'better-auth/plugins';
 import { nextCookies } from 'better-auth/next-js';
+import { sendOtpEmail } from '../emails/send-otp-email';
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -16,9 +17,8 @@ export const auth = betterAuth({
   plugins: [
     emailOTP({
       async sendVerificationOTP({ email, otp, type }) {
-        console.log({ email, otp, type });
         if (type === 'sign-in') {
-          // Send the OTP for sign in
+          sendOtpEmail(otp, email);
         } else if (type === 'email-verification') {
           // Send the OTP for email verification
         } else {

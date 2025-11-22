@@ -7,16 +7,22 @@ import { useSearchParams } from 'next/navigation';
 
 export const AuthView: React.FC = ({}) => {
   const [isSent, setIsSent] = useState(false);
-  const searchParams = useSearchParams();
 
-  const email = searchParams.get('email');
+  const searchParams = useSearchParams();
+  const emailFromUrl = searchParams.get('email');
+  const [email, setEmail] = useState(decodeURIComponent(emailFromUrl ?? ''));
 
   return (
     <Container size="sm">
       {isSent ? (
-        <ConfirmForm email={email ?? 'rita.romenkova@gmail.com'} />
+        <ConfirmForm email={email} />
       ) : (
-        <AuthForm onSent={() => setIsSent(true)} />
+        <AuthForm
+          onSent={(email) => {
+            setIsSent(true);
+            setEmail(email);
+          }}
+        />
       )}
     </Container>
   );
