@@ -10,10 +10,11 @@ export const AddItem = () => {
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)} className="w-full">
+      <Button onClick={() => setIsOpen(true)} className="w-full my-4">
         Add new record
       </Button>
       <Drawer isOpen={isOpen} onOpenChange={setIsOpen}>
+        <div>Add item</div>
         <AddItemForm close={close} />
       </Drawer>
     </>
