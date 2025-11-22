@@ -14,7 +14,9 @@ export const Header: React.FC = () => {
   return (
     <div className="w-full py-2 bg-white border-b border-primary-200">
       <Container className="flex justify-between items-center min-h-9">
-        <Logo />
+        <Link href="/">
+          <Logo />
+        </Link>
         {isAuthenticated && !isPending && <HeaderUserNav />}
         {!isAuthenticated && !isPending && (
           <Link href={routes.sign()}>
