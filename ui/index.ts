@@ -13,3 +13,4 @@ export * from './toast';
 export * from './tooltip';
 export * from './category-icon';
 export * from './logo';
+export * from './otp-input';
