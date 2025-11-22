@@ -24,7 +24,7 @@ export const MonthSelector: React.FC = () => {
   };
 
   return (
-    <div className="flex items-center justify-center space-x-4">
+    <div className="flex items-center justify-center space-x-1">
       <Tooltip text="Previous month">
         <Button
           variant="ghost"
