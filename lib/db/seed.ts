@@ -1,16 +1,16 @@
 import 'dotenv/config';
 import { db } from './db';
-import { itemsTable } from './schema';
+import { item } from './schema';
 
 async function main() {
-  const income: typeof itemsTable.$inferInsert = {
+  const income: typeof item.$inferInsert = {
     name: 'Test income',
     description: 'Description',
     type: 'income',
     amount: 100,
   };
 
-  await db.insert(itemsTable).values(income);
+  await db.insert(item).values(income);
   console.log('New income created!');
 
   // const users = await db.select().from(usersTable);

@@ -3,10 +3,11 @@
 import { useState, useTransition } from 'react';
 
 import { createItemAction } from './actions/create';
-import { Button, Input, toast } from '@/ui';
+import { Button, Input, Select, toast } from '@/ui';
 import { TypeSelector } from './ui/type-selector';
 import { ItemSelect } from '@/lib/db/types';
 import { useMonthSlug } from '@/hooks';
+import { categories } from './utils/categories';
 
 export function CreateItemForm({ close }: { close: () => void }) {
   const { month } = useMonthSlug();
@@ -36,8 +37,14 @@ export function CreateItemForm({ close }: { close: () => void }) {
         placeholder="Salary for this month"
       />
       <Input name="amount" label="Amount" type="number" placeholder="1000" />
-
-      <div className="grid grid-cols-2 gap-4">
+      <Select name="category" label="Category" defaultValue="other">
+        {categories.map(({ id, label }) => (
+          <option key={`${id}-${label}`} value={id ?? 'other'}>
+            {label}
+          </option>
+        ))}
+      </Select>
+      <div className="grid grid-cols-2 gap-4 pt-2">
         <Button type="button" variant="secondary" onClick={close}>
           Cancel
         </Button>

@@ -3,11 +3,12 @@
 import { useState, useTransition } from 'react';
 
 import { updateItemAction } from './actions/update';
-import { Button, Input, toast } from '@/ui';
+import { Button, Input, Select, toast } from '@/ui';
 import { ItemSelect } from '@/lib/db/types';
 import { DeleteButton } from './ui/delete-button';
 import { deleteItemAction } from './actions/delete';
 import { TypeSelector } from './ui/type-selector';
+import { categories } from './utils/categories';
 
 interface IProps {
   item: ItemSelect | null;
@@ -65,6 +66,17 @@ export const UpdateItemForm: React.FC<IProps> = ({ close, item }) => {
         defaultValue={item?.amount as number}
         placeholder="1000"
       />
+      <Select
+        name="category"
+        label="Category"
+        defaultValue={item?.category ?? 'other'}
+      >
+        {categories.map(({ id, label }) => (
+          <option key={`${id}-${label}`} value={id ?? 'other'}>
+            {label}
+          </option>
+        ))}
+      </Select>
       <DeleteButton
         isLoading={isDeletePending}
         onClick={() => startDeleteTransition(handleDelete)}

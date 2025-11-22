@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { db } from '../db';
-import { itemsTable } from '../schema';
+import { item } from '../schema';
 import { and, desc, eq } from 'drizzle-orm';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 
@@ -11,15 +11,15 @@ interface IFilters {
 
 export async function getItems({ month }: IFilters) {
   const userId = await getServerUID();
-  const filters = [eq(itemsTable.userId, userId)];
+  const filters = [eq(item.userId, userId)];
 
-  if (month) filters.push(eq(itemsTable.month, month));
+  if (month) filters.push(eq(item.month, month));
 
   const posts = await db
     .select()
-    .from(itemsTable)
+    .from(item)
     .where(and(...filters))
-    .orderBy(desc(itemsTable.createdAt));
+    .orderBy(desc(item.createdAt));
 
   return posts;
 }

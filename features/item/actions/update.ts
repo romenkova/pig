@@ -10,6 +10,7 @@ export async function updateItemAction(formData: FormData) {
     description: String(formData.get('description')),
     amount: Number(formData.get('amount')),
     type: String(formData.get('type')),
+    category: String(formData.get('category')),
   };
 
   const id = Number(formData.get('id'));

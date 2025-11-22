@@ -10,12 +10,27 @@ import {
 } from 'drizzle-orm/pg-core';
 
 export const itemTypeEnum = pgEnum('type', ['income', 'expense']);
+export const itemCategoryEnum = pgEnum('category', [
+  'other',
+  'credit',
+  'utilities',
+  'family',
+  'health',
+  'transport',
+  'travel',
+  'work',
+  'sport',
+  'personal',
+  'entertainment',
+  'education',
+]);
 
-export const itemsTable = pgTable('items', {
+export const item = pgTable('item', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: varchar({ length: 255 }).notNull(),
   description: varchar({ length: 255 }).default(''),
   type: itemTypeEnum().default('income'),
+  category: itemCategoryEnum().default('other'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   amount: integer().default(0),
   month: varchar({ length: 32 }).notNull(),
@@ -37,8 +52,15 @@ export const user = pgTable('user', {
     .notNull(),
 });
 
-export const usersRelations = relations(user, ({ many }) => ({
-  posts: many(itemsTable),
+export const userRelations = relations(user, ({ many }) => ({
+  item: many(item),
+}));
+
+export const itemRelations = relations(item, ({ one }) => ({
+  user: one(user, {
+    fields: [item.userId],
+    references: [user.id],
+  }),
 }));
 
 export const session = pgTable('session', {

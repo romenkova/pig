@@ -1,4 +1,4 @@
-import { itemsTable } from './schema';
+import { item } from './schema';
 
-export type ItemSelect = typeof itemsTable.$inferSelect;
-export type ItemUpdate = typeof itemsTable.$inferInsert;
+export type ItemSelect = typeof item.$inferSelect;
+export type ItemUpdate = typeof item.$inferInsert;

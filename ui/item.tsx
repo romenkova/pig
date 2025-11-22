@@ -2,8 +2,8 @@ import React from 'react';
 import { ItemSelect } from '@/lib/db/types';
 import { cn, routes } from '@/lib/utils';
 import Link from 'next/link';
-import { CreditCardIcon } from '@heroicons/react/24/solid';
 import { Card } from './card';
+import { CategoryIcon } from './category-icon';
 
 export const Item: React.FC<ItemSelect> = ({
   amount,
@@ -11,6 +11,7 @@ export const Item: React.FC<ItemSelect> = ({
   id,
   name,
   type,
+  category,
 }) => {
   const amountFormatted = new Intl.NumberFormat('ru-RU', {
     style: 'currency',
@@ -22,7 +23,11 @@ export const Item: React.FC<ItemSelect> = ({
       <Card className="hover:shadow-md/5 transition-shadow">
         <div className="flex space-x-4 items-center">
           <div className="bg-primary-100 border  border-primary-200 text-primary-400 aspect-square p-2 flex items-center justify-center rounded-lg">
-            <CreditCardIcon className="size-5" />
+            <CategoryIcon
+              strokeWidth={2.5}
+              category={category}
+              className="size-5"
+            />
           </div>
           <div className="flex justify-between w-full items-center">
             <div>
