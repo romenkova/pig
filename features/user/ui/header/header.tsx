@@ -6,26 +6,30 @@ import React from 'react';
 import { HeaderUserNav } from './header-user-nav';
 import { routes } from '@/lib/utils';
 import Link from 'next/link';
+import { AnonHint } from './anon-hint';
 
 export const Header: React.FC = () => {
   const { data, isPending } = useSession();
   const isAuthenticated = !!data?.session.id;
 
   return (
-    <div className="w-full py-2 bg-white border-b border-primary-200">
-      <Container className="flex justify-between items-center min-h-9">
-        <Link href="/">
-          <Logo />
-        </Link>
-        {isAuthenticated && !isPending && <HeaderUserNav />}
-        {!isAuthenticated && !isPending && (
-          <Link href={routes.sign()}>
-            <Button size="sm" variant="secondary">
-              Sign In
-            </Button>
+    <>
+      <div className="w-full py-2 bg-white border-b border-primary-200">
+        <Container className="flex justify-between items-center min-h-9">
+          <Link href="/">
+            <Logo />
           </Link>
-        )}
-      </Container>
-    </div>
+          {isAuthenticated && !isPending && <HeaderUserNav />}
+          {!isAuthenticated && !isPending && (
+            <Link href={routes.sign()}>
+              <Button size="sm" variant="secondary">
+                Sign In
+              </Button>
+            </Link>
+          )}
+        </Container>
+      </div>
+      <AnonHint />
+    </>
   );
 };
