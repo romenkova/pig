@@ -63,7 +63,7 @@ export const Select: React.FC<ISelectProps> = ({
             onChangeValue?.(e.target.value);
           }}
           className={cn(
-            'rounded-lg px-3 py-1 block border border-neutral-200 dark:border-neutral-500',
+            'rounded-xl px-3 py-1 block border border-neutral-200 dark:border-neutral-500',
             'w-full appearance-none',
             !disabled &&
               error &&

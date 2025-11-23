@@ -20,7 +20,7 @@ type TProps = Readonly<{ children: ReactNode }>;
 export default function RootLayout({ children }: TProps) {
   return (
     <html lang="en">
-      <body className={`${font.className} bg-primary-50`}>
+      <body className={`${font.className} bg-primary-50 pb-10`}>
         <Header />
         <div className="mx-auto py-10 max-w-3xl">{children}</div>
         <Toaster />

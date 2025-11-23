@@ -1,4 +1,3 @@
-import { signOut } from '@/lib/auth/auth-client';
 import { routes } from '@/lib/utils';
 import { Button, Tooltip } from '@/ui';
 import { Calendar, UserCircle } from 'lucide-react';
@@ -13,14 +12,11 @@ export const HeaderUserNav: React.FC = () => {
           <Button variant="ghost" Icon={Calendar} />
         </Tooltip>
       </Link>
-      <Button
-        onClick={() => {
-          signOut();
-          window.location.href = '/';
-        }}
-        variant="ghost"
-        Icon={UserCircle}
-      />
+      <Link href={routes.user()}>
+        <Tooltip text="Settings">
+          <Button variant="ghost" Icon={UserCircle} />
+        </Tooltip>
+      </Link>
     </div>
   );
 };

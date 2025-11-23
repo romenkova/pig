@@ -28,13 +28,13 @@ export const Header: React.FC = () => {
           className="w-full py-2 bg-white border-b border-primary-200"
         >
           <Container className="flex justify-between items-center min-h-9">
-            <Link href="/">
+            <Link href={isAuthenticated ? routes.currentMonth() : '/'}>
               <Logo />
             </Link>
             {isAuthenticated && !isPending && <HeaderUserNav />}
             {!isAuthenticated && !isPending && (
               <Link href={routes.sign()}>
-                <Button size="sm" variant="secondary">
+                <Button size="sm" variant="primary">
                   Sign In
                 </Button>
               </Link>

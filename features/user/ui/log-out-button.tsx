@@ -2,18 +2,16 @@
 
 import { signOut } from '@/lib/auth/auth-client';
 import { Button } from '@/ui';
-import { useRouter } from 'next/navigation';
 import React from 'react';
 
 export const LogOutButton: React.FC = () => {
-  const router = useRouter();
-
   return (
     <Button
-      variant="secondary"
+      className="w-full"
+      variant="white"
       onClick={async () => {
         await signOut();
-        router.refresh();
+        window.location.href = '/';
       }}
     >
       Log out

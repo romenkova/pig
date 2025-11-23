@@ -32,10 +32,12 @@ export const AnonHint: React.FC = () => {
           transition={{ type: 'spring', duration: 1 }}
         >
           <Container size="sm">
-            <Hint className="flex justify-between" type="warn">
+            <Hint className="flex justify-between items-center" type="warn">
               <div>
-                <p>You&apos;re not signed in.</p>
-                <p>Data may be lost.</p>
+                <p className="font-medium text-lg">
+                  You&apos;re in demo session
+                </p>
+                <p>Sign in, if you want to keep your data.</p>
               </div>
               <Link href={routes.sign()}>
                 <Button size="sm">Sign in</Button>

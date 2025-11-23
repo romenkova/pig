@@ -85,7 +85,7 @@ export const Input: React.FC<IProps> = ({
             onChangeValue?.(e.target.value);
           }}
           className={cn(
-            'min-w-10 rounded-lg px-3 py-1.5 block border border-neutral-200 dark:border-neutral-500',
+            'min-w-10 rounded-xl px-3 py-1.5 block border border-neutral-200 dark:border-neutral-500',
             'w-full',
             !disabled &&
               error &&

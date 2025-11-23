@@ -2,7 +2,7 @@ import { type ReactNode } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-type TVariant = 'primary' | 'secondary' | 'red' | 'ghost';
+type TVariant = 'primary' | 'secondary' | 'red' | 'ghost' | 'white';
 type TSize = 'base' | 'sm';
 type THTMLButtonProps = React.DetailedHTMLProps<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -28,6 +28,10 @@ const variantColorsClasses: Record<TVariant, string> = {
     'bg-primary-100 hover:bg-primary-200 border border-primary-200 dark:border-primary-500 text-primary-950',
     'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-50'
   ),
+  white: cn(
+    'bg-white hover:bg-primary-100 border border-primary-200 dark:border-primary-500 text-primary-950',
+    'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-50'
+  ),
   ghost: cn(
     'text-primary-950 hover:bg-primary-100',
     'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-50'
@@ -39,8 +43,8 @@ const variantColorsClasses: Record<TVariant, string> = {
 };
 
 const sizeClasses: Record<TSize, string> = {
-  base: 'cursor-pointer px-4 py-2 rounded-lg text-base',
-  sm: 'cursor-pointer px-3 py-2 rounded-lg text-sm',
+  base: 'cursor-pointer px-3 py-2 rounded-xl text-base',
+  sm: 'cursor-pointer px-3 py-2 rounded-xl text-sm',
 };
 
 const iconSizeClasses: Record<TSize, string> = {

@@ -24,7 +24,7 @@ export const Hint: React.FC<IProps> = ({
     <div
       {...props}
       className={cn(
-        'rounded-lg px-3 py-2 text-sm',
+        'rounded-xl px-3 py-2 text-sm',
         type === 'base' &&
           'bg-primary-50 dark:bg-primary-600 border border-primary-100',
         type === 'warn' &&
