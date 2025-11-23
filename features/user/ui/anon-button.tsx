@@ -1,4 +1,5 @@
 'use client';
+import { createDemoItemsAction } from '@/features/item/actions/create-demo-items';
 import { authClient } from '@/lib/auth/auth-client';
 import { routes } from '@/lib/utils';
 import { Button } from '@/ui';
@@ -16,6 +17,7 @@ export default function AnonButton() {
         setIsLoading(true);
         try {
           await authClient.signIn.anonymous();
+          await createDemoItemsAction();
           window.location.href = routes.currentMonth();
         } finally {
           setIsLoading(false);

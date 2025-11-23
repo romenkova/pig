@@ -34,7 +34,7 @@ export const AnonHint: React.FC = () => {
           <Container size="sm">
             <Hint className="flex justify-between items-center" type="warn">
               <div>
-                <p className="font-medium text-lg">
+                <p className="font-medium text-base">
                   You&apos;re in demo session
                 </p>
                 <p>Sign in, if you want to keep your data.</p>

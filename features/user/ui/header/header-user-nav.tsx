@@ -1,6 +1,6 @@
 import { routes } from '@/lib/utils';
 import { Button, Tooltip } from '@/ui';
-import { Calendar, UserCircle } from 'lucide-react';
+import { Calendar, Settings } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 
@@ -14,7 +14,7 @@ export const HeaderUserNav: React.FC = () => {
       </Link>
       <Link href={routes.user()}>
         <Tooltip text="Settings">
-          <Button variant="ghost" Icon={UserCircle} />
+          <Button variant="ghost" Icon={Settings} />
         </Tooltip>
       </Link>
     </div>
