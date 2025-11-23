@@ -7,6 +7,7 @@ import { HeaderUserNav } from './header-user-nav';
 import { routes } from '@/lib/utils';
 import Link from 'next/link';
 import { AnonHint } from './anon-hint';
+import { AnimatePresence, motion } from 'motion/react';
 
 export const Header: React.FC = () => {
   const { data, isPending } = useSession();
@@ -14,21 +15,33 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <div className="w-full py-2 bg-white border-b border-primary-200">
-        <Container className="flex justify-between items-center min-h-9">
-          <Link href="/">
-            <Logo />
-          </Link>
-          {isAuthenticated && !isPending && <HeaderUserNav />}
-          {!isAuthenticated && !isPending && (
-            <Link href={routes.sign()}>
-              <Button size="sm" variant="secondary">
-                Sign In
-              </Button>
+      <AnimatePresence>
+        <motion.div
+          key="header-nav"
+          animate={{
+            translateY: '0px',
+          }}
+          initial={{
+            translateY: '-80px',
+          }}
+          transition={{ type: 'spring', duration: 1 }}
+          className="w-full py-2 bg-white border-b border-primary-200"
+        >
+          <Container className="flex justify-between items-center min-h-9">
+            <Link href="/">
+              <Logo />
             </Link>
-          )}
-        </Container>
-      </div>
+            {isAuthenticated && !isPending && <HeaderUserNav />}
+            {!isAuthenticated && !isPending && (
+              <Link href={routes.sign()}>
+                <Button size="sm" variant="secondary">
+                  Sign In
+                </Button>
+              </Link>
+            )}
+          </Container>
+        </motion.div>
+      </AnimatePresence>
       <AnonHint />
     </>
   );

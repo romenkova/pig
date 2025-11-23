@@ -6,7 +6,7 @@ import React from 'react';
 import { routes } from '@/lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 
 export const AnonHint: React.FC = () => {
   const { data, isPending } = useSession();
@@ -15,8 +15,10 @@ export const AnonHint: React.FC = () => {
   const isVisible =
     pathname !== '/sign' && !isPending && !!data?.user?.isAnonymous;
 
+  if (!isVisible) return null;
+
   return (
-    <AnimatePresence>
+    <>
       {isVisible && (
         <motion.div
           key="anon-hint"
@@ -32,7 +34,7 @@ export const AnonHint: React.FC = () => {
           <Container size="sm">
             <Hint className="flex justify-between" type="warn">
               <div>
-                <p>You&apos;re not signed in yet.</p>
+                <p>You&apos;re not signed in.</p>
                 <p>Data may be lost.</p>
               </div>
               <Link href={routes.sign()}>
@@ -42,6 +44,6 @@ export const AnonHint: React.FC = () => {
           </Container>
         </motion.div>
       )}
-    </AnimatePresence>
+    </>
   );
 };
