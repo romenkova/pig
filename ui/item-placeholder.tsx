@@ -5,7 +5,7 @@ import { Card } from './card';
 export const ItemPlaceholder: React.FC = ({}) => {
   return (
     <Card className="" hasBorder={false}>
-      <div className="flex space-x-4 items-center">
+      <div className="flex space-x-4 items-center py-0.5">
         <div className="bg-primary-100 border border-primary-100 text-primary-400 aspect-square p-2 flex items-center justify-center rounded-lg">
           <div className="size-5" />
         </div>
