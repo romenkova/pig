@@ -5,6 +5,7 @@ import * as schema from '../db/schema';
 import { anonymous, emailOTP } from 'better-auth/plugins';
 import { nextCookies } from 'better-auth/next-js';
 import { sendOtpEmail } from '../emails/send-otp-email';
+import { transferItemsToUser } from '../db/item/transfer-to-user';
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -26,7 +27,12 @@ export const auth = betterAuth({
         }
       },
     }),
-    anonymous(),
+    anonymous({
+      onLinkAccount: async ({ anonymousUser, newUser }) => {
+        console.log({ anonymousUser, newUser });
+        transferItemsToUser(anonymousUser.user.id, newUser.user.id);
+      },
+    }),
     nextCookies(),
   ],
 });

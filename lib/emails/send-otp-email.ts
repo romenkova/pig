@@ -5,7 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendOtpEmail(otp: string, email: string) {
   if (process.env.NODE_ENV === 'development') {
-    console.log(`OTP ${otp}`);
+    console.log(`>>>> OTP ${otp} <<<<`);
 
     return;
   }

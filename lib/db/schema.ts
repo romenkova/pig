@@ -24,6 +24,7 @@ export const itemCategoryEnum = pgEnum('category', [
   'personal',
   'entertainment',
   'education',
+  'savings',
 ]);
 
 export const item = pgTable('item', {

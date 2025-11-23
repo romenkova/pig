@@ -5,6 +5,7 @@ import {
   Briefcase,
   Car,
   CircleDollarSign,
+  Coins,
   CreditCard,
   Dumbbell,
   FerrisWheel,
@@ -47,6 +48,8 @@ export const CategoryIcon: React.FC<IProps> = ({ category, ...props }) => {
       return <VenetianMask {...props} />;
     case 'education':
       return <GraduationCap {...props} />;
+    case 'savings':
+      return <Coins {...props} />;
     case 'other':
       return <CircleDollarSign {...props} />;
     default:

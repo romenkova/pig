@@ -4,6 +4,7 @@ export const categories: {
   id: ItemSelect['category'];
   label: string;
 }[] = [
+  { id: 'savings', label: 'Savings' },
   { id: 'work', label: 'Work' },
   { id: 'transport', label: 'Transport / Auto' },
   { id: 'credit', label: 'Credit' },

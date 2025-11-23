@@ -3,12 +3,16 @@
 import { useState, useTransition } from 'react';
 import { Button, OtpInput, toast } from '@/ui';
 import { confirmOtpAction } from './actions/confirm-otp-action';
+import { useSession } from '@/lib/auth/auth-client';
 
 export function ConfirmForm({ email = '' }) {
+  const { data } = useSession();
   const [isConfirmPending, startConfirmTransition] = useTransition();
   const [otp, setOtp] = useState('');
 
   async function handle(formData: FormData) {
+    if (data?.user.isAnonymous) formData.set('uid', data?.user.id ?? '');
+
     formData.set('email', email);
     formData.set('otp', otp);
 

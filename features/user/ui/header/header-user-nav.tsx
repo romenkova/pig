@@ -13,7 +13,14 @@ export const HeaderUserNav: React.FC = () => {
           <Button variant="ghost" Icon={Calendar} />
         </Tooltip>
       </Link>
-      <Button onClick={() => signOut()} variant="ghost" Icon={UserCircle} />
+      <Button
+        onClick={() => {
+          signOut();
+          window.location.href = '/';
+        }}
+        variant="ghost"
+        Icon={UserCircle}
+      />
     </div>
   );
 };
