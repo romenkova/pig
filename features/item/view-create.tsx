@@ -4,7 +4,6 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { SearchParamsKey } from '@/lib/utils';
 import { Drawer } from '@/ui';
 import { CreateItemForm } from './form-create';
-import { ItemSelect } from '@/lib/db/types';
 
 export const CreateItemView = () => {
   const searchParams = useSearchParams();
@@ -25,7 +24,7 @@ export const CreateItemView = () => {
   return (
     <Drawer isOpen={isCreating} onOpenChange={close}>
       <div className="text-xl font-bold mb-4">Add new record</div>
-      <CreateItemForm defaultType={type as ItemSelect['type']} close={close} />
+      <CreateItemForm defaultType={type} close={close} />
     </Drawer>
   );
 };
