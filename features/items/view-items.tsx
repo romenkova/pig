@@ -57,6 +57,9 @@ export const ItemsView: React.FC<IProps> = ({ items }) => {
       {filteredItems.map(({ id, ...item }) => (
         <Item key={id} id={id} {...item} />
       ))}
+      {items.length > 0 && filteredItems.length === 0 && (
+        <p className="text-primary-400 py-2">No matching records</p>
+      )}
       {!items.length && (
         <>
           <ItemPlaceholder />

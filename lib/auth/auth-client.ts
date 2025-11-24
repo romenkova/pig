@@ -14,7 +14,7 @@ export const {
 
 export function useSession() {
   const { data, ...rest } = useSessionBase();
-  const isAuthenticated = data?.user.id;
+  const isAuthenticated = !!data?.user.id;
 
   return { isAuthenticated, ...data, ...rest };
 }
