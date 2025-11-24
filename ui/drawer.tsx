@@ -34,7 +34,7 @@ export const Drawer: React.FC<IProps> = ({
             dragDirectionLock
             animate={{ y: 2 }}
             className={cn(
-              'fixed inset-x-0 z-50 max-w-md mx-auto bottom-0',
+              'fixed inset-x-0 z-50 max-w-sm mx-auto bottom-0 pb-6',
               'bg-white shadow-2xl px-4 pt-4 rounded-t-[10px] max-h-[80vh] overflow-auto'
             )}
             drag="y"

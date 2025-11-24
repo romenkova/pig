@@ -9,10 +9,18 @@ import { ItemSelect } from '@/lib/db/types';
 import { useMonthSlug } from '@/hooks';
 import { categories } from './utils/categories';
 
-export function CreateItemForm({ close }: { close: () => void }) {
+interface Props {
+  close: () => void;
+  defaultType: ItemSelect['type'];
+}
+
+export const CreateItemForm: React.FC<Props> = ({
+  close,
+  defaultType = 'income',
+}) => {
   const { month } = useMonthSlug();
   const [pending, startTransition] = useTransition();
-  const [type, setType] = useState<ItemSelect['type']>('income');
+  const [type, setType] = useState<ItemSelect['type']>(defaultType);
 
   async function handle(formData: FormData) {
     formData.set('type', type ?? 'income');
@@ -54,4 +62,4 @@ export function CreateItemForm({ close }: { close: () => void }) {
       </div>
     </form>
   );
-}
+};

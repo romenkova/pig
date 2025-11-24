@@ -10,7 +10,10 @@ export const CreateItemView = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const isCreating = !!searchParams.get(SearchParamsKey.new);
+  const typeParam = searchParams.get(SearchParamsKey.new);
+  const isCreating = !!typeParam;
+  const type =
+    typeParam === 'income' || typeParam === 'expense' ? typeParam : 'income';
 
   const close = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -21,7 +24,7 @@ export const CreateItemView = () => {
   return (
     <Drawer isOpen={isCreating} onOpenChange={close}>
       <div className="text-xl font-bold mb-4">Add new record</div>
-      <CreateItemForm close={close} />
+      <CreateItemForm defaultType={type} close={close} />
     </Drawer>
   );
 };

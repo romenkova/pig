@@ -31,10 +31,10 @@ export const item = pgTable('item', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: varchar({ length: 255 }).notNull(),
   description: varchar({ length: 255 }).default(''),
-  type: itemTypeEnum().default('income'),
-  category: itemCategoryEnum().default('other'),
+  type: itemTypeEnum().notNull().default('income'),
+  category: itemCategoryEnum().notNull().default('other'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
-  amount: integer().default(0),
+  amount: integer().notNull().default(0),
   month: varchar({ length: 32 }).notNull(),
   userId: text('user_id')
     .notNull()
@@ -53,7 +53,7 @@ export const userPrefs = pgTable('prefs', {
   userId: text('user_id')
     .notNull()
     .references(() => user.id, { onDelete: 'cascade' }),
-  currencyLabel: varchar({ length: 5 }).default('$'),
+  currencyLabel: varchar({ length: 5 }).notNull().default('$'),
 });
 
 export const prefsRelations = relations(userPrefs, ({ one }) => ({
