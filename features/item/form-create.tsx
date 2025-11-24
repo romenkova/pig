@@ -22,6 +22,14 @@ export const CreateItemForm: React.FC<Props> = ({
   const [pending, startTransition] = useTransition();
   const [type, setType] = useState<ItemSelect['type']>(defaultType);
 
+  /**
+   * Submit a new item using the provided form data, augmenting it with the current type and month.
+   *
+   * The function sets the `type` field (falling back to `"income"`) and the `month` field on `formData`,
+   * calls the backend action to create the item, and on success shows a success toast and closes the form.
+   *
+   * @param formData - The FormData collected from the form to be submitted
+   */
   async function handle(formData: FormData) {
     formData.set('type', type ?? 'income');
     formData.set('month', month);
