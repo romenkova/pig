@@ -3,12 +3,12 @@ import React, { PropsWithChildren, useContext, useState } from 'react';
 
 interface ContextValue {
   currencyLabel: string | null;
-  refetch: () => void;
+  refetch: () => Promise<void>;
 }
 
 const defaultValue: ContextValue | null = {
   currencyLabel: '',
-  refetch: () => undefined,
+  refetch: async () => undefined,
 };
 
 const UserPrefsContext = React.createContext(defaultValue);

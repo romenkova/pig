@@ -77,7 +77,7 @@ export const Input: React.FC<IProps> = ({
         )}
         <input
           {...props}
-          ref={inputRef}
+          ref={props.ref ?? inputRef}
           disabled={disabled}
           type={innerType}
           onChange={(e) => {
