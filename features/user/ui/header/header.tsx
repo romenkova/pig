@@ -32,11 +32,9 @@ export const Header: React.FC = () => {
           <AnimatePresence>
             {isAuthenticated && !isPending && <HeaderUserNav />}
             {!isAuthenticated && !isPending && (
-              <Link href={routes.sign()}>
-                <Button size="sm" variant="primary">
-                  Sign In
-                </Button>
-              </Link>
+              <Button size="sm" href={routes.sign()} variant="primary">
+                Sign In
+              </Button>
             )}
           </AnimatePresence>
         </Container>

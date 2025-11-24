@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 type TVariant = 'primary' | 'secondary' | 'red' | 'ghost' | 'white';
 type TSize = 'base' | 'sm';
@@ -17,6 +18,7 @@ export interface IProps extends THTMLButtonProps {
   onClick?: () => void;
   isLoading?: boolean;
   Icon?: React.FC<{ className?: string }>;
+  href?: string;
 }
 
 const variantColorsClasses: Record<TVariant, string> = {
@@ -62,21 +64,19 @@ export const Button: React.FC<IProps> = ({
   isLoading,
   Icon,
   type = 'button',
+  href,
   ...props
 }) => {
-  return (
-    <button
-      {...props}
-      type={type}
-      className={cn(
-        sizeClasses[size],
-        variantColorsClasses[variant],
-        disabled && 'opacity-50 pointer-events-none',
-        'transition-all relative flex justify-center items-center cursor-pointer',
-        className
-      )}
-      onClick={isLoading ? undefined : onClick}
-    >
+  const classNames = cn(
+    sizeClasses[size],
+    variantColorsClasses[variant],
+    disabled && 'opacity-50 pointer-events-none',
+    'transition-all relative flex justify-center items-center cursor-pointer',
+    className
+  );
+
+  const innerComponents = (
+    <>
       {Icon && (
         <Icon className={cn(children && 'mr-2', iconSizeClasses[size])} />
       )}
@@ -86,6 +86,28 @@ export const Button: React.FC<IProps> = ({
         />
       )}
       <span className={cn(isLoading && 'opacity-0')}>{children}</span>
+    </>
+  );
+
+  if (href)
+    return (
+      <Link
+        href={href}
+        className={classNames}
+        onClick={disabled || isLoading ? undefined : onClick}
+      >
+        {innerComponents}
+      </Link>
+    );
+
+  return (
+    <button
+      {...props}
+      type={type}
+      className={classNames}
+      onClick={isLoading ? undefined : onClick}
+    >
+      {innerComponents}
     </button>
   );
 };

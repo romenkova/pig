@@ -4,7 +4,6 @@ import { useSession } from '@/lib/auth/auth-client';
 import { Button, Container, Hint } from '@/ui';
 import React from 'react';
 import { routes } from '@/lib/utils';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 
@@ -38,9 +37,9 @@ export const AnonHint: React.FC = () => {
                 </p>
                 <p>Sign in, if you want to keep your data.</p>
               </div>
-              <Link href={routes.sign()}>
-                <Button size="sm">Sign in</Button>
-              </Link>
+              <Button href={routes.sign()} size="sm">
+                Sign in
+              </Button>
             </Hint>
           </Container>
         </motion.div>

@@ -1,6 +1,4 @@
-'use server';
 import { PiggyBank } from 'lucide-react';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 import AnonButton from '@/features/user/ui/anon-button';
@@ -24,9 +22,9 @@ export default async function Home() {
           Minimalistic web app for logging monthly expenses and income.
         </p>
         <div className="space-y-4 w-full max-w-[300px]">
-          <Link className="w-full block" href={routes.sign()}>
-            <Button className="w-full">Sign in</Button>
-          </Link>
+          <Button href={routes.sign()} className="w-full">
+            Sign in
+          </Button>
           <AnonButton />
         </div>
       </Container>
