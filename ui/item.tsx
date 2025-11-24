@@ -23,7 +23,6 @@ export const Item: React.FC<ItemSelect> = ({
     <motion.div
       layout="position"
       initial={{ scale: 0.9, opacity: 0 }}
-      exit={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: 'spring', duration: 0.5 }}
       key={`item-${id}`}
@@ -42,7 +41,7 @@ export const Item: React.FC<ItemSelect> = ({
               <div
                 className={cn(
                   'font-medium',
-                  type === 'expense' ? 'text-red-800/70' : 'text-green-600/70'
+                  type === 'expense' ? 'text-red-muted' : 'text-green-muted'
                 )}
               >
                 {type === 'expense' ? '-' : '+'}{' '}
