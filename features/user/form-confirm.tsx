@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { Button, OtpInput, toast } from '@/ui';
 import { confirmOtpAction } from './actions/confirm-otp-action';
 import { useSession } from '@/lib/auth/auth-client';
+import { routes } from '@/lib/utils';
 
 export function ConfirmForm({ email = '' }) {
   const { data } = useSession();
@@ -20,7 +21,7 @@ export function ConfirmForm({ email = '' }) {
 
     if (res.ok) {
       toast.success('Code verified');
-      window.location.href = '/';
+      window.location.href = routes.currentMonth();
     }
   }
 
