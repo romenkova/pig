@@ -1,9 +1,12 @@
+'use client';
+
 import React from 'react';
 import { ItemSelect } from '@/lib/db/types';
 import { cn, routes } from '@/lib/utils';
 import Link from 'next/link';
 import { Card } from './card';
 import { CategoryIcon } from './category-icon';
+import { usePrefs } from '@/context/user-prefs-context';
 
 export const Item: React.FC<ItemSelect> = ({
   amount,
@@ -13,10 +16,15 @@ export const Item: React.FC<ItemSelect> = ({
   type,
   category,
 }) => {
-  const amountFormatted = new Intl.NumberFormat('ru-RU', {
-    style: 'currency',
-    currency: 'RUB',
-  }).format(amount ?? 0);
+  const { currencyLabel } = usePrefs();
+
+  const amountFormatted = new Intl.NumberFormat(
+    Intl.DateTimeFormat().resolvedOptions().locale,
+    {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }
+  ).format(amount ?? 0);
 
   return (
     <Link className="block" scroll={false} href={routes.updateItem(id)}>
@@ -42,7 +50,7 @@ export const Item: React.FC<ItemSelect> = ({
                 type === 'expense' ? 'text-red-500' : 'text-emerald-500'
               )}
             >
-              {type === 'expense' ? '-' : '+'} {amountFormatted}
+              {type === 'expense' ? '-' : '+'} {amountFormatted} {currencyLabel}
             </div>
           </div>
         </div>

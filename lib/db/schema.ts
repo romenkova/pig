@@ -48,6 +48,21 @@ export const itemRelations = relations(item, ({ one }) => ({
   }),
 }));
 
+export const userPrefs = pgTable('prefs', {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  currencyLabel: varchar({ length: 5 }).default('$'),
+});
+
+export const prefsRelations = relations(userPrefs, ({ one }) => ({
+  user: one(user, {
+    fields: [userPrefs.userId],
+    references: [user.id],
+  }),
+}));
+
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
@@ -121,10 +136,11 @@ export const verification = pgTable(
   (table) => [index('verification_identifier_idx').on(table.identifier)]
 );
 
-export const userRelations = relations(user, ({ many }) => ({
+export const userRelations = relations(user, ({ many, one }) => ({
   sessions: many(session),
   accounts: many(account),
   item: many(item),
+  prefs: one(userPrefs),
 }));
 
 export const sessionRelations = relations(session, ({ one }) => ({

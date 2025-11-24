@@ -5,6 +5,7 @@ import { Rubik } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/ui';
 import { Header } from '@/features/user/ui/header/header';
+import { UserPrefs } from '@/context/user-prefs';
 
 const font = Rubik({
   subsets: ['latin', 'cyrillic'],
@@ -17,13 +18,15 @@ export const metadata: Metadata = {
 
 type TProps = Readonly<{ children: ReactNode }>;
 
-export default function RootLayout({ children }: TProps) {
+export default async function RootLayout({ children }: TProps) {
   return (
     <html lang="en">
       <body className={`${font.className} bg-primary-50 pb-10`}>
-        <Header />
-        <div className="mx-auto py-10 max-w-3xl">{children}</div>
-        <Toaster />
+        <UserPrefs>
+          <Header />
+          <div className="mx-auto py-10 max-w-3xl">{children}</div>
+          <Toaster />
+        </UserPrefs>
       </body>
     </html>
   );

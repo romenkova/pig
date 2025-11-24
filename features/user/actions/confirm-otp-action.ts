@@ -2,6 +2,7 @@
 import { auth } from '@/lib/auth/auth';
 import { transferItemsToUser } from '@/lib/db/item/transfer-to-user';
 import { deleteUser } from '@/lib/db/user/delete';
+import { transferPrefsToUser } from '@/lib/db/user/transfer-to-user';
 
 export async function confirmOtpAction(formData: FormData) {
   const anonUID = String(formData.get('uid'));
@@ -18,6 +19,7 @@ export async function confirmOtpAction(formData: FormData) {
   if (anonUID) {
     const newUserId = newSession.user.id;
     await transferItemsToUser(anonUID, newUserId);
+    await transferPrefsToUser(anonUID, newUserId);
     await deleteUser(anonUID);
   }
 
