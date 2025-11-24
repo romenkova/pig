@@ -40,7 +40,7 @@ const variantColorsClasses: Record<TVariant, string> = {
     'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-50'
   ),
   ghost: cn(
-    'text-primary-950 hover:bg-primary-100',
+    'text-primary-950 hover:bg-primary-100 border border-transparent',
     'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-50'
   ),
   red: cn(
@@ -59,7 +59,7 @@ const variantColorsClasses: Record<TVariant, string> = {
 
 const sizeClasses: Record<TSize, string> = {
   base: 'cursor-pointer px-3 py-2 rounded-xl text-base',
-  sm: 'cursor-pointer px-3 py-2 rounded-xl text-sm',
+  sm: 'cursor-pointer px-3 py-1 rounded-xl text-sm',
 };
 
 const iconSizeClasses: Record<TSize, string> = {
