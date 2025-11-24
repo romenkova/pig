@@ -53,17 +53,6 @@ COPY --from=builder --chown=nextjs:nodejs /app/pnpm-lock.yaml ./pnpm-lock.yaml
 # Switch to non-root user
 USER nextjs
 
-# -----------------------------
-# Entrypoint for runtime tasks
-# -----------------------------
-# This ensures db:push runs when the container starts
-RUN echo '#!/bin/sh\n\
-  echo "Running Drizzle db:push..."\n\
-  pnpm db:push\n\
-  exec "$@"' > /app/entrypoint.sh
-RUN chmod +x /app/entrypoint.sh
-
-ENTRYPOINT ["/app/entrypoint.sh"]
 CMD ["node", "server.js"]
 
 EXPOSE 3000
