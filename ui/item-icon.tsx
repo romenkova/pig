@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { ItemSelect } from '@/lib/db/types';
 import { cn } from '@/lib/utils';

@@ -26,7 +26,7 @@ export const Item: React.FC<ItemSelect> = ({
       exit={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: 'spring', duration: 0.5 }}
-      key={`${id}-${name}`}
+      key={`item-${id}`}
     >
       <Link className="block" scroll={false} href={routes.updateItem(id)}>
         <Card size="sm" className="hover:shadow-md/5 transition-shadow">
