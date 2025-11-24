@@ -1,11 +1,12 @@
 'use server';
 
-import { UpdatePrefsInput, updateUserPrefs } from '@/lib/db/user/update-prefs';
-import { revalidatePath } from 'next/cache';
+import { updateUserPrefs } from '@/lib/db/user/update-prefs';
+import { revalidateTag } from 'next/cache';
 
-export async function updateItemAction(values: UpdatePrefsInput) {
-  await updateUserPrefs(values);
-  revalidatePath('/');
+export async function updateUserPrefsAction(formData: FormData) {
+  const currencyLabel = String(formData.get('currencyLabel'));
+  await updateUserPrefs({ currencyLabel });
+  revalidateTag('user-prefs', 'max');
 
   return { ok: true };
 }

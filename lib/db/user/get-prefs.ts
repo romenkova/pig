@@ -7,9 +7,7 @@ import { eq } from 'drizzle-orm';
 export async function getUserPrefs(userId: string) {
   try {
     const prefs = await db
-      .select({
-        currencyLabel: userPrefs.currencyLabel,
-      })
+      .select()
       .from(userPrefs)
       .where(eq(userPrefs.userId, userId));
 
