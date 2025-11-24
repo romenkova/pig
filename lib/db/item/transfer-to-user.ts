@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { db } from '../db';
-import { item } from '../schema';
+import { item } from '@schema';
 import { eq } from 'drizzle-orm';
 
 export async function transferItemsToUser(

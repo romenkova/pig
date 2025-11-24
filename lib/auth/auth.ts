@@ -1,7 +1,7 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { db } from '../db/db';
-import * as schema from '../db/schema';
+import * as schema from '@schema';
 import { anonymous, emailOTP } from 'better-auth/plugins';
 import { nextCookies } from 'better-auth/next-js';
 import { sendOtpEmail } from '../emails/send-otp-email';

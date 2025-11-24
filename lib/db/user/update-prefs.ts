@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { db } from '../db';
-import { userPrefs } from '../schema';
+import { userPrefs } from '@schema';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { getUserPrefs } from './get-prefs';
 

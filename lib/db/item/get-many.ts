@@ -1,9 +1,9 @@
 import 'server-only';
 
 import { db } from '../db';
-import { item } from '../schema';
 import { and, desc, eq } from 'drizzle-orm';
 import { getServerUID } from '@/lib/auth/get-server-uid';
+import { item } from '@/schema';
 
 interface IFilters {
   month?: string;
