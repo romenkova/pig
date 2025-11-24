@@ -1,10 +1,17 @@
-import AnonButton from '@/features/user/ui/anon-button';
-import { routes } from '@/lib/utils';
-import { Button, Container } from '@/ui';
+'use server';
 import { PiggyBank } from 'lucide-react';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
-export default function Home() {
+import AnonButton from '@/features/user/ui/anon-button';
+import { getIsAuthenticated } from '@/lib/auth/get-is-authenticated';
+import { routes } from '@/lib/utils';
+import { Button, Container } from '@/ui';
+
+export default async function Home() {
+  const isAuthenticated = await getIsAuthenticated();
+  if (isAuthenticated) redirect(routes.currentMonth());
+
   return (
     <>
       <Container size="sm" className="text-center flex flex-col items-center">
