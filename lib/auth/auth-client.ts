@@ -5,4 +5,16 @@ export const authClient = createAuthClient({
   plugins: [emailOTPClient(), anonymousClient()],
 });
 
-export const { signIn, signUp, useSession, signOut } = authClient;
+export const {
+  signIn,
+  signUp,
+  useSession: useSessionBase,
+  signOut,
+} = authClient;
+
+export function useSession() {
+  const { data, ...rest } = useSessionBase();
+  const isAuthenticated = data?.user.id;
+
+  return { isAuthenticated, ...data, ...rest };
+}

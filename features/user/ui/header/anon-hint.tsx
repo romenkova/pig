@@ -9,11 +9,10 @@ import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 
 export const AnonHint: React.FC = () => {
-  const { data, isPending } = useSession();
+  const { user, isPending } = useSession();
   const pathname = usePathname();
 
-  const isVisible =
-    pathname !== '/sign' && !isPending && !!data?.user?.isAnonymous;
+  const isVisible = pathname !== '/sign' && !isPending && !!user?.isAnonymous;
 
   if (!isVisible) return null;
 

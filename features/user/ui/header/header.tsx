@@ -10,8 +10,7 @@ import { AnonHint } from './anon-hint';
 import { AnimatePresence, motion } from 'motion/react';
 
 export const Header: React.FC = () => {
-  const { data, isPending } = useSession();
-  const isAuthenticated = !!data?.session.id;
+  const { isAuthenticated, isPending } = useSession();
 
   return (
     <>
