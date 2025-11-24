@@ -20,6 +20,10 @@ export const ItemsView: React.FC<IProps> = ({ items }) => {
     });
   };
 
+  const filteredItems = items.filter((item) =>
+    type ? item.type === type : true
+  );
+
   return (
     <div className="space-y-2 py-8">
       <div className="flex items-center justify-between">
@@ -28,7 +32,9 @@ export const ItemsView: React.FC<IProps> = ({ items }) => {
         )}
         {!!items.length && (
           <div className="flex space-x-2 items-center justify-end w-full py-2">
-            <p className="w-full font-bold text-xl">Records ({items.length})</p>
+            <p className="w-full font-bold text-xl">
+              Records ({filteredItems.length})
+            </p>
             <Button
               onClick={() => onSetType('expense')}
               className="text-nowrap"
@@ -48,11 +54,9 @@ export const ItemsView: React.FC<IProps> = ({ items }) => {
           </div>
         )}
       </div>
-      {items
-        .filter((item) => (type ? item.type === type : true))
-        .map(({ id, ...item }) => (
-          <Item key={id} id={id} {...item} />
-        ))}
+      {filteredItems.map(({ id, ...item }) => (
+        <Item key={id} id={id} {...item} />
+      ))}
       {!items.length && (
         <>
           <ItemPlaceholder />
