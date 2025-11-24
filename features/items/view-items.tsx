@@ -12,7 +12,7 @@ interface IProps {
 export const ItemsView: React.FC<IProps> = async ({ items }) => {
   return (
     <AnimatePresence>
-      <div className="space-y-4 py-6">
+      <div className="space-y-2 py-6">
         <p className="text-center text-primary-400">
           {items.length ? 'Your records' : 'Nothing here yet'}
         </p>

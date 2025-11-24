@@ -2,11 +2,11 @@
 
 import React from 'react';
 import { ItemSelect } from '@/lib/db/types';
-import { cn, routes } from '@/lib/utils';
+import { cn, formatCurrency, routes } from '@/lib/utils';
 import Link from 'next/link';
 import { Card } from './card';
-import { CategoryIcon } from './category-icon';
 import { usePrefs } from '@/context/user-prefs-context';
+import { ItemIcon } from './item-icon';
 
 export const Item: React.FC<ItemSelect> = ({
   amount,
@@ -18,39 +18,26 @@ export const Item: React.FC<ItemSelect> = ({
 }) => {
   const { currencyLabel } = usePrefs();
 
-  const amountFormatted = new Intl.NumberFormat(
-    Intl.DateTimeFormat().resolvedOptions().locale,
-    {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }
-  ).format(amount ?? 0);
-
   return (
     <Link className="block" scroll={false} href={routes.updateItem(id)}>
-      <Card className="hover:shadow-md/5 transition-shadow">
+      <Card size="sm" className="hover:shadow-md/5 transition-shadow">
         <div className="flex space-x-4 items-center">
-          <div className="bg-primary-100 border  border-primary-200 text-primary-400 aspect-square p-2 flex items-center justify-center rounded-lg">
-            <CategoryIcon
-              strokeWidth={2.5}
-              category={category}
-              className="size-5"
-            />
-          </div>
+          <ItemIcon category={category} type={type} />
           <div className="flex justify-between w-full items-center">
             <div>
-              <div className="font-medium">{name}</div>
+              <div className="">{name}</div>
               {description && (
-                <div className="text-sm text-primary-500">{description}</div>
+                <div className="text-sm text-primary-400">{description}</div>
               )}
             </div>
             <div
               className={cn(
                 'font-medium',
-                type === 'expense' ? 'text-red-500' : 'text-emerald-500'
+                type === 'expense' ? 'text-red-800/70' : 'text-green-600/70'
               )}
             >
-              {type === 'expense' ? '-' : '+'} {amountFormatted} {currencyLabel}
+              {type === 'expense' ? '-' : '+'}{' '}
+              {formatCurrency(amount ?? 0, currencyLabel)}
             </div>
           </div>
         </div>
