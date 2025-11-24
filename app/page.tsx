@@ -1,10 +1,15 @@
+import { PiggyBank } from 'lucide-react';
+import { redirect } from 'next/navigation';
+
 import AnonButton from '@/features/user/ui/anon-button';
+import { getIsAuthenticated } from '@/lib/auth/get-is-authenticated';
 import { routes } from '@/lib/utils';
 import { Button, Container } from '@/ui';
-import { PiggyBank } from 'lucide-react';
-import Link from 'next/link';
 
-export default function Home() {
+export default async function Home() {
+  const isAuthenticated = await getIsAuthenticated();
+  if (isAuthenticated) redirect(routes.currentMonth());
+
   return (
     <>
       <Container size="sm" className="text-center flex flex-col items-center">
@@ -17,9 +22,9 @@ export default function Home() {
           Minimalistic web app for logging monthly expenses and income.
         </p>
         <div className="space-y-4 w-full max-w-[300px]">
-          <Link className="w-full block" href={routes.sign()}>
-            <Button className="w-full">Sign in</Button>
-          </Link>
+          <Button href={routes.sign()} className="w-full">
+            Sign in
+          </Button>
           <AnonButton />
         </div>
       </Container>

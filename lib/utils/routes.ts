@@ -1,4 +1,4 @@
-import { ItemSelect } from '../db/types';
+import type { ItemSelect } from '../db/types';
 import { getCurrentMonthSlug } from './get-months';
 
 export enum SearchParamsKey {

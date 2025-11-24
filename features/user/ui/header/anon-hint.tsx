@@ -4,16 +4,14 @@ import { useSession } from '@/lib/auth/auth-client';
 import { Button, Container, Hint } from '@/ui';
 import React from 'react';
 import { routes } from '@/lib/utils';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 
 export const AnonHint: React.FC = () => {
-  const { data, isPending } = useSession();
+  const { user, isPending } = useSession();
   const pathname = usePathname();
 
-  const isVisible =
-    pathname !== '/sign' && !isPending && !!data?.user?.isAnonymous;
+  const isVisible = pathname !== '/sign' && !isPending && !!user?.isAnonymous;
 
   if (!isVisible) return null;
 
@@ -39,9 +37,9 @@ export const AnonHint: React.FC = () => {
                 </p>
                 <p>Sign in, if you want to keep your data.</p>
               </div>
-              <Link href={routes.sign()}>
-                <Button size="sm">Sign in</Button>
-              </Link>
+              <Button href={routes.sign()} size="sm">
+                Sign in
+              </Button>
             </Hint>
           </Container>
         </motion.div>

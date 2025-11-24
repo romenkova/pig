@@ -10,8 +10,7 @@ import { AnonHint } from './anon-hint';
 import { AnimatePresence, motion } from 'motion/react';
 
 export const Header: React.FC = () => {
-  const { data, isPending } = useSession();
-  const isAuthenticated = !!data?.session.id;
+  const { isAuthenticated, isPending } = useSession();
 
   return (
     <>
@@ -33,11 +32,9 @@ export const Header: React.FC = () => {
           <AnimatePresence>
             {isAuthenticated && !isPending && <HeaderUserNav />}
             {!isAuthenticated && !isPending && (
-              <Link href={routes.sign()}>
-                <Button size="sm" variant="primary">
-                  Sign In
-                </Button>
-              </Link>
+              <Button size="sm" href={routes.sign()} variant="primary">
+                Sign In
+              </Button>
             )}
           </AnimatePresence>
         </Container>
