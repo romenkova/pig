@@ -2,14 +2,7 @@ import { type ReactNode } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-type TVariant =
-  | 'primary'
-  | 'secondary'
-  | 'red'
-  | 'ghost'
-  | 'white'
-  | 'red-primary'
-  | 'green';
+type TVariant = 'primary' | 'secondary' | 'red' | 'ghost' | 'white';
 type TSize = 'base' | 'sm';
 type THTMLButtonProps = React.DetailedHTMLProps<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -45,14 +38,6 @@ const variantColorsClasses: Record<TVariant, string> = {
   ),
   red: cn(
     'bg-red-50 hover:bg-red-200 text-red-800 border border-red-100 dark:border-red-300',
-    'dark:bg-red-300 dark:hover:bg-red-200 dark:text-red-950'
-  ),
-  'red-primary': cn(
-    'bg-red-100 hover:bg-red-200 text-red-950 border-red-800/10 border',
-    'dark:bg-red-300 dark:hover:bg-red-200 dark:text-red-950'
-  ),
-  green: cn(
-    'bg-green-100 hover:bg-green-200 text-green-950 border-green-800/10 border',
     'dark:bg-red-300 dark:hover:bg-red-200 dark:text-red-950'
   ),
 };
