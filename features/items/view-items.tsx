@@ -5,7 +5,6 @@ import React, { useState } from 'react';
 import { Item } from '@/ui/item';
 import { ItemSelect } from '@/lib/db/types';
 import { Button, ItemPlaceholder } from '@/ui';
-import { AnimatePresence } from 'motion/react';
 
 interface IProps {
   items: ItemSelect[];
@@ -49,13 +48,11 @@ export const ItemsView: React.FC<IProps> = ({ items }) => {
           </div>
         )}
       </div>
-      <AnimatePresence mode="popLayout">
-        {items
-          .filter((item) => (type ? item.type === type : true))
-          .map(({ id, ...item }) => (
-            <Item key={id} id={id} {...item} />
-          ))}
-      </AnimatePresence>
+      {items
+        .filter((item) => (type ? item.type === type : true))
+        .map(({ id, ...item }) => (
+          <Item key={id} id={id} {...item} />
+        ))}
       {!items.length && (
         <>
           <ItemPlaceholder />

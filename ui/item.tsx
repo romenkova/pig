@@ -25,7 +25,7 @@ export const Item: React.FC<ItemSelect> = ({
       initial={{ scale: 0.9, opacity: 0 }}
       exit={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ type: 'spring', duration: 0.7 }}
+      transition={{ type: 'spring', duration: 0.5 }}
       key={`${id}-${name}`}
     >
       <Link className="block" scroll={false} href={routes.updateItem(id)}>
