@@ -11,8 +11,10 @@ export const CreateItemView = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const isCreating = !!searchParams.get(SearchParamsKey.new);
-  const type = searchParams.get(SearchParamsKey.new);
+  const typeParam = searchParams.get(SearchParamsKey.new);
+  const isCreating = !!typeParam;
+  const type =
+    typeParam === 'income' || typeParam === 'expense' ? typeParam : 'income';
 
   const close = () => {
     const params = new URLSearchParams(searchParams.toString());
