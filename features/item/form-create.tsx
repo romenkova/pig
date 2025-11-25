@@ -44,7 +44,14 @@ export const CreateItemForm: React.FC<Props> = ({
         label="Description"
         placeholder="Salary for this month"
       />
-      <Input name="amount" label="Amount" type="number" placeholder="1000" />
+      <Input
+        name="amount"
+        label="Amount"
+        type="number"
+        placeholder="1000"
+        max={5000000}
+        min={5000000}
+      />
       <Select name="category" label="Category" defaultValue="other">
         {categories.map(({ id, label }) => (
           <option key={`${id}-${label}`} value={id ?? 'other'}>
