@@ -1,13 +1,12 @@
 'use client';
 
 import React from 'react';
-
 import { Card } from '@/ui';
 import { MonthSelector } from './ui/month-selector';
 import { useMonthSlug } from '@/hooks';
-import { formatCurrency, formatSlugToLabel } from '@/lib/utils';
+import { formatSlugToLabel } from '@/lib/utils';
 import { Summary } from './types';
-import { usePrefs } from '@/context/user-prefs-context';
+import { MonthItem } from './ui/month-item';
 
 export const MonthSummaryView: React.FC<Summary> = ({
   total,
@@ -16,29 +15,35 @@ export const MonthSummaryView: React.FC<Summary> = ({
   daysCount,
 }) => {
   const { month } = useMonthSlug();
-  const { currencyLabel } = usePrefs();
 
   return (
     <div className="space-y-10">
       <MonthSelector />
-      <Card className="my-4 space-y-2" title={formatSlugToLabel(month)}>
-        <div className="flex justify-between">
-          <div>Total income</div>
-          <div>{formatCurrency(total.income, currencyLabel)}</div>
-        </div>
-        <div className="flex justify-between">
-          <div>Total expense</div>
-          <div>{formatCurrency(total.expense, currencyLabel)}</div>
-        </div>
-        <div className="flex justify-between">
-          <div>Left</div>
-          <div>{formatCurrency(diff, currencyLabel)}</div>
-        </div>
-        <div className="flex justify-between">
-          <div>Daily ({daysCount} days)</div>
-          <div>{formatCurrency(daily, currencyLabel)}</div>
-        </div>
-      </Card>
+      <div>
+        <div className="text-2xl font-bold">{formatSlugToLabel(month)}</div>
+        <Card className="my-4 space-y-2">
+          <MonthItem
+            title="Total income"
+            description="Sum of all income records"
+            amount={total.income}
+          />
+          <MonthItem
+            title="Total expense"
+            description="Sum of all expense records"
+            amount={total.expense}
+          />
+          <MonthItem
+            title="Income left"
+            description="Expenses - Income"
+            amount={diff}
+          />
+          <MonthItem
+            title={`Daily (${daysCount} days)`}
+            description="How much you can spend per day"
+            amount={daily}
+          />
+        </Card>
+      </div>
     </div>
   );
 };

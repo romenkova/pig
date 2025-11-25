@@ -50,7 +50,7 @@ export const CreateItemForm: React.FC<Props> = ({
         type="number"
         placeholder="1000"
         max={5000000}
-        min={5000000}
+        min={-5000000}
       />
       <Select name="category" label="Category" defaultValue="other">
         {categories.map(({ id, label }) => (

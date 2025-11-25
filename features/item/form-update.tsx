@@ -66,7 +66,7 @@ export const UpdateItemForm: React.FC<IProps> = ({ close, item }) => {
         defaultValue={item?.amount as number}
         placeholder="1000"
         max={5000000}
-        min={5000000}
+        min={-5000000}
       />
       <Select
         name="category"
