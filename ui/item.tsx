@@ -29,20 +29,18 @@ export const Item: React.FC<ItemSelect> = ({
     >
       <Link className="block" scroll={false} href={routes.updateItem(id)}>
         <Card size="sm" className="hover:shadow-md/5 transition-shadow">
-          <div className="flex space-x-4 items-start">
+          <div className="flex space-x-4 items-center">
             <ItemIcon category={category} type={type} />
             <div className="flex justify-between w-full items-center">
-              <div className="pr-4">
-                <div className="line-clamp-3 leading-5">{name}</div>
+              <div>
+                <div className="">{name}</div>
                 {description && (
-                  <div className="text-sm text-primary-400 line-clamp-3 pt-1">
-                    {description}
-                  </div>
+                  <div className="text-sm text-primary-400">{description}</div>
                 )}
               </div>
               <div
                 className={cn(
-                  'font-medium text-nowrap',
+                  'font-medium',
                   type === 'expense' ? 'text-red-muted' : 'text-green-muted'
                 )}
               >
