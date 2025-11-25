@@ -18,7 +18,8 @@ export const CreateItemView = () => {
   const close = () => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete(SearchParamsKey.new);
-    router.push(`${pathname}?${params.toString()}`);
+    const qs = params.toString();
+    router.push(qs ? `${pathname}?${qs}` : pathname);
   };
 
   return (
