@@ -1,0 +1,113 @@
+import { type ReactNode } from 'react';
+import { LoaderCircle } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import Link from 'next/link';
+
+type TVariant = 'primary' | 'secondary' | 'red' | 'ghost' | 'white';
+type TSize = 'base' | 'sm';
+type THTMLButtonProps = React.DetailedHTMLProps<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  HTMLButtonElement
+>;
+
+export interface IProps extends THTMLButtonProps {
+  children?: ReactNode;
+  className?: string;
+  variant?: TVariant;
+  size?: TSize;
+  onClick?: () => void;
+  isLoading?: boolean;
+  Icon?: React.FC<{ className?: string }>;
+  href?: string;
+}
+
+const variantColorsClasses: Record<TVariant, string> = {
+  primary: cn(
+    'bg-primary-800 hover:bg-primary-950 text-primary-50 border border-primary-950',
+    'dark:bg-primary-200 dark:hover:bg-primary-300 dark:text-primary-950'
+  ),
+  secondary: cn(
+    'bg-primary-100 hover:bg-primary-200 border border-primary-200 dark:border-primary-500 text-primary-950',
+    'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-50'
+  ),
+  white: cn(
+    'bg-white hover:bg-primary-100 border border-primary-200 dark:border-primary-500 text-primary-950',
+    'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-50'
+  ),
+  ghost: cn(
+    'text-primary-950 hover:bg-primary-100 border border-transparent',
+    'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-50'
+  ),
+  red: cn(
+    'bg-red-50 hover:bg-red-200 text-red-800 border border-red-100 dark:border-red-300',
+    'dark:bg-red-300 dark:hover:bg-red-200 dark:text-red-950'
+  ),
+};
+
+const sizeClasses: Record<TSize, string> = {
+  base: 'cursor-pointer px-3 py-2 rounded-xl text-base',
+  sm: 'cursor-pointer px-3 py-1 rounded-xl text-sm',
+};
+
+const iconSizeClasses: Record<TSize, string> = {
+  base: 'size-5',
+  sm: 'size-4.5',
+};
+
+export const Button: React.FC<IProps> = ({
+  children,
+  className,
+  variant = 'primary',
+  size = 'base',
+  onClick,
+  disabled,
+  isLoading,
+  Icon,
+  type = 'button',
+  href,
+  ...props
+}) => {
+  const classNames = cn(
+    sizeClasses[size],
+    variantColorsClasses[variant],
+    disabled && 'opacity-50 pointer-events-none',
+    'transition-all relative flex justify-center items-center cursor-pointer',
+    className
+  );
+
+  const innerComponents = (
+    <>
+      {Icon && (
+        <Icon className={cn(children && 'mr-2', iconSizeClasses[size])} />
+      )}
+      {isLoading && (
+        <LoaderCircle
+          className={cn('absolute animate-spin', iconSizeClasses[size])}
+        />
+      )}
+      <span className={cn(isLoading && 'opacity-0')}>{children}</span>
+    </>
+  );
+
+  if (href)
+    return (
+      <Link
+        href={href}
+        className={classNames}
+        onClick={disabled || isLoading ? undefined : onClick}
+      >
+        {innerComponents}
+      </Link>
+    );
+
+  return (
+    <button
+      {...props}
+      type={type}
+      className={classNames}
+      onClick={isLoading ? undefined : onClick}
+    >
+      {innerComponents}
+    </button>
+  );
+};
