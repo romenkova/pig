@@ -1,4 +1,4 @@
-import React, { RefObject } from 'react';
+import React from 'react';
 
 const currencySigns: string[] = [
   '$',
@@ -17,10 +17,10 @@ const currencySigns: string[] = [
 ];
 
 interface IProps {
-  inputRef: RefObject<HTMLInputElement | null>;
+  onChange?: (value: string) => void;
 }
 
-export const CurrencySigns: React.FC<IProps> = ({ inputRef }) => {
+export const CurrencySigns: React.FC<IProps> = ({ onChange }) => {
   return (
     <div className="mt-2 text-sm w-full flex justify-between text-primary-400">
       {currencySigns.map((sign) => (
@@ -28,9 +28,7 @@ export const CurrencySigns: React.FC<IProps> = ({ inputRef }) => {
           key={sign}
           className="cursor-pointer px-1 hover:text-primary-800 transition-colors"
           type="button"
-          onClick={() => {
-            if (inputRef.current) inputRef.current.value = sign;
-          }}
+          onClick={() => onChange?.(sign)}
         >
           {sign}
         </button>
