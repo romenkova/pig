@@ -52,7 +52,8 @@ export const userPrefs = pgTable('prefs', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   userId: text('user_id')
     .notNull()
-    .references(() => user.id, { onDelete: 'cascade' }),
+    .references(() => user.id, { onDelete: 'cascade' })
+    .unique(),
   currencyLabel: varchar({ length: 5 }).notNull().default('$'),
 });
 

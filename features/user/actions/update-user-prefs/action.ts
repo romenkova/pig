@@ -4,16 +4,17 @@ import { updateUserPrefs } from '@/lib/db/user/update-prefs';
 import { revalidateTag } from 'next/cache';
 import z from 'zod';
 import { formatValidationErrors } from '@/lib/utils';
-import { updateUserPrefsSchema, UpdateUserPrefsSchemaType } from './schema';
+import { UpdateUserPrefsSchemaType } from './schema';
 
 export async function updateUserPrefsAction(data: UpdateUserPrefsSchemaType) {
   try {
-    const parsedInput = updateUserPrefsSchema.parse(data);
+    const { status } = await updateUserPrefs({
+      currencyLabel: data.currencyLabel,
+    });
 
-    await updateUserPrefs({ currencyLabel: parsedInput.currencyLabel });
     revalidateTag('user-prefs', 'max');
 
-    return { data: { ok: true } };
+    return { data: { status } };
   } catch (error) {
     if (error instanceof z.ZodError)
       return {

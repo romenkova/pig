@@ -3,25 +3,34 @@ import 'server-only';
 import { db } from '../db';
 import { userPrefs } from '@schema';
 import { getServerUID } from '@/lib/auth/get-server-uid';
-import { getUserPrefs } from './get-prefs';
+import { createSelectSchema } from 'drizzle-zod';
+import z from 'zod';
 
-export type UpdatePrefsInput = Omit<typeof userPrefs.$inferInsert, 'userId'>;
+export const updateUserPrefsSchema = createSelectSchema(userPrefs).omit({
+  userId: true,
+  id: true,
+});
+
+export type UpdatePrefsInput = z.infer<typeof updateUserPrefsSchema>;
 
 export async function updateUserPrefs(values: UpdatePrefsInput) {
-  const userId = await getServerUID();
-  const existingPrefs = await getUserPrefs(userId);
+  try {
+    const userId = await getServerUID();
+    const updatedValues = { ...values };
 
-  if (!existingPrefs?.id)
+    const parsed = updateUserPrefsSchema.parse(updatedValues);
+
     await db
       .insert(userPrefs)
-      .values({ userId })
+      .values({ ...parsed, userId })
       .onConflictDoUpdate({
-        target: userPrefs.id,
-        set: { ...values, userId },
+        target: userPrefs.userId,
+        set: parsed,
       });
-  else {
-    await db.update(userPrefs).set(values);
-  }
 
-  return 'ok';
+    return { status: 'ok' };
+  } catch (error) {
+    console.error('Error updating user prefs:', error);
+    throw new Error('Failed to update preferences');
+  }
 }

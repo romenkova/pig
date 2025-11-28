@@ -30,7 +30,7 @@ export function PrefsForm() {
     startTransition(async () => {
       const res = await updateUserPrefsAction(data);
 
-      if (res.data?.ok) {
+      if (res.data?.status === 'ok') {
         await refetch();
         toast.success('Saved');
         return;
