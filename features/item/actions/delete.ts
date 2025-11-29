@@ -3,10 +3,15 @@ import { deleteItem } from '@/lib/db/item/delete';
 import { revalidatePath } from 'next/cache';
 
 export async function deleteItemAction(id: number) {
-  if (!id) return;
+  try {
+    if (!id) return { data: { status: 'error' } };
 
-  await deleteItem(id);
-  revalidatePath('/');
+    const { status } = await deleteItem(id);
+    revalidatePath('/');
 
-  return { ok: true };
+    return { data: { status } };
+  } catch (error) {
+    console.error('Can not delete item:', error);
+    return { data: { status: 'error' } };
+  }
 }

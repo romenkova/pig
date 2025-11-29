@@ -1,20 +1,25 @@
 'use server';
+
 import { createItem } from '@/lib/db/item/create';
-import { ItemUpdate } from '@/lib/db/types';
 import { revalidatePath } from 'next/cache';
+import { ItemSchemaType } from './item-schema';
+import z from 'zod';
+import { formatValidationErrors } from '@/lib/utils';
 
-export async function createItemAction(formData: FormData) {
-  const payload = {
-    name: String(formData.get('name')),
-    description: String(formData.get('description')),
-    amount: Number(formData.get('amount')),
-    type: String(formData.get('type')),
-    month: String(formData.get('month')),
-    category: String(formData.get('category')),
-  };
+export async function createItemAction(data: ItemSchemaType) {
+  try {
+    const { status } = await createItem(data);
+    revalidatePath('/');
 
-  await createItem(payload as ItemUpdate);
-  revalidatePath('/');
+    return { data: { status } };
+  } catch (error) {
+    if (error instanceof z.ZodError)
+      return {
+        validationErrors: formatValidationErrors<ItemSchemaType>(error),
+      };
 
-  return { ok: true };
+    // TODO: should be through logger
+    console.error('Server error:', error);
+    return { serverError: 'Update failed' };
+  }
 }

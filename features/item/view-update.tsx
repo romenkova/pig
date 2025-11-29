@@ -1,10 +1,10 @@
 'use client';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-import { UpdateItemForm } from './form-update';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Drawer } from '@/ui';
 import { ItemSelect } from '@/lib/db/types';
 import { SearchParamsKey } from '@/lib/utils';
+import { ItemForm } from './form-item';
 
 interface IProps {
   item: ItemSelect | null;
@@ -23,13 +23,15 @@ export const UpdateItemView: React.FC<IProps> = ({ item }) => {
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
+  if (!item) return null;
+
   return (
     <Drawer isOpen={!!id} onOpenChange={close}>
       <div className="mb-4">
         <div className="text-xl font-bold ">Edit record</div>
         <p className="text-primary-500 text-sm">{item?.name}</p>
       </div>
-      <UpdateItemForm item={item} close={close} />
+      <ItemForm item={item} close={close} />
     </Drawer>
   );
 };

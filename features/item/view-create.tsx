@@ -1,9 +1,9 @@
 'use client';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { SearchParamsKey } from '@/lib/utils';
 import { Drawer } from '@/ui';
-import { CreateItemForm } from './form-create';
+import { ItemForm } from './form-item';
 
 export const CreateItemView = () => {
   const searchParams = useSearchParams();
@@ -25,7 +25,7 @@ export const CreateItemView = () => {
   return (
     <Drawer isOpen={isCreating} onOpenChange={close}>
       <div className="text-xl font-bold mb-4">Add new record</div>
-      <CreateItemForm defaultType={type} close={close} />
+      <ItemForm defaultType={type} close={close} />
     </Drawer>
   );
 };

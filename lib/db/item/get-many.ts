@@ -10,6 +10,8 @@ interface IFilters {
 }
 
 export async function getItems({ month }: IFilters) {
+  if (!month || typeof month !== 'string') return [];
+
   const userId = await getServerUID();
   const filters = [eq(item.userId, userId)];
 

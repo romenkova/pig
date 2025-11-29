@@ -14,23 +14,18 @@ export const updateUserPrefsSchema = createSelectSchema(userPrefs).omit({
 export type UpdatePrefsInput = z.infer<typeof updateUserPrefsSchema>;
 
 export async function updateUserPrefs(values: UpdatePrefsInput) {
-  try {
-    const userId = await getServerUID();
-    const updatedValues = { ...values };
+  const userId = await getServerUID();
+  const updatedValues = { ...values };
 
-    const parsed = updateUserPrefsSchema.parse(updatedValues);
+  const parsed = updateUserPrefsSchema.parse(updatedValues);
 
-    await db
-      .insert(userPrefs)
-      .values({ ...parsed, userId })
-      .onConflictDoUpdate({
-        target: userPrefs.userId,
-        set: parsed,
-      });
+  await db
+    .insert(userPrefs)
+    .values({ ...parsed, userId })
+    .onConflictDoUpdate({
+      target: userPrefs.userId,
+      set: parsed,
+    });
 
-    return { status: 'ok' };
-  } catch (error) {
-    console.error('Error updating user prefs:', error);
-    throw new Error('Failed to update preferences');
-  }
+  return { status: 'ok' };
 }

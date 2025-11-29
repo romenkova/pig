@@ -10,8 +10,10 @@ import {
   index,
 } from 'drizzle-orm/pg-core';
 
-export const itemTypeEnum = pgEnum('type', ['income', 'expense']);
-export const itemCategoryEnum = pgEnum('category', [
+export const types = ['income', 'expense'] as const;
+export const itemTypeEnum = pgEnum('type', types);
+
+export const categories = [
   'other',
   'credit',
   'utilities',
@@ -25,7 +27,8 @@ export const itemCategoryEnum = pgEnum('category', [
   'entertainment',
   'education',
   'savings',
-]);
+] as const;
+export const itemCategoryEnum = pgEnum('category', categories);
 
 export const item = pgTable('item', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
