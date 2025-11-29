@@ -1,12 +1,12 @@
 'use server';
 
-import { createItem } from '@/lib/db/item/create';
+import { createItem, CreateItemInput } from '@/lib/db/item/create';
 import { revalidatePath } from 'next/cache';
 import { ItemSchemaType } from './item-schema';
 import z from 'zod';
 import { formatValidationErrors } from '@/lib/utils';
 
-export async function createItemAction(data: ItemSchemaType) {
+export async function createItemAction(data: CreateItemInput) {
   try {
     const { status } = await createItem(data);
     revalidatePath('/');

@@ -14,9 +14,7 @@ export const createItemSchema = createSelectSchema(item).omit({
 
 export type CreateItemInput = z.infer<typeof createItemSchema>;
 
-export async function createItem(
-  values: Omit<typeof item.$inferInsert, 'userId'>
-) {
+export async function createItem(values: CreateItemInput) {
   const userId = await getServerUID();
 
   const parsed = createItemSchema.parse(values);

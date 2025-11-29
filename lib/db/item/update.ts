@@ -14,10 +14,7 @@ export const updateItemSchema = createUpdateSchema(item).omit({
 
 export type UpdateItemInput = z.infer<typeof updateItemSchema>;
 
-export async function updateItem(
-  id: number,
-  values: Omit<typeof item.$inferInsert, 'userId'>
-) {
+export async function updateItem(id: number, values: UpdateItemInput) {
   const parsed = updateItemSchema.parse(values);
   const userId = await getServerUID();
 

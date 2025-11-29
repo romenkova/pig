@@ -4,9 +4,9 @@ import { revalidatePath } from 'next/cache';
 import { ItemSchemaType } from './item-schema';
 import z from 'zod';
 import { formatValidationErrors } from '@/lib/utils';
-import { updateItem } from '@/lib/db/item/update';
+import { updateItem, UpdateItemInput } from '@/lib/db/item/update';
 
-export async function updateItemAction(id: number, data: ItemSchemaType) {
+export async function updateItemAction(id: number, data: UpdateItemInput) {
   try {
     const { status } = await updateItem(id, data);
     revalidatePath('/');
