@@ -22,6 +22,7 @@ export async function updateUserPrefsAction(data: UpdateUserPrefsSchemaType) {
           formatValidationErrors<UpdateUserPrefsSchemaType>(error),
       };
 
+    // TODO: should be through logger
     console.error('Server error:', error);
     return { serverError: 'Update failed' };
   }
