@@ -14,16 +14,24 @@ export const userPrefsSchema = createSelectSchema(userPrefs).omit({
 export type UserPrefsSchema = z.infer<typeof userPrefsSchema>;
 
 export async function updateUserPrefs(values: UserPrefsSchema) {
-  const userId = await getServerUID();
-  const parsed = userPrefsSchema.parse(values);
+  try {
+    const userId = await getServerUID();
+    const parsed = userPrefsSchema.parse(values);
 
-  await db
-    .insert(userPrefs)
-    .values({ ...parsed, userId })
-    .onConflictDoUpdate({
-      target: userPrefs.userId,
-      set: parsed,
-    });
+    await db
+      .insert(userPrefs)
+      .values({ ...parsed, userId })
+      .onConflictDoUpdate({
+        target: userPrefs.userId,
+        set: parsed,
+      });
 
-  return { status: 'ok' };
+    return { status: 'ok' };
+  } catch (error) {
+    if ((error as { message: string })?.message === 'Unauthorized') throw error;
+
+    if (error instanceof z.ZodError) throw error;
+
+    return { status: 'error' };
+  }
 }

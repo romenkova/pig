@@ -6,6 +6,8 @@ import { eq } from 'drizzle-orm';
 
 export async function getUserPrefs(userId: string) {
   try {
+    if (!userId) return { status: 'error', data: null };
+
     const prefs = await db
       .select()
       .from(userPrefs)

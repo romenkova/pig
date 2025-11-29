@@ -51,6 +51,8 @@ export function dateToSlug(date: Date) {
 export function slugToDaysCount(slug: string) {
   const [month, year] = slug.split('-');
 
+  if (!month || !year) return null;
+
   const monthIndex = months.findIndex((m) => month === m);
   if (monthIndex === -1) return null;
 

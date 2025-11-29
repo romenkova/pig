@@ -15,11 +15,19 @@ export const createItemSchema = createSelectSchema(item).omit({
 export type CreateItemInput = z.infer<typeof createItemSchema>;
 
 export async function createItem(values: CreateItemInput) {
-  const userId = await getServerUID();
+  try {
+    const userId = await getServerUID();
 
-  const parsed = createItemSchema.parse(values);
+    const parsed = createItemSchema.parse(values);
 
-  await db.insert(item).values({ ...parsed, userId });
+    await db.insert(item).values({ ...parsed, userId });
 
-  return { status: 'ok' };
+    return { status: 'ok' };
+  } catch (error) {
+    if ((error as { message: string })?.message === 'Unauthorized') throw error;
+
+    if (error instanceof z.ZodError) throw error;
+
+    return { status: 'error' };
+  }
 }

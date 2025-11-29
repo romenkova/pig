@@ -15,13 +15,23 @@ export const updateItemSchema = createUpdateSchema(item).omit({
 export type UpdateItemInput = z.infer<typeof updateItemSchema>;
 
 export async function updateItem(id: number, values: UpdateItemInput) {
-  const parsed = updateItemSchema.parse(values);
-  const userId = await getServerUID();
+  try {
+    if (!id) return { status: 'error' };
 
-  await db
-    .update(item)
-    .set(parsed)
-    .where(and(eq(item.id, id), eq(item.userId, userId)));
+    const parsed = updateItemSchema.parse(values);
+    const userId = await getServerUID();
 
-  return { status: 'ok' };
+    await db
+      .update(item)
+      .set(parsed)
+      .where(and(eq(item.id, id), eq(item.userId, userId)));
+
+    return { status: 'ok' };
+  } catch (error) {
+    if ((error as { message: string })?.message === 'Unauthorized') throw error;
+
+    if (error instanceof z.ZodError) throw error;
+
+    return { status: 'error' };
+  }
 }
