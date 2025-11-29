@@ -8,10 +8,17 @@ export async function transferItemsToUser(
   prevUserId: string,
   newUserId: string
 ) {
-  await db
-    .update(item)
-    .set({ userId: newUserId })
-    .where(eq(item.userId, prevUserId));
+  try {
+    if (!prevUserId || !newUserId) return { status: 'error' };
 
-  return 'ok';
+    await db
+      .update(item)
+      .set({ userId: newUserId })
+      .where(eq(item.userId, prevUserId));
+
+    return { status: 'ok' };
+  } catch (error) {
+    console.error('Can not transfer items', error);
+    return { status: 'error' };
+  }
 }

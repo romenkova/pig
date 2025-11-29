@@ -3,25 +3,27 @@ import 'server-only';
 import { db } from '../db';
 import { userPrefs } from '@schema';
 import { getServerUID } from '@/lib/auth/get-server-uid';
-import { getUserPrefs } from './get-prefs';
+import { createSelectSchema } from 'drizzle-zod';
+import z from 'zod';
 
-export type UpdatePrefsInput = Omit<typeof userPrefs.$inferInsert, 'userId'>;
+export const userPrefsSchema = createSelectSchema(userPrefs).omit({
+  userId: true,
+  id: true,
+});
 
-export async function updateUserPrefs(values: UpdatePrefsInput) {
+export type UserPrefsSchema = z.infer<typeof userPrefsSchema>;
+
+export async function updateUserPrefs(values: UserPrefsSchema) {
   const userId = await getServerUID();
-  const existingPrefs = await getUserPrefs(userId);
+  const parsed = userPrefsSchema.parse(values);
 
-  if (!existingPrefs?.id)
-    await db
-      .insert(userPrefs)
-      .values({ userId })
-      .onConflictDoUpdate({
-        target: userPrefs.id,
-        set: { ...values, userId },
-      });
-  else {
-    await db.update(userPrefs).set(values);
-  }
+  await db
+    .insert(userPrefs)
+    .values({ ...parsed, userId })
+    .onConflictDoUpdate({
+      target: userPrefs.userId,
+      set: parsed,
+    });
 
-  return 'ok';
+  return { status: 'ok' };
 }

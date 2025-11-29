@@ -130,9 +130,7 @@ export const Input: React.FC<IProps> = ({
         )}
       </div>
       {error && (
-        <div className="text-sm text-red-800 dark:text-red-400 absolute">
-          {error}
-        </div>
+        <div className="text-sm text-red-800 dark:text-red-400">{error}</div>
       )}
     </div>
   );

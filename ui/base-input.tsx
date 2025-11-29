@@ -34,7 +34,7 @@ export const BaseInput: React.FC<IProps> = ({
         !disabled &&
           error &&
           cn(
-            'border-red-50 bg-red-50 outline-red-200',
+            'border-red-200 bg-red-50 outline-red-200',
             'dark:border-red-400 dark:bg-neutral-800 dark:outline-red-800'
           ),
         !disabled &&

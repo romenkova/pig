@@ -1,36 +1,60 @@
 'use client';
 
 import { useTransition } from 'react';
-import { sendOtpAction } from './actions/send-otp-action';
 import { Button, Input, toast } from '@/ui';
+import { sendOtpAction } from './actions/send-otp/action';
+import { useForm } from 'react-hook-form';
+import { sendOtpSchema, SendOtpSchemaType } from './actions/send-otp/schema';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 interface IProps {
   onSent: (email: string) => void;
 }
 
 export function AuthForm({ onSent }: IProps) {
-  const [isSendPending, startSendTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
-  async function handle(formData: FormData) {
-    const res = await sendOtpAction(formData);
-    if (res.ok) {
-      toast.success('Email sent');
-      onSent(res.email);
-    }
-  }
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setError,
+  } = useForm<SendOtpSchemaType>({
+    resolver: zodResolver(sendOtpSchema),
+    defaultValues: { email: '' },
+  });
+
+  const onSubmit = handleSubmit(async (data) => {
+    startTransition(async () => {
+      const res = await sendOtpAction(data);
+
+      if (res.data?.status === 'ok') {
+        onSent(data.email);
+        toast.success('Email is sent');
+        return;
+      }
+
+      if (res.validationErrors) {
+        res.validationErrors.forEach(({ fieldName, message }) => {
+          setError(fieldName, { message });
+        });
+        return;
+      }
+
+      if (res.serverError) toast.error(res.serverError);
+    });
+  });
 
   return (
-    <form
-      action={(fd) => startSendTransition(() => handle(fd))}
-      className="space-y-4 pb-4"
-    >
+    <form className="space-y-4 pb-4" onSubmit={onSubmit}>
       <Input
         type="email"
-        name="email"
         label="Email"
         placeholder="email@email.com"
+        error={errors.email?.message}
+        {...register('email')}
       />
-      <Button type="submit" isLoading={isSendPending}>
+      <Button type="submit" isLoading={isPending}>
         Send confirmation email
       </Button>
     </form>

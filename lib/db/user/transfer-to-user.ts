@@ -8,10 +8,17 @@ export async function transferPrefsToUser(
   prevUserId: string,
   newUserId: string
 ) {
-  await db
-    .update(userPrefs)
-    .set({ userId: newUserId })
-    .where(eq(userPrefs.userId, prevUserId));
+  try {
+    if (!prevUserId || !newUserId) return { status: 'error' };
 
-  return 'ok';
+    await db
+      .update(userPrefs)
+      .set({ userId: newUserId })
+      .where(eq(userPrefs.userId, prevUserId));
+
+    return { status: 'ok' };
+  } catch (error) {
+    console.error('Can not transfer prefs', error);
+    return { status: 'error' };
+  }
 }

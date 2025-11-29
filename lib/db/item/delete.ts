@@ -6,8 +6,16 @@ import { getServerUID } from '@/lib/auth/get-server-uid';
 import { item } from '@/schema';
 
 export async function deleteItem(id: number) {
-  const userId = await getServerUID();
+  try {
+    if (!id || !Number.isInteger(id)) return { status: 'error' };
 
-  await db.delete(item).where(and(eq(item.id, id), eq(item.userId, userId)));
-  return 'ok';
+    const userId = await getServerUID();
+    await db.delete(item).where(and(eq(item.id, id), eq(item.userId, userId)));
+
+    return { status: 'ok' };
+  } catch (error) {
+    if ((error as { message: string })?.message === 'Unauthorized') throw error;
+    console.error('Can not delete item', error);
+    return { status: 'error' };
+  }
 }

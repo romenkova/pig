@@ -10,7 +10,7 @@ interface IProps {
 }
 
 export const Items: React.FC<IProps> = async ({ month }) => {
-  const items = await getItemsQuery({ month });
+  const { data: items } = await getItemsQuery({ month });
 
-  return <ItemsView items={items} />;
+  return <ItemsView items={items ?? []} />;
 };

@@ -4,14 +4,24 @@ import { db } from '../db';
 import { item } from '@schema';
 import { and, eq } from 'drizzle-orm';
 import { getServerUID } from '@/lib/auth/get-server-uid';
+import { createUpdateSchema } from 'drizzle-zod';
+import z from 'zod';
 
-export async function updateItem(id: number, values: typeof item.$inferInsert) {
+export const updateItemSchema = createUpdateSchema(item).omit({
+  userId: true,
+  createdAt: true,
+});
+
+export type UpdateItemInput = z.infer<typeof updateItemSchema>;
+
+export async function updateItem(id: number, values: UpdateItemInput) {
+  const parsed = updateItemSchema.parse(values);
   const userId = await getServerUID();
 
   await db
     .update(item)
-    .set(values)
+    .set(parsed)
     .where(and(eq(item.id, id), eq(item.userId, userId)));
 
-  return 'ok';
+  return { status: 'ok' };
 }

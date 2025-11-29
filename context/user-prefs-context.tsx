@@ -7,7 +7,7 @@ interface ContextValue {
 }
 
 const defaultValue: ContextValue | null = {
-  currencyLabel: '',
+  currencyLabel: '$',
   refetch: async () => undefined,
 };
 
@@ -26,7 +26,7 @@ export const UserPrefsProvider: React.FC<
 
   const refetch = async () => {
     const prefs = await getUserPrefsQueryClient();
-    setValue(prefs);
+    if (prefs.status === 'ok') setValue(prefs.data);
   };
 
   return (

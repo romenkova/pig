@@ -5,6 +5,6 @@ export const getItemQuery = async (id?: string) => {
 
   const idNum = +id;
 
-  const item = await getItem(idNum);
-  return item;
+  const { data } = await getItem(idNum);
+  return data;
 };

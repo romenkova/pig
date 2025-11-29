@@ -1,22 +1,26 @@
 'use server';
 
-import { updateItem } from '@/lib/db/item/update';
-import { ItemUpdate } from '@/lib/db/types';
 import { revalidatePath } from 'next/cache';
+import z from 'zod';
+import { formatValidationErrors } from '@/lib/utils';
+import { updateItem, UpdateItemInput } from '@/lib/db/item/update';
 
-export async function updateItemAction(formData: FormData) {
-  const payload = {
-    name: String(formData.get('name')),
-    description: String(formData.get('description')),
-    amount: Number(formData.get('amount')),
-    type: String(formData.get('type')),
-    category: String(formData.get('category')),
-  };
+export async function updateItemAction(id: number, data: UpdateItemInput) {
+  try {
+    const { status } = await updateItem(id, data);
+    revalidatePath('/');
 
-  const id = Number(formData.get('id'));
+    return { data: { status } };
+  } catch (error) {
+    if ((error as { message: string })?.message === 'Unauthorized') throw error;
 
-  await updateItem(id, payload as ItemUpdate);
-  revalidatePath('/');
+    if (error instanceof z.ZodError)
+      return {
+        validationErrors: formatValidationErrors<UpdateItemInput>(error),
+      };
 
-  return { ok: true };
+    // TODO: should be through logger
+    console.error('Server error:', error);
+    return { serverError: 'Update failed' };
+  }
 }

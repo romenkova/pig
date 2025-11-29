@@ -1,42 +1,64 @@
 'use client';
-
-import { useRef, useTransition } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useTransition } from 'react';
 import { Button, Input, toast } from '@/ui';
 import { usePrefs } from '@/context/user-prefs-context';
-import { updateUserPrefsAction } from './actions/update-user-prefs';
+import { updateUserPrefsAction } from './actions/update-user-prefs/action';
 import { CurrencySigns } from './ui/currency-signs';
+import {
+  updateUserPrefsSchema,
+  UpdateUserPrefsSchemaType,
+} from './actions/update-user-prefs/schema';
 
 export function PrefsForm() {
   const { currencyLabel, refetch } = usePrefs();
-  const [isSavePending, startPrefsTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
-  const inputRef = useRef<HTMLInputElement>(null);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setError,
+    setValue,
+  } = useForm<UpdateUserPrefsSchemaType>({
+    resolver: zodResolver(updateUserPrefsSchema),
+    defaultValues: { currencyLabel: currencyLabel ?? '' },
+  });
 
-  async function handle(formData: FormData) {
-    const res = await updateUserPrefsAction(formData);
+  const onSubmit = handleSubmit(async (data) => {
+    startTransition(async () => {
+      const res = await updateUserPrefsAction(data);
 
-    if (res.ok) {
-      await refetch();
-      toast.success('Saved');
-    }
-  }
+      if (res.data?.status === 'ok') {
+        await refetch();
+        toast.success('Saved');
+        return;
+      }
+
+      if (res.validationErrors) {
+        res.validationErrors.forEach(({ fieldName, message }) => {
+          setError(fieldName, { message });
+        });
+        return;
+      }
+
+      if (res.serverError) toast.error(res.serverError);
+    });
+  });
 
   return (
-    <form
-      action={(fd) => startPrefsTransition(() => handle(fd))}
-      className="space-y-4 pb-4"
-    >
+    <form className="space-y-4 pb-4" onSubmit={onSubmit}>
       <div>
         <Input
           placeholder="$"
-          ref={inputRef}
           label="Currency label"
-          name="currencyLabel"
-          defaultValue={currencyLabel ?? ''}
+          {...register('currencyLabel')}
+          error={errors.currencyLabel?.message}
         />
-        <CurrencySigns inputRef={inputRef} />
+        <CurrencySigns onChange={(value) => setValue('currencyLabel', value)} />
       </div>
-      <Button type="submit" className="w-full" isLoading={isSavePending}>
+      <Button type="submit" className="w-full" isLoading={isPending}>
         Save
       </Button>
     </form>

@@ -1,36 +1,72 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useTransition } from 'react';
 import { Button, OtpInput, toast } from '@/ui';
-import { confirmOtpAction } from './actions/confirm-otp-action';
+import { confirmOtpAction } from './actions/confirm-otp/action';
 import { useSession } from '@/lib/auth/auth-client';
 import { routes } from '@/lib/utils';
+import {
+  confirmOtpSchema,
+  ConfirmOtpSchemaType,
+} from './actions/confirm-otp/schema';
+import { Controller, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 export function ConfirmForm({ email = '' }) {
   const { user } = useSession();
   const [isConfirmPending, startConfirmTransition] = useTransition();
-  const [otp, setOtp] = useState('');
 
-  async function handle(formData: FormData) {
-    if (user?.isAnonymous) formData.set('uid', user.id ?? '');
+  const {
+    handleSubmit,
+    formState: { errors },
+    setError,
+    setValue,
+    control,
+  } = useForm<ConfirmOtpSchemaType>({
+    resolver: zodResolver(confirmOtpSchema),
+    defaultValues: { email, otp: '', anonUID: '' },
+  });
 
-    formData.set('email', email);
-    formData.set('otp', otp);
+  const onSubmit = handleSubmit((data) => {
+    startConfirmTransition(async () => {
+      const res = await confirmOtpAction(data);
 
-    const res = await confirmOtpAction(formData);
+      if (res.data?.status === 'ok') {
+        toast.success('Code verified');
+        window.location.href = routes.currentMonth();
+      }
 
-    if (res.ok) {
-      toast.success('Code verified');
-      window.location.href = routes.currentMonth();
-    }
-  }
+      if (res.validationErrors) {
+        // TODO: need to handle email validation error
+        res.validationErrors.forEach(({ fieldName, message }) => {
+          setError(fieldName, { message });
+        });
+        return;
+      }
+
+      if (res.serverError) toast.error(res.serverError);
+    });
+  });
 
   return (
     <form
-      action={(fd) => startConfirmTransition(() => handle(fd))}
+      onSubmit={(e) => {
+        if (user?.isAnonymous) setValue('anonUID', user.id);
+        onSubmit(e);
+      }}
       className="space-y-4 pb-4"
     >
-      <OtpInput value={otp} onChange={setOtp} />
+      <Controller
+        control={control}
+        name="otp"
+        render={({ field: { onChange, value } }) => (
+          <OtpInput
+            value={value}
+            onChange={onChange}
+            error={errors.otp?.message}
+          />
+        )}
+      />
       <Button type="submit" isLoading={isConfirmPending}>
         Confirm code
       </Button>

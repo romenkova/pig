@@ -4,6 +4,8 @@ import React, { PropsWithChildren } from 'react';
 import { UserPrefsProvider } from './user-prefs-context';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 
+const defaultPrefs = { currencyLabel: '$' };
+
 async function getUserPrefs() {
   try {
     await getServerUID();
@@ -13,9 +15,10 @@ async function getUserPrefs() {
       headers: await headers(),
     });
     const prefs = await response.json();
-    return prefs;
+    if (prefs.status === 'ok') return prefs.data;
+    return defaultPrefs;
   } catch {
-    return { currencyLabel: '$' };
+    return defaultPrefs;
   }
 }
 

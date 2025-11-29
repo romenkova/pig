@@ -10,16 +10,23 @@ interface IFilters {
 }
 
 export async function getItems({ month }: IFilters) {
-  const userId = await getServerUID();
-  const filters = [eq(item.userId, userId)];
+  try {
+    const userId = await getServerUID();
+    const filters = [eq(item.userId, userId)];
 
-  if (month) filters.push(eq(item.month, month));
+    if (month) filters.push(eq(item.month, month));
 
-  const posts = await db
-    .select()
-    .from(item)
-    .where(and(...filters))
-    .orderBy(desc(item.createdAt));
+    const posts = await db
+      .select()
+      .from(item)
+      .where(and(...filters))
+      .orderBy(desc(item.createdAt));
 
-  return posts;
+    return { status: 'ok', data: posts };
+  } catch (error) {
+    if ((error as { message: string })?.message === 'Unauthorized') throw error;
+
+    console.error('Can not get items', error);
+    return { status: 'error', data: null };
+  }
 }
