@@ -3,8 +3,13 @@ import { updateUserPrefs } from '@/lib/db/user/update-prefs';
 import { revalidatePath } from 'next/cache';
 
 export async function createDemoPrefsAction() {
-  updateUserPrefs({ currencyLabel: '$' });
-  revalidatePath('/');
+  try {
+    updateUserPrefs({ currencyLabel: '$' });
+    revalidatePath('/');
 
-  return { ok: true };
+    return { ok: true };
+  } catch (error) {
+    console.error('Server error:', error);
+    return { ok: false };
+  }
 }
