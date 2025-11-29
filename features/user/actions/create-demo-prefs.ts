@@ -4,12 +4,12 @@ import { revalidatePath } from 'next/cache';
 
 export async function createDemoPrefsAction() {
   try {
-    updateUserPrefs({ currencyLabel: '$' });
+    await updateUserPrefs({ currencyLabel: '$' });
     revalidatePath('/');
 
-    return { ok: true };
+    return { status: 'ok' };
   } catch (error) {
     console.error('Server error:', error);
-    return { ok: false };
+    return { status: 'error' };
   }
 }

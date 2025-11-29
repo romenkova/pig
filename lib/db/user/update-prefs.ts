@@ -15,9 +15,7 @@ export type UserPrefsSchema = z.infer<typeof userPrefsSchema>;
 
 export async function updateUserPrefs(values: UserPrefsSchema) {
   const userId = await getServerUID();
-  const updatedValues = { ...values };
-
-  const parsed = userPrefsSchema.parse(updatedValues);
+  const parsed = userPrefsSchema.parse(values);
 
   await db
     .insert(userPrefs)

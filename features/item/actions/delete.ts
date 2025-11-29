@@ -4,8 +4,6 @@ import { revalidatePath } from 'next/cache';
 
 export async function deleteItemAction(id: number) {
   try {
-    if (!id) return { data: { status: 'error' } };
-
     const { status } = await deleteItem(id);
     revalidatePath('/');
 

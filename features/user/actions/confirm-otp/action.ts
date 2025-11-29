@@ -20,10 +20,20 @@ export async function confirmOtpAction(data: ConfirmOtpSchemaType) {
     if (data.anonUID) {
       const newUserId = newSession.user.id;
 
-      // TODO: can be a transaction
-      await transferItemsToUser(data.anonUID, newUserId);
-      await transferPrefsToUser(data.anonUID, newUserId);
-      await deleteUser(data.anonUID);
+      const itemsResult = await transferItemsToUser(data.anonUID, newUserId);
+      if (itemsResult.status === 'error') {
+        console.error('Failed to transfer items');
+      }
+
+      const prefsResult = await transferPrefsToUser(data.anonUID, newUserId);
+      if (prefsResult.status === 'error') {
+        console.error('Failed to transfer prefs');
+      }
+
+      const deleteResult = await deleteUser(data.anonUID);
+      if (deleteResult.status === 'error') {
+        console.error('Failed to delete anonymous user');
+      }
     }
 
     return { data: { status: 'ok' } };

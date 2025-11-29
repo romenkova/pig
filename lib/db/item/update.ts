@@ -12,7 +12,7 @@ export const updateItemSchema = createUpdateSchema(item).omit({
   createdAt: true,
 });
 
-export type UpdatePrefsInput = z.infer<typeof updateItemSchema>;
+export type UpdateItemInput = z.infer<typeof updateItemSchema>;
 
 export async function updateItem(
   id: number,

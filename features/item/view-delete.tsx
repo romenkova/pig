@@ -18,6 +18,8 @@ export const DeleteView: React.FC<Props> = ({ close, id }) => {
     if (res?.data.status === 'ok') {
       toast.success('Record deleted');
       close();
+    } else {
+      toast.error('Failed to delete record');
     }
   }
 

@@ -41,7 +41,6 @@ export const BaseInput: React.FC<IProps> = ({
           !error &&
           'bg-white dark:bg-neutral-800 outline-neutral-800 dark:outline-neutral-50',
         disabled && 'bg-neutral-50 dark:bg-neutral-600 opacity-50',
-        error && '',
         className
       )}
     />

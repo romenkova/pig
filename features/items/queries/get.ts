@@ -5,6 +5,6 @@ interface IFilters {
 }
 
 export const getItemsQuery = async ({ month }: IFilters) => {
-  const items = await getItems({ month });
-  return items;
+  const itemsData = await getItems({ month });
+  return itemsData;
 };

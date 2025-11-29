@@ -22,6 +22,6 @@ export async function createItemAction(data: ItemSchemaType) {
 
     // TODO: should be through logger
     console.error('Server error:', error);
-    return { serverError: 'Update failed' };
+    return { serverError: 'Creation failed' };
   }
 }

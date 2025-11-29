@@ -14,6 +14,7 @@ export async function deleteItem(id: number) {
 
     return { status: 'ok' };
   } catch (error) {
+    if ((error as { message: string })?.message === 'Unauthorized') throw error;
     console.error('Can not delete item', error);
     return { status: 'error' };
   }

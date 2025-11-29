@@ -17,10 +17,9 @@ export async function getItem(id: number | null) {
 
     return { status: 'ok', data: posts[0] };
   } catch (error) {
-    console.error('Can not get item', error);
-
     if ((error as { message: string })?.message === 'Unauthorized') throw error;
 
+    console.error('Can not get item', error);
     return { status: 'error', data: null };
   }
 }
