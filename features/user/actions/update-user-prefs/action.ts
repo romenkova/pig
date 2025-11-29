@@ -1,8 +1,8 @@
 'use server';
 
-import { updateUserPrefs } from '@/lib/db/user/update-prefs';
 import { revalidateTag } from 'next/cache';
 import z from 'zod';
+import { updateUserPrefs } from '@/lib/db/user/update-prefs';
 import { formatValidationErrors } from '@/lib/utils';
 import { UpdateUserPrefsSchemaType } from './schema';
 

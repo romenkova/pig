@@ -1,11 +1,12 @@
 'use server';
+
+import z from 'zod';
 import { auth } from '@/lib/auth/auth';
-import { transferItemsToUser } from '@/lib/db/item/transfer-to-user';
 import { deleteUser } from '@/lib/db/user/delete';
 import { transferPrefsToUser } from '@/lib/db/user/transfer-to-user';
-import { ConfirmOtpSchemaType } from './schema';
+import { transferItemsToUser } from '@/lib/db/item/transfer-to-user';
 import { formatValidationErrors } from '@/lib/utils';
-import z from 'zod';
+import { ConfirmOtpSchemaType } from './schema';
 
 export async function confirmOtpAction(data: ConfirmOtpSchemaType) {
   try {
@@ -42,6 +43,7 @@ export async function confirmOtpAction(data: ConfirmOtpSchemaType) {
         ],
       };
 
+    // TODO: needs testing as it's not clear what error codes are returned
     if ((error as { status: number; message: string })?.status === 429)
       return { serverError: 'Too many attempts, try again later' };
 
