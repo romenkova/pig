@@ -7,7 +7,7 @@ import { item } from '@/schema';
 
 export async function deleteItem(id: number) {
   try {
-    if (!id && !Number.isInteger(id)) return { status: 'error' };
+    if (!id || !Number.isInteger(id)) return { status: 'error' };
 
     const userId = await getServerUID();
     await db.delete(item).where(and(eq(item.id, id), eq(item.userId, userId)));

@@ -26,6 +26,7 @@ export const ItemForm: React.FC<Props> = ({
 }) => {
   const { month } = useMonthSlug();
   const [pending, startTransition] = useTransition();
+  const isUpdate = !!item?.id;
 
   const {
     register,
@@ -48,7 +49,7 @@ export const ItemForm: React.FC<Props> = ({
   const onSubmit = handleSubmit(async (data) => {
     startTransition(async () => {
       let res;
-      if (item?.id) {
+      if (isUpdate) {
         res = await updateItemAction(item.id, data);
       } else {
         res = await createItemAction(data);
@@ -56,7 +57,7 @@ export const ItemForm: React.FC<Props> = ({
 
       if (res.data?.status === 'ok') {
         close();
-        toast.success('Record created');
+        toast.success(`Record ${isUpdate ? 'updated' : 'created'}`);
         return;
       }
 
@@ -112,7 +113,7 @@ export const ItemForm: React.FC<Props> = ({
           </Select>
         )}
       />
-      {!!item?.id && <DeleteView close={close} id={item.id} />}
+      {isUpdate && <DeleteView close={close} id={item.id} />}
       <div className="grid grid-cols-2 gap-4 pt-2">
         <Button type="button" variant="secondary" onClick={close}>
           Cancel

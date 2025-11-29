@@ -11,9 +11,9 @@ export async function getUserPrefs(userId: string) {
       .from(userPrefs)
       .where(eq(userPrefs.userId, userId));
 
-    return prefs[0];
+    return { status: 'ok', data: prefs[0] };
   } catch (error) {
     console.error('Can not get prefs', error);
-    return null;
+    return { status: 'error', data: null };
   }
 }

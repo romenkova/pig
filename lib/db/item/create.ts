@@ -6,20 +6,20 @@ import { item } from '@/schema';
 import { createSelectSchema } from 'drizzle-zod';
 import z from 'zod';
 
-export const createUserPrefsSchema = createSelectSchema(item).omit({
+export const createItemSchema = createSelectSchema(item).omit({
   userId: true,
   id: true,
   createdAt: true,
 });
 
-export type CreatePrefsInput = z.infer<typeof createUserPrefsSchema>;
+export type CreateItemInput = z.infer<typeof createItemSchema>;
 
 export async function createItem(
   values: Omit<typeof item.$inferInsert, 'userId'>
 ) {
   const userId = await getServerUID();
 
-  const parsed = createUserPrefsSchema.parse(values);
+  const parsed = createItemSchema.parse(values);
 
   await db.insert(item).values({ ...parsed, userId });
 

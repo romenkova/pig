@@ -26,7 +26,7 @@ export const UserPrefsProvider: React.FC<
 
   const refetch = async () => {
     const prefs = await getUserPrefsQueryClient();
-    setValue(prefs);
+    if (prefs.status === 'ok') setValue(prefs);
   };
 
   return (

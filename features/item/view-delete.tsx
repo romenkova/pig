@@ -14,7 +14,6 @@ export const DeleteView: React.FC<Props> = ({ close, id }) => {
   const [isPending, startTransition] = useTransition();
 
   async function handleDelete() {
-    if (!id) return;
     const res = await deleteItemAction(id);
     if (res?.data.status === 'ok') {
       toast.success('Record deleted');

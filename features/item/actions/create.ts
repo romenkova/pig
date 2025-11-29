@@ -13,6 +13,8 @@ export async function createItemAction(data: ItemSchemaType) {
 
     return { data: { status } };
   } catch (error) {
+    if ((error as { message: string })?.message === 'Unauthorized') throw error;
+
     if (error instanceof z.ZodError)
       return {
         validationErrors: formatValidationErrors<ItemSchemaType>(error),

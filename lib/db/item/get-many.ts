@@ -27,6 +27,8 @@ export async function getItems({ month }: IFilters) {
 
     return { status: 'ok', data: posts };
   } catch (error) {
+    if ((error as { message: string })?.message === 'Unauthorized') throw error;
+
     console.error('Can not get items', error);
     return { status: 'error', data: null };
   }
