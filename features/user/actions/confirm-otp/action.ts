@@ -47,6 +47,6 @@ export async function confirmOtpAction(data: ConfirmOtpSchemaType) {
     if ((error as { status: number; message: string })?.status === 429)
       return { serverError: 'Too many attempts, try again later' };
 
-    return { serverError: 'Update failed' };
+    return { serverError: 'Can not verify code' };
   }
 }

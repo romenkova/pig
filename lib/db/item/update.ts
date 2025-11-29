@@ -7,18 +7,18 @@ import { getServerUID } from '@/lib/auth/get-server-uid';
 import { createUpdateSchema } from 'drizzle-zod';
 import z from 'zod';
 
-export const updateUserPrefsSchema = createUpdateSchema(item).omit({
+export const updateItemSchema = createUpdateSchema(item).omit({
   userId: true,
   createdAt: true,
 });
 
-export type CreatePrefsInput = z.infer<typeof updateUserPrefsSchema>;
+export type UpdatePrefsInput = z.infer<typeof updateItemSchema>;
 
 export async function updateItem(
   id: number,
   values: Omit<typeof item.$inferInsert, 'userId'>
 ) {
-  const parsed = updateUserPrefsSchema.parse(values);
+  const parsed = updateItemSchema.parse(values);
   const userId = await getServerUID();
 
   await db

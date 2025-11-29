@@ -12,7 +12,8 @@ export async function getUserPrefs(userId: string) {
       .where(eq(userPrefs.userId, userId));
 
     return prefs[0];
-  } catch {
+  } catch (error) {
+    console.error('Can not get prefs', error);
     return null;
   }
 }
