@@ -22,12 +22,14 @@ export function getMonthSlugs() {
 
   const monthsThisYear = Array.from({ length: 12 }, (_, i) => {
     const date = currentYear;
+    date.setDate(1);
     date.setMonth(i);
     return dateToSlug(date);
   });
 
   const monthsNextYear = Array.from({ length: 12 }, (_, i) => {
     const date = nextYear;
+    date.setDate(1);
     date.setMonth(i);
     return dateToSlug(date);
   });
