@@ -2,7 +2,6 @@
 
 import { createItem, CreateItemInput } from '@/lib/db/item/create';
 import { revalidatePath } from 'next/cache';
-import { ItemSchemaType } from './item-schema';
 import z from 'zod';
 import { formatValidationErrors } from '@/lib/utils';
 
@@ -17,7 +16,7 @@ export async function createItemAction(data: CreateItemInput) {
 
     if (error instanceof z.ZodError)
       return {
-        validationErrors: formatValidationErrors<ItemSchemaType>(error),
+        validationErrors: formatValidationErrors<CreateItemInput>(error),
       };
 
     // TODO: should be through logger
