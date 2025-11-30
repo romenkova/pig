@@ -12,7 +12,7 @@ const font = Rubik({
   weight: ['300', '400', '500', '600'],
 });
 export const metadata: Metadata = {
-  title: 'Budget',
+  title: 'Pig',
   description: 'Simple budget app',
 };
 
