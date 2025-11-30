@@ -1,5 +1,3 @@
-// features/user/actions/confirm-otp/schema.test.ts
-
 import { confirmOtpSchema } from './schema';
 import { ZodError } from 'zod';
 

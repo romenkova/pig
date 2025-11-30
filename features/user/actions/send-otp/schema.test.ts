@@ -1,5 +1,3 @@
-// features/user/actions/send-otp/schema.test.ts
-
 import { sendOtpSchema } from './schema';
 import { ZodError } from 'zod';
 
@@ -11,11 +9,11 @@ describe('sendOtpSchema', () => {
       ).not.toThrow();
     });
 
-    test.each([
-      ['test@example.com'],
-      ['user@domain.org'],
-      ['name.surname@company.co.uk'],
-      ['user+tag@gmail.com'],
+    it.each([
+      'test@example.com',
+      'user@domain.org',
+      'name.surname@company.co.uk',
+      'user+tag@gmail.com',
     ])('should pass with valid email: %s', (email) => {
       expect(() => sendOtpSchema.parse({ email })).not.toThrow();
     });
@@ -30,15 +28,14 @@ describe('sendOtpSchema', () => {
       expect(() => sendOtpSchema.parse({ email: '' })).toThrow(ZodError);
     });
 
-    it('should fail on invalid email format', () => {
-      expect(() => sendOtpSchema.parse({ email: 'invalid' })).toThrow(ZodError);
-      expect(() => sendOtpSchema.parse({ email: 'no-at-sign.com' })).toThrow(
-        ZodError
-      );
-      expect(() => sendOtpSchema.parse({ email: '@nodomain.com' })).toThrow(
-        ZodError
-      );
-      expect(() => sendOtpSchema.parse({ email: 'user@' })).toThrow(ZodError);
+    it.each([
+      undefined,
+      [''],
+      ['no-at-sign.com'],
+      ['@nodomain.com'],
+      ['user@'],
+    ])('should pass with invalid email: %s', (email) => {
+      expect(() => sendOtpSchema.parse({ email })).toThrow(ZodError);
     });
 
     it('should fail on non-string email', () => {

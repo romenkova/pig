@@ -4,9 +4,6 @@ import { getUserPrefs } from './get-prefs';
 jest.mock('@/lib/db/db', () => ({
   db: mockDrizzle,
 }));
-jest.mock('@/lib/auth/get-server-uid', () => ({
-  getServerUID: jest.fn(),
-}));
 
 const mockItem = { currencyLabel: '' };
 

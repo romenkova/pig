@@ -1,5 +1,3 @@
-// features/user/actions/update-user-prefs/schema.test.ts
-
 import { updateUserPrefsSchema } from './schema';
 
 describe('updateUserPrefsSchema', () => {
@@ -10,17 +8,14 @@ describe('updateUserPrefsSchema', () => {
       ).not.toThrow();
     });
 
-    it('should pass with multiple characters', () => {
-      expect(() =>
-        updateUserPrefsSchema.parse({ currencyLabel: 'USD' })
-      ).not.toThrow();
-      expect(() =>
-        updateUserPrefsSchema.parse({ currencyLabel: '€' })
-      ).not.toThrow();
-      expect(() =>
-        updateUserPrefsSchema.parse({ currencyLabel: 'R$' })
-      ).not.toThrow();
-    });
+    it.each(['USD', '€', 'R$'])(
+      'should pass with multiple characters: %s',
+      (currencyLabel) => {
+        expect(() =>
+          updateUserPrefsSchema.parse({ currencyLabel })
+        ).not.toThrow();
+      }
+    );
 
     it('should pass with max length (10 characters)', () => {
       expect(() =>

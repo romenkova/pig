@@ -2,6 +2,7 @@ import { mockDrizzle } from '@/lib/test/mock-db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { createItem, CreateItemInput } from './create';
 import { ZodError } from 'zod';
+import { UnauthorizedError } from '@/types/errors';
 
 jest.mock('@/lib/db/db', () => ({
   db: mockDrizzle,
@@ -48,7 +49,7 @@ describe('createItem', () => {
   });
 
   it('should throw on authentication error', async () => {
-    mockGetServerUID.mockRejectedValue(new Error('Unauthorized'));
+    mockGetServerUID.mockRejectedValue(new UnauthorizedError());
 
     await expect(createItem(validInput)).rejects.toThrow('Unauthorized');
   });

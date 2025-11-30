@@ -1,5 +1,3 @@
-// features/month/queries/get-summary.test.ts
-
 import { getSummaryQuery } from './get-summary';
 import { getItems } from '@/lib/db/item/get-many';
 import { slugToDaysCount } from '@/lib/utils';

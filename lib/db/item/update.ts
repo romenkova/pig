@@ -6,6 +6,7 @@ import { and, eq } from 'drizzle-orm';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { createUpdateSchema } from 'drizzle-zod';
 import z from 'zod';
+import { UnauthorizedError } from '@/types/errors';
 
 export const updateItemSchema = createUpdateSchema(item).omit({
   userId: true,
@@ -28,7 +29,7 @@ export async function updateItem(id: number, values: UpdateItemInput) {
 
     return { status: 'ok' };
   } catch (error) {
-    if ((error as { message: string })?.message === 'Unauthorized') throw error;
+    if (error instanceof UnauthorizedError) throw error;
 
     if (error instanceof z.ZodError) throw error;
 

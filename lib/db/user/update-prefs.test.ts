@@ -1,6 +1,7 @@
 import { mockDrizzle } from '@/lib/test/mock-db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { updateUserPrefs, UserPrefsSchema } from './update-prefs';
+import { UnauthorizedError } from '@/types/errors';
 
 jest.mock('@/lib/db/db', () => ({
   db: mockDrizzle,
@@ -37,7 +38,7 @@ describe('updateUserPrefs', () => {
   });
 
   it('should throw on authentication error', async () => {
-    mockGetServerUID.mockRejectedValue(new Error('Unauthorized'));
+    mockGetServerUID.mockRejectedValue(new UnauthorizedError());
     await expect(updateUserPrefs(validInput)).rejects.toThrow('Unauthorized');
   });
 

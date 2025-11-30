@@ -10,7 +10,7 @@ describe('capitalize', () => {
     expect(capitalize(undefined as $IntentionalAny)).toBe('');
   });
 
-  it('handles wrong type string correctly', () => {
+  it('handles non-string input correctly', () => {
     expect(capitalize(123 as $IntentionalAny)).toBe('');
   });
 });

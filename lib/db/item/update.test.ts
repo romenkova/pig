@@ -2,6 +2,7 @@ import { mockDrizzle } from '@/lib/test/mock-db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { updateItem, UpdateItemInput } from './update';
 import { ZodError } from 'zod';
+import { UnauthorizedError } from '@/types/errors';
 
 jest.mock('@/lib/db/db', () => ({
   db: mockDrizzle,
@@ -47,12 +48,13 @@ describe('updateItem', () => {
   });
 
   it('should throw a ZodError on invalid schema data', async () => {
-    const invalidInput = { amount: 'string' } as unknown as UpdateItemInput; // Intentional falsy value
+    const invalidInput = { amount: 'string' } as unknown as UpdateItemInput; // Intentionally invalid schema data
+
     await expect(updateItem(123, invalidInput)).rejects.toThrow(ZodError);
   });
 
   it('should throw on authentication error', async () => {
-    mockGetServerUID.mockRejectedValue(new Error('Unauthorized'));
+    mockGetServerUID.mockRejectedValue(new UnauthorizedError());
     await expect(updateItem(123, validInput)).rejects.toThrow('Unauthorized');
   });
 

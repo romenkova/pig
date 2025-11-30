@@ -1,6 +1,7 @@
 import { mockDrizzle } from '@/lib/test/mock-db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { getItem } from './get-one';
+import { UnauthorizedError } from '@/types/errors';
 
 jest.mock('@/lib/db/db', () => ({
   db: mockDrizzle,
@@ -37,7 +38,7 @@ describe('getItem', () => {
   });
 
   it('should throw on authentication error', async () => {
-    mockGetServerUID.mockRejectedValue(new Error('Unauthorized'));
+    mockGetServerUID.mockRejectedValue(new UnauthorizedError());
     await expect(getItem(123)).rejects.toThrow('Unauthorized');
   });
 

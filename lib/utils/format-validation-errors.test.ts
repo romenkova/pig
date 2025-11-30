@@ -8,7 +8,7 @@ describe('formatValidationErrors', () => {
     age: z.number().min(18, 'Must be at least 18'),
   });
 
-  it('should format validation error correctly', async () => {
+  it('should format validation error correctly', () => {
     const { success, error } = testSchema.safeParse({
       name: '',
       email: 'invalid',
@@ -26,7 +26,7 @@ describe('formatValidationErrors', () => {
     ]);
   });
 
-  it('should handle issues without path', async () => {
+  it('should handle issues without path', () => {
     const customIssue = {
       code: 'custom',
       path: [],
