@@ -1,6 +1,6 @@
 'use server';
 import { Auth } from '@/features/user/entrypoint-auth';
-import { Container } from '@/ui';
+import { Container } from '@/ui/primitives';
 import { Suspense } from 'react';
 
 export default async function Sign() {

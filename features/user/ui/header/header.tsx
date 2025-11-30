@@ -1,13 +1,14 @@
 'use client';
 
 import { useSession } from '@/lib/auth/auth-client';
-import { Button, Container, Logo } from '@/ui';
+import { Button, Container } from '@/ui/primitives';
 import React from 'react';
 import { HeaderUserNav } from './header-user-nav';
 import { routes } from '@/lib/utils';
 import Link from 'next/link';
 import { AnonHint } from './anon-hint';
 import { AnimatePresence, motion } from 'motion/react';
+import { Logo } from '@/ui/domain';
 
 export const Header: React.FC = () => {
   const { isAuthenticated, isPending } = useSession();

@@ -1,4 +1,4 @@
-import { Container } from '@/ui';
+import { Container } from '@/ui/primitives';
 import { CreateButton } from '@/features/item/ui/create-button';
 
 import { CreateItem } from '@/features/item/entrypoint-create';

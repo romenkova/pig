@@ -1,7 +1,7 @@
 'use client';
 
 import { useTransition } from 'react';
-import { Button, Input, toast } from '@/ui';
+import { Button, Input, toast } from '@/ui/primitives';
 import { sendOtpAction } from './actions/send-otp/action';
 import { useForm } from 'react-hook-form';
 import { sendOtpSchema, SendOtpSchemaType } from './actions/send-otp/schema';

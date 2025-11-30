@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { Rubik } from 'next/font/google';
 
 import './globals.css';
-import { Toaster } from '@/ui';
+import { Toaster } from '@/ui/primitives';
 import { Header } from '@/features/user/ui/header/header';
 import { UserPrefs } from '@/context/user-prefs';
 

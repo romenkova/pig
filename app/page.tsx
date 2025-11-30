@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import AnonButton from '@/features/user/ui/anon-button';
 import { getIsAuthenticated } from '@/lib/auth/get-is-authenticated';
 import { routes } from '@/lib/utils';
-import { Button, Container } from '@/ui';
+import { Button, Container } from '@/ui/primitives';
 
 export default async function Home() {
   const isAuthenticated = await getIsAuthenticated();

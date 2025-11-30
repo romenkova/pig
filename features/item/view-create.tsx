@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { SearchParamsKey } from '@/lib/utils';
-import { Drawer } from '@/ui';
+import { Drawer } from '@/ui/primitives';
 import { ItemForm } from './form-item';
 
 export const CreateItemView = () => {

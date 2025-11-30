@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import { Button, Select, Tooltip } from '@/ui';
+import { Button, Select, Tooltip } from '@/ui/primitives';
 import { ArrowLeft, ArrowRight, Undo2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { formatSlugToLabel, getMonthSlugs, routes } from '@/lib/utils';

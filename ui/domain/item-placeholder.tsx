@@ -1,12 +1,12 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { Card } from './card';
+import { Card } from '../primitives/card';
 
 export const ItemPlaceholder: React.FC = ({}) => {
   return (
     <Card size="sm" hasBorder={false}>
       <div className="flex space-x-4 items-center py-0.5">
-        <div className="bg-primary-100 border border-primary-100 text-primary-400 aspect-square p-2 flex items-center justify-center rounded-lg">
+        <div className="bg-primary-100 border border-primary-100 text-primary-400 aspect-square p-2 flex items-center justify-center rounded-xl">
           <div className="size-5" />
         </div>
         <div className="flex justify-between w-full items-center">

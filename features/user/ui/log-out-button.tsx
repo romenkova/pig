@@ -1,7 +1,7 @@
 'use client';
 
 import { signOut } from '@/lib/auth/auth-client';
-import { Button } from '@/ui';
+import { Button } from '@/ui/primitives';
 import React from 'react';
 
 export const LogOutButton: React.FC = () => {

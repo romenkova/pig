@@ -1,7 +1,7 @@
 'use client';
 
 import { useTransition } from 'react';
-import { Button, OtpInput, toast } from '@/ui';
+import { Button, OtpInput, toast } from '@/ui/primitives';
 import { confirmOtpAction } from './actions/confirm-otp/action';
 import { useSession } from '@/lib/auth/auth-client';
 import { routes } from '@/lib/utils';

@@ -1,5 +1,5 @@
 import { routes } from '@/lib/utils';
-import { Button, Tooltip } from '@/ui';
+import { Button, Tooltip } from '@/ui/primitives';
 import { Calendar, Settings } from 'lucide-react';
 import React from 'react';
 

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Card } from '@/ui';
+import { Card } from '@/ui/primitives';
 import { MonthSelector } from './ui/month-selector';
 import { useMonthSlug } from '@/hooks';
 import { formatSlugToLabel } from '@/lib/utils';

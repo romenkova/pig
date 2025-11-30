@@ -1,5 +1,5 @@
 import { ItemSelect } from '@/lib/db/types';
-import { Button } from '@/ui';
+import { Button } from '@/ui/primitives';
 import React from 'react';
 
 type ItemType = ItemSelect['type'];

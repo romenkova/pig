@@ -1,7 +1,7 @@
 'use client';
 
 import { useSession } from '@/lib/auth/auth-client';
-import { Button, Container, Hint } from '@/ui';
+import { Button, Container, Hint } from '@/ui/primitives';
 import React from 'react';
 import { routes } from '@/lib/utils';
 import { usePathname } from 'next/navigation';

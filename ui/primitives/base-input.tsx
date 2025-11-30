@@ -8,14 +8,8 @@ type THTMLInputProps = React.DetailedHTMLProps<
 >;
 
 interface IProps extends THTMLInputProps {
-  onChangeValue?: (value: string) => void;
-  Icon?: React.FC<{ className?: string }>;
   className?: string;
   error?: string;
-  isLoading?: boolean;
-  label?: string;
-  isClearable?: boolean;
-  hasEye?: boolean;
 }
 
 export const BaseInput: React.FC<IProps> = ({

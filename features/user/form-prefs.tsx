@@ -2,7 +2,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTransition } from 'react';
-import { Button, Input, toast } from '@/ui';
+import { Button, Input, toast } from '@/ui/primitives';
 import { usePrefs } from '@/context/user-prefs-context';
 import { updateUserPrefsAction } from './actions/update-user-prefs/action';
 import { CurrencySigns } from './ui/currency-signs';

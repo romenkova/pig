@@ -2,7 +2,7 @@
 
 import { routes } from '@/lib/utils';
 import { UnauthorizedError } from '@/types/errors';
-import { Button, Container } from '@/ui';
+import { Button, Container } from '@/ui/primitives';
 import { redirect } from 'next/navigation';
 
 interface IProps {

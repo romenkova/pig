@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { AuthForm } from './form-auth';
-import { Container } from '@/ui';
+import { Container } from '@/ui/primitives';
 import { ConfirmForm } from './form-confirm';
 import { useSearchParams } from 'next/navigation';
 
