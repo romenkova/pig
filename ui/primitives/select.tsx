@@ -9,7 +9,7 @@ type THTMLSelectProps = React.DetailedHTMLProps<
   HTMLSelectElement
 >;
 
-interface ISelectProps extends THTMLSelectProps {
+interface IProps extends THTMLSelectProps {
   onChangeValue?: (value: string) => void;
   Icon?: React.FC<{ className?: string }>;
   className?: string;
@@ -19,7 +19,7 @@ interface ISelectProps extends THTMLSelectProps {
   isClearable?: boolean;
 }
 
-export const Select: React.FC<ISelectProps> = ({
+export const Select: React.FC<IProps> = ({
   onChangeValue,
   Icon,
   className,

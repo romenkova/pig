@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Drawer } from '@/ui';
+import { Drawer } from '@/ui/primitives';
 import { ItemSelect } from '@/lib/db/types';
 import { SearchParamsKey } from '@/lib/utils';
 import { ItemForm } from './form-item';

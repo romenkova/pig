@@ -1,5 +1,5 @@
 import { routes } from '@/lib/utils';
-import { Button } from '@/ui';
+import { Button } from '@/ui/primitives';
 import { CircleMinus, CirclePlus } from 'lucide-react';
 import React from 'react';
 

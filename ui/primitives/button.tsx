@@ -78,12 +78,19 @@ export const Button: React.FC<IProps> = ({
   const innerComponents = (
     <>
       {Icon && (
-        <Icon className={cn(children && 'mr-2', iconSizeClasses[size])} />
+        <Icon
+          className={cn(children && 'mr-2', iconSizeClasses[size])}
+          aria-hidden="true"
+        />
       )}
       {isLoading && (
-        <LoaderCircle
-          className={cn('absolute animate-spin', iconSizeClasses[size])}
-        />
+        <>
+          <LoaderCircle
+            className={cn('absolute animate-spin', iconSizeClasses[size])}
+            aria-hidden="true"
+          />
+          <span className="sr-only">Loading...</span>
+        </>
       )}
       <span className={cn(isLoading && 'opacity-0')}>{children}</span>
     </>

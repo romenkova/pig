@@ -20,9 +20,11 @@ export const Card: React.FC<IProps> = ({
   className,
   size = 'base',
   hasBorder = true,
+  ...props
 }) => {
   return (
     <div
+      {...props}
       className={cn(
         'rounded-xl bg-white border-primary-200 dark:border-primary-500',
         'dark:bg-neutral-800',

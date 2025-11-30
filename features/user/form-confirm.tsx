@@ -1,7 +1,7 @@
 'use client';
 
 import { useTransition } from 'react';
-import { Button, OtpInput, toast } from '@/ui';
+import { Button, toast } from '@/ui/primitives';
 import { confirmOtpAction } from './actions/confirm-otp/action';
 import { useSession } from '@/lib/auth/auth-client';
 import { routes } from '@/lib/utils';
@@ -11,6 +11,7 @@ import {
 } from './actions/confirm-otp/schema';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { OtpInput } from '@/ui/domain';
 
 export function ConfirmForm({ email = '' }) {
   const { user } = useSession();

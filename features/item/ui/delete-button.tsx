@@ -1,4 +1,4 @@
-import { Button } from '@/ui';
+import { Button } from '@/ui/primitives';
 import React, { useState } from 'react';
 
 interface IProps {

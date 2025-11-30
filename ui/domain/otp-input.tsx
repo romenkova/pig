@@ -1,7 +1,7 @@
 'use client';
 
 import BaseOtpInput from 'react-otp-input';
-import { BaseInput } from './base-input';
+import { BaseInput } from '../primitives/base-input';
 
 interface IProps {
   value: string;

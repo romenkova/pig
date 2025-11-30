@@ -1,7 +1,7 @@
 'use client';
 
 import { useTransition } from 'react';
-import { toast } from '@/ui';
+import { toast } from '@/ui/primitives';
 import { DeleteButton } from './ui/delete-button';
 import { deleteItemAction } from './actions/delete';
 

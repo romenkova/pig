@@ -4,7 +4,7 @@ import React from 'react';
 import { ItemSelect } from '@/lib/db/types';
 import { cn, formatCurrency, routes } from '@/lib/utils';
 import Link from 'next/link';
-import { Card } from './card';
+import { Card } from '../primitives/card';
 import { usePrefs } from '@/context/user-prefs-context';
 import { ItemIcon } from './item-icon';
 import { motion } from 'motion/react';

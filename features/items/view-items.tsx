@@ -2,9 +2,9 @@
 
 import React, { useState } from 'react';
 
-import { Item } from '@/ui/item';
 import { ItemSelect } from '@/lib/db/types';
-import { Button, ItemPlaceholder } from '@/ui';
+import { Button } from '@/ui/primitives';
+import { ItemPlaceholder, Item } from '@/ui/domain';
 
 interface IProps {
   items: ItemSelect[];

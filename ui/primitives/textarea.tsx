@@ -54,7 +54,7 @@ export const Textarea: React.FC<IProps> = ({
             onChangeValue?.(e.target.value);
           }}
           className={cn(
-            'rounded-lg px-3 py-1 block border border-neutral-200 dark:border-neutral-500',
+            'rounded-xl px-3 py-1 block border border-neutral-200 dark:border-neutral-500',
             'w-full',
             !disabled &&
               error &&
@@ -84,7 +84,9 @@ export const Textarea: React.FC<IProps> = ({
           />
         )}
       </div>
-      <div className="text-sm text-red-800 dark:text-red-400">{error}</div>
+      {error && (
+        <div className="text-sm text-red-800 dark:text-red-400">{error}</div>
+      )}
     </div>
   );
 };
