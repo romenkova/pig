@@ -12,7 +12,7 @@ export async function unsubscribeUser(endpoint: string) {
 
     return { status: 'ok' };
   } catch (error) {
-    console.log('Can not unsubscribe user', error);
+    console.error('Can not unsubscribe user', error);
     return { status: 'error' };
   }
 }

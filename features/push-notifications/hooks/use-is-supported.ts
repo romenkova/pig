@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 function getIsSupported() {
-  return 'serviceWorker' in navigator && 'PushManager' in window;
+  return !!navigator.serviceWorker && !!window.PushManager;
 }
 
 function subscribe() {

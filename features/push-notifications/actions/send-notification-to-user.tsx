@@ -20,7 +20,7 @@ export async function sendNotificationToUser(userId: string, message: string) {
 
     return { status: 'ok', data: results };
   } catch (error) {
-    console.log('Can not send notification to user', error);
+    console.error('Can not send notification to user', error);
     return { status: 'error' };
   }
 }

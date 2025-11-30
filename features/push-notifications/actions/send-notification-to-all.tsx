@@ -16,7 +16,7 @@ export async function sendNotificationToAll(message: string) {
 
     return { status: 'ok', data: results };
   } catch (error) {
-    console.log('Can not send notification to all', error);
+    console.error('Can not send notification to all', error);
     return { status: 'error' };
   }
 }
