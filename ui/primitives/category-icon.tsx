@@ -23,36 +23,38 @@ interface IProps {
 }
 
 export const CategoryIcon: React.FC<IProps> = ({ category, ...props }) => {
-  if (!category) return <CircleDollarSign {...props} />;
+  const iconProps = { ...props, 'aria-hidden': true };
+
+  if (!category) return <CircleDollarSign {...iconProps} />;
 
   switch (category) {
     case 'work':
-      return <Briefcase {...props} />;
+      return <Briefcase {...iconProps} />;
     case 'transport':
-      return <Car {...props} />;
+      return <Car {...iconProps} />;
     case 'credit':
-      return <CreditCard {...props} />;
+      return <CreditCard {...iconProps} />;
     case 'family':
-      return <Heart {...props} />;
+      return <Heart {...iconProps} />;
     case 'health':
-      return <Ambulance {...props} />;
+      return <Ambulance {...iconProps} />;
     case 'sport':
-      return <Dumbbell {...props} />;
+      return <Dumbbell {...iconProps} />;
     case 'travel':
-      return <Plane {...props} />;
+      return <Plane {...iconProps} />;
     case 'utilities':
-      return <House {...props} />;
+      return <House {...iconProps} />;
     case 'entertainment':
-      return <FerrisWheel {...props} />;
+      return <FerrisWheel {...iconProps} />;
     case 'personal':
-      return <VenetianMask {...props} />;
+      return <VenetianMask {...iconProps} />;
     case 'education':
-      return <GraduationCap {...props} />;
+      return <GraduationCap {...iconProps} />;
     case 'savings':
-      return <Coins {...props} />;
+      return <Coins {...iconProps} />;
     case 'other':
-      return <CircleDollarSign {...props} />;
+      return <CircleDollarSign {...iconProps} />;
     default:
-      return <CircleDollarSign {...props} />;
+      return <CircleDollarSign {...iconProps} />;
   }
 };

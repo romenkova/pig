@@ -1,6 +1,6 @@
 'use client';
 
-import React, { ReactNode, useState } from 'react';
+import React, { ReactNode, useId, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { cn } from '@/lib/utils';
 
@@ -12,6 +12,10 @@ interface IProps {
 
 export const Tooltip: React.FC<IProps> = ({ children, text, className }) => {
   const [isShown, setIsShown] = useState(false);
+  const tooltipId = useId();
+
+  const showTooltip = () => setIsShown(true);
+  const hideTooltip = () => setIsShown(false);
 
   return (
     <div
@@ -22,16 +26,21 @@ export const Tooltip: React.FC<IProps> = ({ children, text, className }) => {
     >
       <motion.div
         className="w-full"
-        onHoverStart={() => setIsShown(true)}
-        onHoverEnd={() => setIsShown(false)}
-        onMouseLeave={() => setIsShown(false)}
+        onHoverStart={showTooltip}
+        onHoverEnd={hideTooltip}
+        onFocus={showTooltip}
+        onBlur={hideTooltip}
+        aria-describedby={isShown ? tooltipId : undefined}
       >
         {children}
       </motion.div>
       <AnimatePresence>
         {isShown && (
           <motion.div
-            key="modal"
+            id={tooltipId}
+            role="tooltip"
+            aria-hidden={!isShown}
+            key="tooltip"
             initial={{ opacity: 0 }}
             animate={{
               opacity: 1,
@@ -43,7 +52,7 @@ export const Tooltip: React.FC<IProps> = ({ children, text, className }) => {
               opacity: 0,
               transition: { delay: 0, duration: 0.15 },
             }}
-            className="z-50 -bottom-6 bg-primary-900/80 text-white shadow p-1 px-2 absolute text-xs rounded text-nowrap"
+            className="z-50 -bottom-6 bg-primary-900/80 text-white shadow p-1 px-2 absolute text-xs rounded text-nowrap pointer-events-none"
           >
             {text}
           </motion.div>
