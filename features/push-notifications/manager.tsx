@@ -2,8 +2,10 @@
 
 import { urlBase64ToUint8Array } from '@/lib/utils';
 import { useEffect, useState } from 'react';
-import { sendNotification, subscribeUser, unsubscribeUser } from './actions';
 import { Button, Card, Input } from '@/ui/primitives';
+import { subscribeUser } from './actions/subscribe';
+import { unsubscribeUser } from './actions/unsubscribe';
+import { sendNotification } from './actions/send-notification';
 
 export function PushNotificationManager() {
   const [isSupported, setIsSupported] = useState(false);
