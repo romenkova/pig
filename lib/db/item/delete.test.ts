@@ -36,7 +36,7 @@ describe('deleteItem', () => {
 
   it('should throw on authentication error', async () => {
     mockGetServerUID.mockRejectedValue(new UnauthorizedError());
-    await expect(deleteItem(123)).rejects.toThrow('Unauthorized');
+    await expect(deleteItem(123)).rejects.toThrow(UnauthorizedError);
   });
 
   it('should error on database error', async () => {

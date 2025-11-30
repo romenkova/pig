@@ -55,7 +55,9 @@ describe('updateItem', () => {
 
   it('should throw on authentication error', async () => {
     mockGetServerUID.mockRejectedValue(new UnauthorizedError());
-    await expect(updateItem(123, validInput)).rejects.toThrow('Unauthorized');
+    await expect(updateItem(123, validInput)).rejects.toThrow(
+      UnauthorizedError
+    );
   });
 
   it('should error on database error', async () => {

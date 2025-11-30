@@ -27,6 +27,16 @@ describe('getUserPrefs', () => {
     expect(result).toEqual({ status: 'error', data: null });
   });
 
+  it('should return empty data when not found', async () => {
+    mockDrizzle.select.mockReturnValue({
+      from: jest.fn().mockReturnValue({
+        where: jest.fn().mockResolvedValue([]),
+      }),
+    });
+    const result = await getUserPrefs('123');
+    expect(result).toEqual({ status: 'ok', data: null });
+  });
+
   it('should return error on database error', async () => {
     mockDrizzle.select.mockReturnValue({
       from: jest.fn().mockReturnValue({

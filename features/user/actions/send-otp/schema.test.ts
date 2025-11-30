@@ -34,7 +34,7 @@ describe('sendOtpSchema', () => {
       ['no-at-sign.com'],
       ['@nodomain.com'],
       ['user@'],
-    ])('should pass with invalid email: %s', (email) => {
+    ])('should fail with invalid email: %s', (email) => {
       expect(() => sendOtpSchema.parse({ email })).toThrow(ZodError);
     });
 

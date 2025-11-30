@@ -39,7 +39,9 @@ describe('updateUserPrefs', () => {
 
   it('should throw on authentication error', async () => {
     mockGetServerUID.mockRejectedValue(new UnauthorizedError());
-    await expect(updateUserPrefs(validInput)).rejects.toThrow('Unauthorized');
+    await expect(updateUserPrefs(validInput)).rejects.toThrow(
+      UnauthorizedError
+    );
   });
 
   it('should error on database error', async () => {
