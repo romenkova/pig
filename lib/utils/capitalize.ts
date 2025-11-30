@@ -1,3 +1,4 @@
 export function capitalize(str: string) {
-  return String(str).charAt(0).toUpperCase() + String(str).slice(1);
+  if (typeof str !== 'string' || !str) return '';
+  return str.charAt(0).toUpperCase() + str.slice(1);
 }

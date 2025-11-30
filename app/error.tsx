@@ -1,6 +1,7 @@
 'use client';
 
 import { routes } from '@/lib/utils';
+import { UnauthorizedError } from '@/types/errors';
 import { Button, Container } from '@/ui';
 import { redirect } from 'next/navigation';
 
@@ -12,7 +13,7 @@ interface IProps {
 export default function Error({ error, reset }: IProps) {
   console.error(error);
 
-  if (error.message === 'Unauthorized') {
+  if (error instanceof UnauthorizedError) {
     redirect(routes.sign());
   }
 

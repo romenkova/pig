@@ -1,5 +1,6 @@
 import { headers } from 'next/headers';
 import { auth } from './auth';
+import { UnauthorizedError } from '@/types/errors';
 
 export async function getServerUID() {
   const session = await auth.api.getSession({
@@ -7,7 +8,7 @@ export async function getServerUID() {
   });
 
   if (!session) {
-    throw new Error('Unauthorized');
+    throw new UnauthorizedError();
   }
 
   const userId = session.user.id;

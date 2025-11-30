@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import z from 'zod';
 import { formatValidationErrors } from '@/lib/utils';
 import { updateItem, UpdateItemInput } from '@/lib/db/item/update';
+import { UnauthorizedError } from '@/types/errors';
 
 export async function updateItemAction(id: number, data: UpdateItemInput) {
   try {
@@ -12,7 +13,7 @@ export async function updateItemAction(id: number, data: UpdateItemInput) {
 
     return { data: { status } };
   } catch (error) {
-    if ((error as { message: string })?.message === 'Unauthorized') throw error;
+    if (error instanceof UnauthorizedError) throw error;
 
     if (error instanceof z.ZodError)
       return {

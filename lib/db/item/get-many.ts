@@ -4,6 +4,7 @@ import { db } from '../db';
 import { and, desc, eq } from 'drizzle-orm';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { item } from '@/schema';
+import { UnauthorizedError } from '@/types/errors';
 
 interface IFilters {
   month?: string;
@@ -24,7 +25,7 @@ export async function getItems({ month }: IFilters) {
 
     return { status: 'ok', data: posts };
   } catch (error) {
-    if ((error as { message: string })?.message === 'Unauthorized') throw error;
+    if (error instanceof UnauthorizedError) throw error;
 
     console.error('Can not get items', error);
     return { status: 'error', data: null };
