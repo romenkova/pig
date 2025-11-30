@@ -3,7 +3,8 @@
 import { db } from '@/lib/db/db';
 import { pushSubscription } from '@schema';
 import { eq } from 'drizzle-orm';
-import { webpush } from '../webpush';
+
+import { sendToSubscriptions } from '../send-to-subscriptions';
 
 export async function sendNotificationToUser(userId: string, message: string) {
   try {
@@ -12,24 +13,10 @@ export async function sendNotificationToUser(userId: string, message: string) {
       .from(pushSubscription)
       .where(eq(pushSubscription.userId, userId));
 
-    const results = await Promise.allSettled(
-      subscriptions.map((sub) =>
-        webpush.sendNotification(
-          {
-            endpoint: sub.endpoint,
-            keys: {
-              p256dh: sub.p256dh,
-              auth: sub.auth,
-            },
-          },
-          JSON.stringify({
-            title: 'Pig',
-            body: message,
-            icon: '/icon-192x192.png',
-          })
-        )
-      )
-    );
+    const results = await sendToSubscriptions(subscriptions, {
+      title: 'Pig',
+      body: message,
+    });
 
     return { status: 'ok', data: results };
   } catch (error) {
