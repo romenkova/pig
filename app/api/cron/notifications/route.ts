@@ -5,12 +5,14 @@ import { sendToSubscriptions } from '@/features/push-notifications/send-to-subsc
 
 export async function GET(request: Request) {
   const authHeader = request.headers.get('authorization');
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+
+  if (!process.env.CRON_SECRET)
+    throw Error('Cron secret is not set on the server');
+
+  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`)
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
 
   try {
-    // Your condition check here
     const shouldNotify = await checkIfShouldNotify();
 
     if (!shouldNotify) {
@@ -32,6 +34,6 @@ export async function GET(request: Request) {
 }
 
 async function checkIfShouldNotify(): Promise<boolean> {
-  // Add your date/condition logic here
+  // TODO: Add  date/condition logic here
   return true;
 }

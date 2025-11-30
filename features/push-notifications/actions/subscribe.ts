@@ -21,6 +21,7 @@ export async function subscribeUser(sub: SubscriptionInput) {
       .onConflictDoUpdate({
         target: pushSubscription.endpoint,
         set: {
+          userId,
           p256dh: sub.keys.p256dh,
           auth: sub.keys.auth,
         },

@@ -14,7 +14,7 @@ function getWebPush() {
     }
 
     webpush.setVapidDetails(
-      'mailto:rita.romenkova@gmail.com',
+      'mailto:rita.romenkova@gmail.com', // TODO: change to env var after testing
       publicKey,
       privateKey
     );

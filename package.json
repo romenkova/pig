@@ -15,7 +15,7 @@
     "db:studio": "pnpm drizzle-kit studio",
     "test": "jest",
     "test:watch": "jest --watch",
-    "prepare": "husky install",
+    "prepare": "husky",
     "update": "npx npm-check-updates --interactive"
   },
   "dependencies": {

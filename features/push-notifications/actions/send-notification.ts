@@ -14,9 +14,9 @@ export async function sendNotification(
     await getWebPush().sendNotification(
       sub,
       JSON.stringify({
-        title: 'Pig',
+        title: 'Pig', // TODO: move to args, or env var
         body: message,
-        icon: '/icon-192x192.png',
+        icon: '/icon-192x192.png', // TODO: move to args
       })
     );
     return { status: 'ok' };
