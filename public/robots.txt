@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /auth/
+
+
+Sitemap: https://pig.shpsm.dev/sitemap.xml
