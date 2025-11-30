@@ -1,7 +1,7 @@
 'use server';
 
 import { SubscriptionInput } from '../types';
-import { webpush } from '../webpush';
+import { getWebPush } from '../webpush';
 
 export async function sendNotification(
   message: string,
@@ -11,8 +11,7 @@ export async function sendNotification(
     if (!sub) {
       throw new Error('No subscription available');
     }
-
-    await webpush.sendNotification(
+    await getWebPush().sendNotification(
       sub,
       JSON.stringify({
         title: 'Pig',

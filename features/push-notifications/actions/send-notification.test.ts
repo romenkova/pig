@@ -1,13 +1,12 @@
 import { sendNotification } from './send-notification';
-import { webpush } from '../webpush';
+
+const mockSendNotification = jest.fn();
 
 jest.mock('../webpush', () => ({
-  webpush: {
-    sendNotification: jest.fn(),
-  },
+  getWebPush: () => ({
+    sendNotification: mockSendNotification,
+  }),
 }));
-
-const mockWebpush = webpush as jest.Mocked<typeof webpush>;
 
 describe('sendNotification', () => {
   const mockSubscription = {
@@ -23,12 +22,13 @@ describe('sendNotification', () => {
   });
 
   it('should send notification successfully', async () => {
-    mockWebpush.sendNotification.mockResolvedValue({} as $IntentionalAny);
+    mockSendNotification.mockResolvedValue({} as $IntentionalAny);
 
     const result = await sendNotification('Hello', mockSubscription);
 
     expect(result).toEqual({ status: 'ok' });
-    expect(mockWebpush.sendNotification).toHaveBeenCalledWith(
+
+    expect(mockSendNotification).toHaveBeenCalledWith(
       mockSubscription,
       JSON.stringify({
         title: 'Pig',
@@ -42,7 +42,8 @@ describe('sendNotification', () => {
     const result = await sendNotification('Hello', null as $IntentionalAny);
 
     expect(result).toEqual({ status: 'error' });
-    expect(mockWebpush.sendNotification).not.toHaveBeenCalled();
+
+    expect(mockSendNotification).not.toHaveBeenCalled();
   });
 
   it('should return error when subscription is undefined', async () => {
@@ -52,13 +53,12 @@ describe('sendNotification', () => {
     );
 
     expect(result).toEqual({ status: 'error' });
-    expect(mockWebpush.sendNotification).not.toHaveBeenCalled();
+
+    expect(mockSendNotification).not.toHaveBeenCalled();
   });
 
   it('should return error when webpush fails', async () => {
-    mockWebpush.sendNotification.mockRejectedValue(
-      new Error('Push service error')
-    );
+    mockSendNotification.mockRejectedValue(new Error('Push service error'));
 
     const result = await sendNotification('Hello', mockSubscription);
 
@@ -66,7 +66,7 @@ describe('sendNotification', () => {
   });
 
   it('should include correct payload structure', async () => {
-    mockWebpush.sendNotification.mockResolvedValue({} as $IntentionalAny);
+    mockSendNotification.mockResolvedValue({} as $IntentionalAny);
 
     await sendNotification('Test body message', mockSubscription);
 
@@ -76,7 +76,7 @@ describe('sendNotification', () => {
       icon: '/icon-192x192.png',
     });
 
-    expect(mockWebpush.sendNotification).toHaveBeenCalledWith(
+    expect(mockSendNotification).toHaveBeenCalledWith(
       mockSubscription,
       expectedPayload
     );

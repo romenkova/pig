@@ -1,13 +1,12 @@
 import { sendToSubscriptions } from './send-to-subscriptions';
-import { webpush } from './webpush';
+
+const mockSendNotification = jest.fn();
 
 jest.mock('./webpush', () => ({
-  webpush: {
-    sendNotification: jest.fn(),
-  },
+  getWebPush: () => ({
+    sendNotification: mockSendNotification,
+  }),
 }));
-
-const mockWebpush = webpush as jest.Mocked<typeof webpush>;
 
 describe('sendToSubscriptions', () => {
   beforeEach(() => {
@@ -21,12 +20,13 @@ describe('sendToSubscriptions', () => {
     ];
     const payload = { title: 'Test', body: 'Message' };
 
-    mockWebpush.sendNotification.mockResolvedValue({} as $IntentionalAny);
+    mockSendNotification.mockResolvedValue({} as $IntentionalAny);
 
     const results = await sendToSubscriptions(subscriptions, payload);
 
     expect(results).toHaveLength(2);
-    expect(mockWebpush.sendNotification).toHaveBeenCalledTimes(2);
+
+    expect(mockSendNotification).toHaveBeenCalledTimes(2);
   });
 
   it('should format subscription keys correctly', async () => {
@@ -39,11 +39,11 @@ describe('sendToSubscriptions', () => {
     ];
     const payload = { title: 'Title', body: 'Body' };
 
-    mockWebpush.sendNotification.mockResolvedValue({} as $IntentionalAny);
+    mockSendNotification.mockResolvedValue({} as $IntentionalAny);
 
     await sendToSubscriptions(subscriptions, payload);
 
-    expect(mockWebpush.sendNotification).toHaveBeenCalledWith(
+    expect(mockSendNotification).toHaveBeenCalledWith(
       {
         endpoint: 'https://push.example.com',
         keys: {
@@ -61,11 +61,11 @@ describe('sendToSubscriptions', () => {
     ];
     const payload = { title: 'Title', body: 'Body' };
 
-    mockWebpush.sendNotification.mockResolvedValue({} as $IntentionalAny);
+    mockSendNotification.mockResolvedValue({} as $IntentionalAny);
 
     await sendToSubscriptions(subscriptions, payload);
 
-    const callArg = mockWebpush.sendNotification.mock.calls[0][1];
+    const callArg = mockSendNotification.mock.calls[0][1];
     const parsedPayload = JSON.parse(callArg as string);
 
     expect(parsedPayload).toEqual({
@@ -81,11 +81,11 @@ describe('sendToSubscriptions', () => {
     ];
     const payload = { title: 'Title', body: 'Body', icon: '/custom-icon.png' };
 
-    mockWebpush.sendNotification.mockResolvedValue({} as $IntentionalAny);
+    mockSendNotification.mockResolvedValue({} as $IntentionalAny);
 
     await sendToSubscriptions(subscriptions, payload);
 
-    const callArg = mockWebpush.sendNotification.mock.calls[0][1];
+    const callArg = mockSendNotification.mock.calls[0][1];
     const parsedPayload = JSON.parse(callArg as string);
 
     expect(parsedPayload.icon).toBe('/custom-icon.png');
@@ -98,7 +98,8 @@ describe('sendToSubscriptions', () => {
     });
 
     expect(results).toEqual([]);
-    expect(mockWebpush.sendNotification).not.toHaveBeenCalled();
+
+    expect(mockSendNotification).not.toHaveBeenCalled();
   });
 
   it('should return settled results with mixed success/failure', async () => {
@@ -109,7 +110,7 @@ describe('sendToSubscriptions', () => {
     ];
     const payload = { title: 'Test', body: 'Message' };
 
-    mockWebpush.sendNotification
+    mockSendNotification
       .mockResolvedValueOnce({} as $IntentionalAny)
       .mockRejectedValueOnce(new Error('Failed'))
       .mockResolvedValueOnce({} as $IntentionalAny);
@@ -128,7 +129,7 @@ describe('sendToSubscriptions', () => {
     ];
     const payload = { title: 'Test', body: 'Message' };
 
-    mockWebpush.sendNotification.mockRejectedValue(new Error('Push failed'));
+    mockSendNotification.mockRejectedValue(new Error('Push failed'));
 
     const results = await sendToSubscriptions(subscriptions, payload);
 

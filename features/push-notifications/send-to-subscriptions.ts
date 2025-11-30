@@ -1,4 +1,4 @@
-import { webpush } from './webpush';
+import { getWebPush } from './webpush';
 
 type Subscription = {
   endpoint: string;
@@ -18,7 +18,7 @@ export async function sendToSubscriptions(
 ) {
   return Promise.allSettled(
     subscriptions.map((sub) =>
-      webpush.sendNotification(
+      getWebPush().sendNotification(
         {
           endpoint: sub.endpoint,
           keys: {
