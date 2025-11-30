@@ -1,7 +1,7 @@
 import React from 'react';
 import { ItemSelect } from '@/lib/db/types';
 import { cn } from '@/lib/utils';
-import { CategoryIcon } from '../primitives/category-icon';
+import { CategoryIcon } from './category-icon';
 
 export const ItemIcon: React.FC<Pick<ItemSelect, 'type' | 'category'>> = ({
   type,

@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 import { Card } from '../primitives/card';
 
-export const ItemPlaceholder: React.FC = ({}) => {
+export const ItemPlaceholder: React.FC = () => {
   return (
     <Card size="sm" hasBorder={false}>
       <div className="flex space-x-4 items-center py-0.5">

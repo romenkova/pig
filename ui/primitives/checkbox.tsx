@@ -39,6 +39,7 @@ export const Checkbox: React.FC<IProps> = ({
     <div className="flex items-start space-x-2 shrink-0">
       <div
         role="checkbox"
+        id={labelId}
         tabIndex={disabled ? -1 : 0}
         aria-checked={checked}
         aria-labelledby={labelId}
@@ -61,7 +62,6 @@ export const Checkbox: React.FC<IProps> = ({
       </div>
       <div>
         <label
-          id={labelId}
           htmlFor={id}
           onClick={handleToggle}
           className={cn(
