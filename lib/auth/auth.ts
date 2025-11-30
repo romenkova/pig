@@ -8,6 +8,7 @@ import { sendOtpEmail } from '../emails/send-otp-email';
 import { transferItemsToUser } from '../db/item/transfer-to-user';
 
 export const auth = betterAuth({
+  secret: process.env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, {
     provider: 'pg',
     schema,

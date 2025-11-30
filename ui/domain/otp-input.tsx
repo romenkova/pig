@@ -4,12 +4,12 @@ import BaseOtpInput from 'react-otp-input';
 import { BaseInput } from '../primitives/base-input';
 
 interface IProps {
-  value: string;
+  value?: string;
   onChange: (value: string) => void;
   error?: string;
 }
 
-export const OtpInput: React.FC<IProps> = ({ value, onChange, error }) => {
+export const OtpInput: React.FC<IProps> = ({ value = '', onChange, error }) => {
   return (
     <div>
       <BaseOtpInput

@@ -5,11 +5,14 @@ import React from 'react';
 type ItemType = ItemSelect['type'];
 
 interface IProps {
-  value: ItemType;
+  value?: ItemType;
   onChange: (type: ItemType) => void;
 }
 
-export const TypeSelector: React.FC<IProps> = ({ value, onChange }) => {
+export const TypeSelector: React.FC<IProps> = ({
+  value = 'expense',
+  onChange,
+}) => {
   return (
     <div className="grid grid-cols-2">
       <Button

@@ -2,42 +2,36 @@
 
 import { urlBase64ToUint8Array } from '@/lib/utils';
 import { useEffect, useState } from 'react';
-import { sendNotification, subscribeUser, unsubscribeUser } from './actions';
 import { Button, Card, Input } from '@/ui/primitives';
+import { subscribeUser } from './actions/subscribe';
+import { unsubscribeUser } from './actions/unsubscribe';
+import { sendNotification } from './actions/send-notification';
+import { useIsSupported } from './hooks/use-is-supported';
+import { registerServiceWorker } from './register-service-worker';
 
 export function PushNotificationManager() {
-  const [isSupported, setIsSupported] = useState(false);
+  const isSupported = useIsSupported();
   const [subscription, setSubscription] = useState<PushSubscription | null>(
     null
   );
   const [message, setMessage] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-
-  async function registerServiceWorker() {
-    try {
-      const registration = await navigator.serviceWorker.register('/sw.js', {
-        scope: '/',
-        updateViaCache: 'none',
-      });
-      const sub = await registration.pushManager.getSubscription();
-      setSubscription(sub);
-    } catch (error) {
-      console.error('Service worker registration failed:', error);
-    }
-  }
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const supported =
-      typeof window !== 'undefined' &&
-      'serviceWorker' in navigator &&
-      'PushManager' in window;
-
-    setIsSupported(supported);
-
-    if (supported) {
-      registerServiceWorker();
+    if (!isSupported) {
+      setIsLoading(false);
+      return;
     }
-  }, []);
+
+    (async () => {
+      try {
+        const sub = await registerServiceWorker();
+        if (sub) setSubscription(sub);
+      } finally {
+        setIsLoading(false);
+      }
+    })();
+  }, [isSupported]);
 
   async function subscribeToPush() {
     setIsLoading(true);
@@ -88,9 +82,10 @@ export function PushNotificationManager() {
     }
   }
 
-  if (!isSupported) {
+  if (isLoading) return null;
+
+  if (!isSupported)
     return <p>Push notifications are not supported in this browser.</p>;
-  }
 
   return (
     <Card className="flex flex-col gap-4 max-w-sm" title="Push Notifications">

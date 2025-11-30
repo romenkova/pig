@@ -1,7 +1,4 @@
-#!/usr/bin/env sh
 set -e
-
-. "$(dirname -- "$0")/_/husky.sh"
 
 pnpm lint --max-warnings 0
 pnpm build
