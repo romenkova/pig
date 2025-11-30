@@ -24,7 +24,7 @@ export const Header: React.FC = () => {
           translateY: '-80px',
         }}
         transition={{ type: 'spring', duration: 1 }}
-        className="w-full py-2 bg-white border-b border-primary-200"
+        className="w-full py-2"
       >
         <Container className="flex justify-between items-center min-h-9">
           <Link
