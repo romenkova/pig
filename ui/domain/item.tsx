@@ -35,7 +35,7 @@ export const Item: React.FC<ItemSelect> = ({
               <div className="pr-2">
                 <div className="">{name}</div>
                 {description && (
-                  <div className="text-sm text-primary-400">{description}</div>
+                  <div className="text-sm text-primary-500">{description}</div>
                 )}
               </div>
               <div

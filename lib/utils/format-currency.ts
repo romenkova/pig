@@ -10,7 +10,7 @@ export function formatCurrency(amount?: number, sign?: string | null) {
     }
   ).format(amount);
 
-  if (!sign) return amountFormatted;
+  if (!sign) return `${amountFormatted} $`;
 
   return `${amountFormatted} ${sign}`;
 }

@@ -27,7 +27,10 @@ export const Header: React.FC = () => {
         className="w-full py-2 bg-white border-b border-primary-200"
       >
         <Container className="flex justify-between items-center min-h-9">
-          <Link href={isAuthenticated ? routes.currentMonth() : '/'}>
+          <Link
+            aria-label="Home"
+            href={isAuthenticated ? routes.currentMonth() : '/'}
+          >
             <Logo />
           </Link>
           <AnimatePresence>

@@ -7,7 +7,6 @@ import { ArrowLeft, ArrowRight, Undo2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { formatSlugToLabel, getMonthSlugs, routes } from '@/lib/utils';
 import { useMonthSlug } from '@/hooks';
-import Link from 'next/link';
 
 export const MonthSelector: React.FC = () => {
   const { month: selectedMonth } = useMonthSlug();
@@ -31,6 +30,7 @@ export const MonthSelector: React.FC = () => {
           Icon={ArrowLeft}
           size="sm"
           onClick={() => stepMonth(-1)}
+          aria-label="Previous Month"
         />
       </Tooltip>
 
@@ -39,6 +39,7 @@ export const MonthSelector: React.FC = () => {
           className="w-[170px]"
           onChangeValue={(value) => router.push(routes.month(value))}
           value={selectedMonth}
+          aria-label="Month"
         >
           {months.map((month) => (
             <option key={month} value={month}>
@@ -47,9 +48,13 @@ export const MonthSelector: React.FC = () => {
           ))}
         </Select>
         <Tooltip text="Go to current month">
-          <Link href={routes.currentMonth()}>
-            <Button variant="ghost" size="sm" Icon={Undo2} />
-          </Link>
+          <Button
+            href={routes.currentMonth()}
+            variant="ghost"
+            aria-label="Current Month"
+            size="sm"
+            Icon={Undo2}
+          />
         </Tooltip>
       </div>
       <Tooltip text="Next month">
@@ -58,6 +63,7 @@ export const MonthSelector: React.FC = () => {
           Icon={ArrowRight}
           size="sm"
           onClick={() => stepMonth(1)}
+          aria-label="Next Month"
         />
       </Tooltip>
     </div>

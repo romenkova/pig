@@ -7,10 +7,20 @@ export const HeaderUserNav: React.FC = () => {
   return (
     <div className="flex">
       <Tooltip text="Current month">
-        <Button href={routes.currentMonth()} variant="ghost" Icon={Calendar} />
+        <Button
+          aria-label="Current month"
+          href={routes.currentMonth()}
+          variant="ghost"
+          Icon={Calendar}
+        />
       </Tooltip>
       <Tooltip text="Settings">
-        <Button href={routes.user()} variant="ghost" Icon={Settings} />
+        <Button
+          aria-label="Settings"
+          href={routes.user()}
+          variant="ghost"
+          Icon={Settings}
+        />
       </Tooltip>
     </div>
   );

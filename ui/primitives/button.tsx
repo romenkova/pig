@@ -102,6 +102,7 @@ export const Button: React.FC<IProps> = ({
         href={href}
         className={classNames}
         onClick={disabled || isLoading ? undefined : onClick}
+        aria-label={props['aria-label']}
       >
         {innerComponents}
       </Link>

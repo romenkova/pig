@@ -6,7 +6,7 @@ describe('formatCurrency', () => {
   });
 
   it('handles empty sign correctly', () => {
-    expect(formatCurrency(1234.56)).toBe('1,234.56');
+    expect(formatCurrency(1234.56)).toBe('1,234.56 $');
   });
 
   it('handles wrong input correctly', () => {
