@@ -10,8 +10,11 @@ import {
   index,
 } from 'drizzle-orm/pg-core';
 
-export const types = ['income', 'expense'] as const;
+export const types = ['income', 'expense', 'subscription'] as const;
 export const itemTypeEnum = pgEnum('type', types);
+
+export const repeats = ['none', 'daily', 'monthly', 'annually'] as const;
+export const repeatsEnum = pgEnum('repeats', repeats);
 
 export const categories = [
   'other',
@@ -42,6 +45,10 @@ export const item = pgTable('item', {
   userId: text('user_id')
     .notNull()
     .references(() => user.id, { onDelete: 'cascade' }),
+  atDay: integer('at_day').notNull().default(0),
+  repeatsCount: integer('repeats_count').notNull().default(0),
+  repeats: repeatsEnum().notNull().default('none'),
+  startPay: timestamp('start_pay').notNull().defaultNow(),
 });
 
 export const itemRelations = relations(item, ({ one }) => ({

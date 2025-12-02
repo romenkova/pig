@@ -13,7 +13,7 @@ export const Grid: React.FC<IProps> = ({ month }) => {
       </div>
       <div className="space-y-6">
         <Items title="Expense" type="expense" month={month} />
-        <Items title="Subscriptions" type="expense" month={month} />
+        <Items title="Subscriptions" type="subscription" />
       </div>
     </div>
   );

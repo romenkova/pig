@@ -23,6 +23,10 @@ const validInput: CreateItemInput = {
   type: 'income' as const,
   month: '2024-01',
   category: 'other' as const,
+  atDay: 0,
+  repeats: 'none',
+  repeatsCount: 0,
+  startPay: new Date(),
 };
 
 describe('createItem', () => {

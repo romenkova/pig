@@ -15,7 +15,7 @@ export default async function Home({
   const month = (await params).month;
 
   return (
-    <div className="flex flex-col sm:flex-row sm:space-x-10">
+    <div className="flex flex-col sm:flex-row">
       <Sidebar month={month} />
       <Grid />
       <EditItem id={id} />

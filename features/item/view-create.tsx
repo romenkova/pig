@@ -12,8 +12,7 @@ export const CreateItemView = () => {
 
   const typeParam = searchParams.get(SearchParamsKey.new);
   const isCreating = !!typeParam;
-  const type =
-    typeParam === 'income' || typeParam === 'expense' ? typeParam : 'income';
+  const type = typeParam;
 
   const close = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -24,8 +23,7 @@ export const CreateItemView = () => {
 
   return (
     <Drawer isOpen={isCreating} onOpenChange={close}>
-      <div className="text-xl font-bold mb-4">Add new record</div>
-      <ItemForm defaultType={type} close={close} />
+      <ItemForm defaultType={type ?? 'income'} close={close} />
     </Drawer>
   );
 };

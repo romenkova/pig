@@ -27,10 +27,6 @@ export const UpdateItemView: React.FC<IProps> = ({ item }) => {
 
   return (
     <Drawer isOpen={!!id} onOpenChange={close}>
-      <div className="mb-4">
-        <div className="text-xl font-bold ">Edit record</div>
-        <p className="text-primary-500 text-sm">{item?.name}</p>
-      </div>
       <ItemForm item={item} close={close} />
     </Drawer>
   );

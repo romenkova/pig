@@ -14,6 +14,10 @@ export const Item: React.FC<ItemSelect> = ({
   name,
   type,
   category,
+  atDay,
+  repeats,
+  repeatsCount,
+  startPay,
 }) => {
   const { currencyLabel } = usePrefs();
 
@@ -31,6 +35,16 @@ export const Item: React.FC<ItemSelect> = ({
               <div className="flex justify-between w-full items-center">
                 <div className="pr-2">
                   <div className="">{name}</div>
+                  {repeats !== 'none' && (
+                    <>
+                      <div className="text-sm text-primary-500">
+                        Repeats {repeatsCount} {repeats} on {atDay}th
+                      </div>
+                      <div className="text-sm text-primary-500">
+                        Starts {startPay.toLocaleDateString()}
+                      </div>
+                    </>
+                  )}
                   {category !== 'other' && (
                     <span className="text-xs text-nowrap py-0.5 px-2 rounded-lg bg-primary-100 text-primary-600">
                       {category}
@@ -40,10 +54,10 @@ export const Item: React.FC<ItemSelect> = ({
                 <div
                   className={cn(
                     'font-medium text-nowrap py-0.5 px-2 rounded-lg',
-                    type === 'expense' ? 'bg-red-100' : 'bg-green-100'
+                    type === 'income' ? 'bg-green-100' : 'bg-red-100'
                   )}
                 >
-                  {type === 'expense' ? '-' : '+'}{' '}
+                  {type === 'income' ? '+' : '-1'}{' '}
                   {formatCurrency(amount ?? 0, currencyLabel)}
                 </div>
               </div>
