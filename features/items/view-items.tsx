@@ -1,71 +1,43 @@
 'use client';
 
-import React, { useState } from 'react';
-
+import React from 'react';
 import { ItemSelect } from '@/lib/db/types';
-import { Button } from '@/ui/primitives';
-import { ItemPlaceholder, Item } from '@/ui/domain';
+import { Button, Card } from '@/ui/primitives';
+import { Item } from '@/ui/domain';
+import { Plus } from 'lucide-react';
+import { capitalize, routes } from '@/lib/utils';
+import { EmptyState } from './ui/empty-state';
 
 interface IProps {
   items: ItemSelect[];
+  type?: ItemSelect['type'];
+  title?: string;
 }
 
-export const ItemsView: React.FC<IProps> = ({ items }) => {
-  const [type, setType] = useState<ItemSelect['type']>();
-
-  const onSetType = (value: ItemSelect['type']) => {
-    setType((prev) => {
-      if (prev === value) return undefined;
-      return value;
-    });
-  };
-
-  const filteredItems = items.filter((item) =>
-    type ? item.type === type : true
-  );
-
+export const ItemsView: React.FC<IProps> = ({
+  items,
+  type = 'income',
+  title = 'Records',
+}) => {
   return (
-    <div className="space-y-2 py-8">
-      <div className="flex items-center justify-between">
-        {!items.length && (
-          <p className="text-primary-400 py-2">Nothing here yet</p>
-        )}
-        {!!items.length && (
-          <div className="flex space-x-2 items-center justify-end w-full py-2">
-            <p className="w-full font-bold text-xl">
-              Records ({filteredItems.length})
-            </p>
-            <Button
-              onClick={() => onSetType('expense')}
-              className="text-nowrap"
-              size="sm"
-              variant={type === 'expense' ? 'primary' : 'ghost'}
-            >
-              Expenses
-            </Button>
-            <Button
-              onClick={() => onSetType('income')}
-              className="text-nowrap"
-              size="sm"
-              variant={type === 'income' ? 'primary' : 'ghost'}
-            >
-              Income
-            </Button>
-          </div>
-        )}
+    <Card
+      titleSize="sm"
+      size="none"
+      className="pb-0"
+      title={`${capitalize(title)}`}
+    >
+      <div>
+        {items.map(({ id, ...item }) => (
+          <Item key={id} id={id} {...item} />
+        ))}
       </div>
-      {filteredItems.map(({ id, ...item }) => (
-        <Item key={id} id={id} {...item} />
-      ))}
-      {items.length > 0 && filteredItems.length === 0 && (
-        <p className="text-primary-400 py-2">No matching records</p>
-      )}
-      {!items.length && (
-        <>
-          <ItemPlaceholder />
-          <ItemPlaceholder />
-        </>
-      )}
-    </div>
+      {items?.length === 0 && <EmptyState />}
+      <Button
+        className="border-0 rounded-t-none py-3"
+        variant="white"
+        Icon={Plus}
+        href={routes.createItem(type)}
+      />
+    </Card>
   );
 };

@@ -6,7 +6,7 @@ type THTMLDivProps = React.DetailedHTMLProps<
   HTMLDivElement
 >;
 
-type TSize = 'base' | 'sm' | 'lg' | 'xl';
+type TSize = 'base' | 'sm' | 'lg' | 'xl' | 'none';
 
 interface IProps extends THTMLDivProps {
   children: ReactNode;
@@ -29,6 +29,7 @@ export const Container: React.FC<IProps> = ({
         size === 'lg' && 'max-w-6xl',
         size === 'base' && 'max-w-4xl',
         size === 'sm' && 'max-w-md',
+        size === 'none' && 'p-0',
         className
       )}
     >

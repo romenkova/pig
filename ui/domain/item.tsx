@@ -4,14 +4,12 @@ import React from 'react';
 import { ItemSelect } from '@/lib/db/types';
 import { cn, formatCurrency, routes } from '@/lib/utils';
 import Link from 'next/link';
-import { Card } from '../primitives/card';
 import { usePrefs } from '@/context/user-prefs-context';
-import { ItemIcon } from './item-icon';
 import { motion } from 'motion/react';
+import { Container } from '../primitives';
 
 export const Item: React.FC<ItemSelect> = ({
   amount,
-  description,
   id,
   name,
   type,
@@ -22,35 +20,37 @@ export const Item: React.FC<ItemSelect> = ({
   return (
     <motion.div
       layout="position"
-      initial={{ scale: 0.9, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
       transition={{ type: 'spring', duration: 0.5 }}
       key={`item-${id}`}
+      className="border-b border-primary-200 first-of-type:border-t"
     >
-      <Link className="block" scroll={false} href={routes.updateItem(id)}>
-        <Card size="sm" className="hover:shadow-md/5 transition-shadow">
-          <div className="flex space-x-4 items-start">
-            <ItemIcon category={category} type={type} />
-            <div className="flex justify-between w-full items-start">
-              <div className="pr-2">
-                <div className="">{name}</div>
-                {description && (
-                  <div className="text-sm text-primary-500">{description}</div>
-                )}
-              </div>
-              <div
-                className={cn(
-                  'font-medium text-nowrap',
-                  type === 'expense' ? 'text-red-muted' : 'text-green-muted'
-                )}
-              >
-                {type === 'expense' ? '-' : '+'}{' '}
-                {formatCurrency(amount ?? 0, currencyLabel)}
+      <Container className="py-1 hover:bg-primary-50 transition-colors">
+        <Link className="block" scroll={false} href={routes.updateItem(id)}>
+          <div className="py-1">
+            <div className="flex space-x-4 items-start">
+              <div className="flex justify-between w-full items-center">
+                <div className="pr-2">
+                  <div className="">{name}</div>
+                  {category !== 'other' && (
+                    <span className="text-xs text-nowrap py-0.5 px-2 rounded-lg bg-primary-100 text-primary-600">
+                      {category}
+                    </span>
+                  )}
+                </div>
+                <div
+                  className={cn(
+                    'font-medium text-nowrap py-0.5 px-2 rounded-lg',
+                    type === 'expense' ? 'bg-red-100' : 'bg-green-100'
+                  )}
+                >
+                  {type === 'expense' ? '-' : '+'}{' '}
+                  {formatCurrency(amount ?? 0, currencyLabel)}
+                </div>
               </div>
             </div>
           </div>
-        </Card>
-      </Link>
+        </Link>
+      </Container>
     </motion.div>
   );
 };
