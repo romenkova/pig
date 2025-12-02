@@ -42,7 +42,7 @@ export const Card: React.FC<IProps> = ({
         <div
           className={cn(
             'text-2xl font-bold mb-4',
-            titleSize === 'sm' && 'text-xl mb-0',
+            titleSize === 'sm' && 'text-xl mb-2',
             size === 'none' && 'px-4'
           )}
         >

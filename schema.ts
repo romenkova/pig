@@ -44,19 +44,6 @@ export const item = pgTable('item', {
     .references(() => user.id, { onDelete: 'cascade' }),
 });
 
-export const subscription = pgTable('item_subscription', {
-  id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  name: varchar({ length: 255 }).notNull(),
-  description: varchar({ length: 255 }).default(''),
-  category: itemCategoryEnum().notNull().default('other'),
-  createdAt: timestamp('created_at').defaultNow().notNull(),
-  amount: integer().notNull().default(0),
-  userId: text('user_id')
-    .notNull()
-    .references(() => user.id, { onDelete: 'cascade' }),
-  everyDays: integer().notNull().default(0),
-});
-
 export const itemRelations = relations(item, ({ one }) => ({
   user: one(user, {
     fields: [item.userId],
@@ -168,15 +155,6 @@ export const pushSubscription = pgTable(
   (table) => [index('push_subscription_userId_idx').on(table.userId)]
 );
 
-export const userRelations = relations(user, ({ many, one }) => ({
-  sessions: many(session),
-  accounts: many(account),
-  item: many(item),
-  prefs: one(userPrefs),
-  pushSubscriptions: many(pushSubscription),
-  subscriptions: many(subscription),
-}));
-
 export const pushSubscriptionRelations = relations(
   pushSubscription,
   ({ one }) => ({
@@ -186,6 +164,14 @@ export const pushSubscriptionRelations = relations(
     }),
   })
 );
+
+export const userRelations = relations(user, ({ many, one }) => ({
+  sessions: many(session),
+  accounts: many(account),
+  item: many(item),
+  prefs: one(userPrefs),
+  pushSubscriptions: many(pushSubscription),
+}));
 
 export const sessionRelations = relations(session, ({ one }) => ({
   user: one(user, {
@@ -197,13 +183,6 @@ export const sessionRelations = relations(session, ({ one }) => ({
 export const accountRelations = relations(account, ({ one }) => ({
   user: one(user, {
     fields: [account.userId],
-    references: [user.id],
-  }),
-}));
-
-export const subscriptionRelations = relations(subscription, ({ one }) => ({
-  user: one(user, {
-    fields: [subscription.userId],
     references: [user.id],
   }),
 }));
