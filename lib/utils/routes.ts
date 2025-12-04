@@ -4,6 +4,7 @@ import { getCurrentMonthSlug } from './get-months';
 export enum SearchParamsKey {
   new = 'new',
   id = 'id',
+  details = 'details',
 }
 
 export const routes = {

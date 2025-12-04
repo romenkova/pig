@@ -14,7 +14,7 @@ describe('itemSchema', () => {
         atDay: 0,
         repeats: 'none',
         repeatsCount: 0,
-        startPay: new Date(),
+        startPay: new Date().toString(),
       },
       {
         name: 'Rent',
@@ -24,9 +24,9 @@ describe('itemSchema', () => {
         month: 'october-24',
         category: 'utilities' as const,
         atDay: 0,
-        repeats: 'daily',
+        repeats: 'monthly',
         repeatsCount: 12,
-        startPay: new Date(),
+        startPay: new Date().toString(),
       },
       {
         name: 'Laptop',
@@ -38,7 +38,7 @@ describe('itemSchema', () => {
         atDay: 0,
         repeats: 'none',
         repeatsCount: 0,
-        startPay: new Date(),
+        startPay: new Date().toString(),
       },
     ])('should pass for valid input: %o', (input) => {
       expect(() => itemSchema.parse(input)).not.toThrow();

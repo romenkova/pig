@@ -7,6 +7,7 @@ import { Item } from '@/ui/domain';
 import { Plus } from 'lucide-react';
 import { capitalize, routes } from '@/lib/utils';
 import { EmptyState } from './ui/empty-state';
+import { SubsFilter } from './ui/subs-filter';
 
 interface IProps {
   items: ItemSelect[];
@@ -25,12 +26,11 @@ export const ItemsView: React.FC<IProps> = ({
       size="none"
       className="pb-0"
       title={`${capitalize(title)}`}
+      Buttons={type === 'subscription' && <SubsFilter />}
     >
-      <div>
-        {items.map(({ id, ...item }) => (
-          <Item key={id} id={id} {...item} />
-        ))}
-      </div>
+      {items.map(({ id, ...item }) => (
+        <Item key={id} id={id} {...item} />
+      ))}
       {items?.length === 0 && <EmptyState />}
       <Button
         className="border-0 rounded-t-none py-3"

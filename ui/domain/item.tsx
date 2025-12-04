@@ -1,12 +1,16 @@
 'use client';
 
 import React from 'react';
-import { ItemSelect } from '@/lib/db/types';
-import { cn, formatCurrency, routes } from '@/lib/utils';
 import Link from 'next/link';
+import { ItemSelect } from '@/lib/db/types';
+import { routes, SearchParamsKey } from '@/lib/utils';
 import { usePrefs } from '@/context/user-prefs-context';
-import { motion } from 'motion/react';
 import { Container } from '../primitives';
+import { useItemDate } from '@/hooks/use-item-date';
+import { useSearchParam } from '@/hooks/use-search-param';
+import { Amount } from './amount';
+import { PaymentDetails } from './payment-details';
+import { Category } from './category';
 
 export const Item: React.FC<ItemSelect> = ({
   amount,
@@ -14,20 +18,21 @@ export const Item: React.FC<ItemSelect> = ({
   name,
   type,
   category,
-  atDay,
   repeats,
   repeatsCount,
   startPay,
 }) => {
   const { currencyLabel } = usePrefs();
+  const date = useItemDate({ repeats, repeatsCount, startPay });
+  const { get } = useSearchParam(SearchParamsKey.details);
+  const shouldShowDetails = get() === 'true';
+
+  // For subscriptions, we only show item either if details are enabled
+  // or if the item is due this month
+  if (type === 'subscription' && !date && !shouldShowDetails) return null;
 
   return (
-    <motion.div
-      layout="position"
-      transition={{ type: 'spring', duration: 0.5 }}
-      key={`item-${id}`}
-      className="border-b border-primary-200 first-of-type:border-t"
-    >
+    <div className="border-b border-primary-200 first-of-type:border-t">
       <Container className="py-1 hover:bg-primary-50 transition-colors">
         <Link className="block" scroll={false} href={routes.updateItem(id)}>
           <div className="py-1">
@@ -35,36 +40,23 @@ export const Item: React.FC<ItemSelect> = ({
               <div className="flex justify-between w-full items-center">
                 <div className="pr-2">
                   <div className="">{name}</div>
-                  {repeats !== 'none' && (
-                    <>
-                      <div className="text-sm text-primary-500">
-                        Repeats {repeatsCount} {repeats} on {atDay}th
-                      </div>
-                      <div className="text-sm text-primary-500">
-                        Starts {startPay.toLocaleDateString()}
-                      </div>
-                    </>
-                  )}
-                  {category !== 'other' && (
-                    <span className="text-xs text-nowrap py-0.5 px-2 rounded-lg bg-primary-100 text-primary-600">
-                      {category}
-                    </span>
-                  )}
+                  <PaymentDetails
+                    repeats={repeats}
+                    repeatsCount={repeatsCount}
+                    startPay={startPay}
+                  />
+                  <Category category={category} />
                 </div>
-                <div
-                  className={cn(
-                    'font-medium text-nowrap py-0.5 px-2 rounded-lg',
-                    type === 'income' ? 'bg-green-100' : 'bg-red-100'
-                  )}
-                >
-                  {type === 'income' ? '+' : '-1'}{' '}
-                  {formatCurrency(amount ?? 0, currencyLabel)}
-                </div>
+                <Amount
+                  amount={amount}
+                  currencyLabel={currencyLabel}
+                  type={type}
+                />
               </div>
             </div>
           </div>
         </Link>
       </Container>
-    </motion.div>
+    </div>
   );
 };

@@ -5,7 +5,6 @@ export const repeatsOptions: {
   label: string;
 }[] = [
   { id: 'none', label: 'no repeat' },
-  { id: 'daily', label: 'day' },
   { id: 'monthly', label: 'month' },
   { id: 'annually', label: 'year' },
 ];

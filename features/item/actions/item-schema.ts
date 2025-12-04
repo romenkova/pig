@@ -8,8 +8,7 @@ export const itemSchema = z.object({
   type: z.enum(types),
   month: z.string('Invalid value').min(1, 'Can not be empty'),
   category: z.enum(categories),
-  atDay: z.coerce.number<number>('Invalid value').min(0).max(31),
-  startPay: z.coerce.date<Date>('Invalid value'),
+  startPay: z.string('Invalid value').nullable().optional(),
   repeatsCount: z.coerce.number<number>('Invalid value').min(0),
   repeats: z.enum(repeats),
 });

@@ -44,10 +44,9 @@ export const ItemForm: React.FC<Props> = ({
       description: item?.description ?? '',
       month: item?.month ?? month,
       name: item?.name ?? '',
-      atDay: item?.atDay ?? 0,
       repeats: item?.repeats ?? 'none',
       repeatsCount: item?.repeatsCount ?? 0,
-      startPay: item?.startPay ?? new Date(),
+      startPay: (item?.startPay ?? new Date()).toISOString().split('T')[0],
     },
   });
 
@@ -55,8 +54,10 @@ export const ItemForm: React.FC<Props> = ({
     startTransition(async () => {
       let res;
 
-      const atDay = data.startPay.getDay();
-      const dataToSave = { ...data, atDay };
+      const dataToSave = {
+        ...data,
+        startPay: data.startPay ? new Date(data.startPay) : null,
+      };
 
       if (isUpdate) {
         res = await updateItemAction(item.id, dataToSave);
@@ -105,13 +106,23 @@ export const ItemForm: React.FC<Props> = ({
         placeholder="Salary for this month"
         {...register('description')}
       />
-      <Input
-        error={errors.startPay?.message}
-        label={
-          type === 'subscription' ? 'Subscription starts at' : 'Payment date'
-        }
-        type="date"
-        {...register('startPay')}
+
+      <Controller
+        control={control}
+        name="startPay"
+        render={({ field: { onChange, value } }) => (
+          <Input
+            error={errors.startPay?.message}
+            label={
+              type === 'subscription'
+                ? 'Subscription starts at'
+                : 'Payment date'
+            }
+            type="date"
+            value={typeof value === 'string' ? value : undefined}
+            onChange={onChange}
+          />
+        )}
       />
       <div>
         <label className="text-sm text-neutral-600 dark:text-neutral-400 block mb-1">

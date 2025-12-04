@@ -13,6 +13,7 @@ interface IProps extends THTMLDivProps {
   size?: 'sm' | 'base' | 'none';
   titleSize?: 'sm';
   hasBorder?: boolean;
+  Buttons?: ReactNode;
 }
 
 export const Card: React.FC<IProps> = ({
@@ -22,6 +23,7 @@ export const Card: React.FC<IProps> = ({
   size = 'base',
   hasBorder = true,
   titleSize,
+  Buttons,
   ...props
 }) => {
   return (
@@ -38,18 +40,17 @@ export const Card: React.FC<IProps> = ({
         className
       )}
     >
-      {title && (
-        <div
-          className={cn(
-            'text-2xl font-bold mb-4',
-            titleSize === 'sm' && 'text-xl mb-2',
-            size === 'none' && 'px-4'
-          )}
-        >
-          {title}
-        </div>
-      )}
-      <div className="space-y-4 flex flex-col">{children}</div>
+      <div
+        className={cn(
+          'flex items-center justify-between',
+          titleSize === 'sm' && 'text-xl mb-2',
+          size === 'none' && 'px-4'
+        )}
+      >
+        {title && <div className="text-2xl font-bold ">{title}</div>}
+        {Buttons}
+      </div>
+      <div>{children}</div>
     </div>
   );
 };
