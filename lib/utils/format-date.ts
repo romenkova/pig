@@ -6,7 +6,7 @@ export function formatDate(date: Date | null) {
 
   return date.toLocaleDateString('en-US', {
     year: nowYear === date.getFullYear() ? undefined : 'numeric',
-    month: 'long',
+    month: 'short',
     day: 'numeric',
   });
 }
