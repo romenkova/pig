@@ -7,11 +7,12 @@ import { TypeSelector } from './ui/type-selector';
 import { ItemSelect } from '@/lib/db/types';
 import { useMonthSlug } from '@/hooks';
 import { categories } from './utils/categories';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { itemSchema, ItemSchemaType } from './actions/item-schema';
 import { updateItemAction } from './actions/update';
 import { DeleteView } from './view-delete';
+import { repeatsOptions } from './utils/repeats';
 
 interface Props {
   close: () => void;
@@ -43,16 +44,25 @@ export const ItemForm: React.FC<Props> = ({
       description: item?.description ?? '',
       month: item?.month ?? month,
       name: item?.name ?? '',
+      repeats: item?.repeats ?? 'none',
+      repeatsCount: item?.repeatsCount ?? 0,
+      startPay: (item?.startPay ?? new Date()).toISOString().split('T')[0],
     },
   });
 
   const onSubmit = handleSubmit(async (data) => {
     startTransition(async () => {
       let res;
+
+      const dataToSave = {
+        ...data,
+        startPay: data.startPay ? new Date(data.startPay) : null,
+      };
+
       if (isUpdate) {
-        res = await updateItemAction(item.id, data);
+        res = await updateItemAction(item.id, dataToSave);
       } else {
-        res = await createItemAction(data);
+        res = await createItemAction(dataToSave);
       }
 
       if (res.data?.status === 'ok') {
@@ -71,6 +81,9 @@ export const ItemForm: React.FC<Props> = ({
       if (res.serverError) toast.error(res.serverError);
     });
   });
+
+  const repeats = useWatch({ name: 'repeats', control });
+  const type = useWatch({ name: 'type', control });
 
   return (
     <form onSubmit={onSubmit} className="space-y-4 pb-4">
@@ -93,10 +106,59 @@ export const ItemForm: React.FC<Props> = ({
         placeholder="Salary for this month"
         {...register('description')}
       />
+
+      <Controller
+        control={control}
+        name="startPay"
+        render={({ field: { onChange, value } }) => (
+          <Input
+            error={errors.startPay?.message}
+            label={
+              type === 'subscription'
+                ? 'Subscription starts at'
+                : 'Payment date'
+            }
+            type="date"
+            value={typeof value === 'string' ? value : undefined}
+            onChange={onChange}
+          />
+        )}
+      />
+      <div>
+        <label className="text-sm text-neutral-600 dark:text-neutral-400 block mb-1">
+          Repeat
+        </label>
+        <div className="flex items-center space-x-4">
+          {repeats !== 'none' && (
+            <>
+              <span>Every</span>
+              <Input
+                error={errors.repeatsCount?.message}
+                className="w-16"
+                type="tel"
+                {...register('repeatsCount')}
+              />
+            </>
+          )}
+          <Controller
+            control={control}
+            name="repeats"
+            render={({ field: { onChange, value } }) => (
+              <Select className="w-40" value={value} onChange={onChange}>
+                {repeatsOptions.map(({ id, label }) => (
+                  <option key={`${id}-${label}`} value={id ?? 'other'}>
+                    {label}
+                  </option>
+                ))}
+              </Select>
+            )}
+          />
+        </div>
+      </div>
       <Input
         error={errors.amount?.message}
         label="Amount"
-        type="number"
+        type="tel"
         placeholder="1000"
         {...register('amount')}
       />

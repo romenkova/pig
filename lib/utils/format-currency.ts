@@ -3,11 +3,7 @@ export function formatCurrency(amount?: number, sign?: string | null) {
 
   const amountFormatted = new Intl.NumberFormat(
     // Intl.DateTimeFormat().resolvedOptions().locale,
-    'en-US', // fix locale for stability
-    {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }
+    'ru-RU' // fix locale for stability
   ).format(amount);
 
   if (!sign) return `${amountFormatted} $`;

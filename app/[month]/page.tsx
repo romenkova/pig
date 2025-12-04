@@ -1,10 +1,7 @@
-import { Container } from '@/ui/primitives';
-import { CreateButton } from '@/features/item/ui/create-button';
-
+import { Grid } from '@/features/dashboard/entrypoint-grid';
+import { Sidebar } from '@/features/dashboard/entrypoint-sidebar';
 import { CreateItem } from '@/features/item/entrypoint-create';
 import { EditItem } from '@/features/item/entrypoint-update';
-import { Items } from '@/features/items/entrypoint-items';
-import { Month } from '@/features/month/entrypoint-month';
 import { SearchParamsKey } from '@/lib/utils';
 
 export default async function Home({
@@ -18,14 +15,11 @@ export default async function Home({
   const month = (await params).month;
 
   return (
-    <>
-      <Container size="sm">
-        <Month month={month} />
-        <CreateButton />
-        <Items month={month} />
-      </Container>
+    <div className="flex flex-col sm:flex-row">
+      <Sidebar month={month} />
+      <Grid month={month} />
       <EditItem id={id} />
       <CreateItem />
-    </>
+    </div>
   );
 }

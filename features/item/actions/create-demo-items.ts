@@ -1,13 +1,13 @@
 'use server';
 
-import { createItem } from '@/lib/db/item/create';
+import { createItem, CreateItemInput } from '@/lib/db/item/create';
 import { getCurrentMonthSlug } from '@/lib/utils';
 import { UnauthorizedError } from '@/types/errors';
 import { revalidatePath } from 'next/cache';
 
 export async function createDemoItemsAction() {
   try {
-    const demoItems = [
+    const demoItems: CreateItemInput[] = [
       {
         name: 'Salary',
         description: 'My monthly salary',
@@ -15,6 +15,9 @@ export async function createDemoItemsAction() {
         type: 'income',
         month: getCurrentMonthSlug(),
         category: 'work',
+        repeats: 'none',
+        repeatsCount: 0,
+        startPay: new Date(0),
       },
       {
         name: 'House Utilities',
@@ -23,8 +26,22 @@ export async function createDemoItemsAction() {
         type: 'expense',
         month: getCurrentMonthSlug(),
         category: 'utilities',
+        repeats: 'none',
+        repeatsCount: 0,
+        startPay: new Date(),
       },
-    ] as const;
+      {
+        name: 'Netflix',
+        description: 'Streaming service subscription',
+        amount: 320,
+        type: 'subscription',
+        month: getCurrentMonthSlug(),
+        category: 'entertainment',
+        repeats: 'monthly',
+        repeatsCount: 0,
+        startPay: new Date(),
+      },
+    ];
 
     await Promise.all(demoItems.map((data) => createItem(data)));
 

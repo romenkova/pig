@@ -3,7 +3,7 @@ import { LoaderCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
-type TVariant = 'primary' | 'secondary' | 'red' | 'ghost' | 'white';
+type TVariant = 'primary' | 'secondary' | 'red' | 'ghost' | 'white' | 'dashed';
 type TSize = 'base' | 'sm';
 type THTMLButtonProps = React.DetailedHTMLProps<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -32,6 +32,10 @@ const variantColorsClasses: Record<TVariant, string> = {
   ),
   white: cn(
     'bg-white hover:bg-primary-100 border border-primary-200 dark:border-primary-500 text-primary-950',
+    'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-50'
+  ),
+  dashed: cn(
+    'hover:bg-white text-primary-500 border-2 border-dashed border-primary-200 dark:border-primary-500',
     'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-50'
   ),
   ghost: cn(
