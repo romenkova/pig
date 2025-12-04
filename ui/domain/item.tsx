@@ -3,14 +3,20 @@
 import React from 'react';
 import Link from 'next/link';
 import { ItemSelect } from '@/lib/db/types';
-import { routes, SearchParamsKey } from '@/lib/utils';
+import {
+  isPaymentInMonth,
+  routes,
+  SearchParamsKey,
+  slugToDate,
+} from '@/lib/utils';
 import { usePrefs } from '@/context/user-prefs-context';
 import { Container } from '../primitives';
-import { useItemDate } from '@/hooks/use-item-date';
 import { useSearchParam } from '@/hooks/use-search-param';
 import { Amount } from './amount';
 import { PaymentDetails } from './payment-details';
 import { Category } from './category';
+import { useNextPayment } from '@/hooks/use-next-payment';
+import { useMonthSlug } from '@/hooks';
 
 export const Item: React.FC<ItemSelect> = ({
   amount,
@@ -23,13 +29,25 @@ export const Item: React.FC<ItemSelect> = ({
   startPay,
 }) => {
   const { currencyLabel } = usePrefs();
-  const date = useItemDate({ repeats, repeatsCount, startPay });
+  const { month } = useMonthSlug();
+
+  const date = useNextPayment({
+    repeats,
+    repeatsCount,
+    startPay,
+    currentDate: slugToDate(month) ?? undefined,
+  });
   const { get } = useSearchParam(SearchParamsKey.details);
   const shouldShowDetails = get() === 'true';
 
   // For subscriptions, we only show item either if details are enabled
   // or if the item is due this month
-  if (type === 'subscription' && !date && !shouldShowDetails) return null;
+  if (
+    type === 'subscription' &&
+    !isPaymentInMonth(date, month) &&
+    !shouldShowDetails
+  )
+    return null;
 
   return (
     <div className="border-b border-primary-200 first-of-type:border-t">
@@ -44,6 +62,7 @@ export const Item: React.FC<ItemSelect> = ({
                     repeats={repeats}
                     repeatsCount={repeatsCount}
                     startPay={startPay}
+                    type={type}
                   />
                   <Category category={category} />
                 </div>

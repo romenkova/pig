@@ -12,7 +12,7 @@ interface IProps {
 
 export const Sidebar: React.FC<IProps> = ({ month }) => {
   return (
-    <div className="border-b sm:border-b-0 bg-white h-full sm:min-h-screen border-r border-primary-200">
+    <div className="border-b sm:border-b-0 bg-white h-full sm:min-h-screen border-r border-primary-200 sm:max-h-screen">
       <Header />
 
       <Container className="px-6 py-4 bg-primary-50 border-y border-primary-200">

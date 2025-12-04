@@ -48,6 +48,18 @@ export function dateToSlug(date: Date) {
   return `${month}-${year}`;
 }
 
+export function slugToDate(slug: string): Date | null {
+  const [month, year] = slug.split('-');
+
+  if (!month || !year) return null;
+
+  const monthIndex = months.findIndex((m) => month === m);
+  if (monthIndex === -1) return null;
+
+  const fullYear = 2000 + parseInt(year, 10);
+  return new Date(fullYear, monthIndex, 1);
+}
+
 export function slugToDaysCount(slug: string) {
   const [month, year] = slug.split('-');
 

@@ -1,4 +1,6 @@
 export const formatRepeats = (repeats: string, count: number): string => {
+  if (repeats === 'none') return '';
+
   const labels: Record<string, [string, string]> = {
     monthly: ['month', 'months'],
     annually: ['year', 'years'],

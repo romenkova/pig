@@ -2,7 +2,8 @@ import { formatDate } from './format-date';
 
 describe('formatDate', () => {
   it('should format date correctly for this year', () => {
-    expect(formatDate(new Date('2025-01-01'))).toBe('Jan 1');
+    const currentYear = new Date().getFullYear();
+    expect(formatDate(new Date(`${currentYear}-01-01`))).toBe('Jan 1');
   });
 
   it('should format date correctly', () => {

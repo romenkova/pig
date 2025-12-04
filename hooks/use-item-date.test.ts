@@ -31,6 +31,16 @@ describe('useItemDate', () => {
       expect(useItemDate(input)).toStrictEqual(new Date('2025-06-10'));
     });
 
+    it('should cover month endings correctly', () => {
+      jest.setSystemTime(new Date('2025-02-01'));
+      const input: UseItemDateParams = {
+        repeats: 'monthly',
+        repeatsCount: 1,
+        startPay: new Date('2025-01-31'),
+      };
+      expect(useItemDate(input)).toStrictEqual(new Date('2025-02-28'));
+    });
+
     it('should return date when months diff is divisible by interval', () => {
       const input: UseItemDateParams = {
         repeats: 'monthly',

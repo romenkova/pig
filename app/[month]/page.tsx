@@ -17,7 +17,7 @@ export default async function Home({
   return (
     <div className="flex flex-col sm:flex-row">
       <Sidebar month={month} />
-      <Grid />
+      <Grid month={month} />
       <EditItem id={id} />
       <CreateItem />
     </div>

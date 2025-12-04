@@ -32,7 +32,7 @@ export async function createDemoItemsAction() {
       },
       {
         name: 'Netflix',
-        description: 'Electricity',
+        description: 'Streaming service subscription',
         amount: 320,
         type: 'subscription',
         month: getCurrentMonthSlug(),

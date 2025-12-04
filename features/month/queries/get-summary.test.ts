@@ -8,6 +8,9 @@ jest.mock('@/lib/db/item/get-many', () => ({
 
 jest.mock('@/lib/utils', () => ({
   slugToDaysCount: jest.fn(),
+  slugToDate: jest.fn(),
+  getNextPayment: jest.fn(),
+  isPaymentInMonth: jest.fn(),
 }));
 
 const mockGetItems = getItems as jest.MockedFunction<typeof getItems>;
@@ -47,7 +50,7 @@ describe('getSummaryQuery', () => {
     const result = await getSummaryQuery({ month: '2024-01' });
 
     expect(result).toEqual({
-      total: { income: 6000, expense: 2000 },
+      total: { income: 6000, expense: 2000, subs: 0 },
       diff: 4000,
       daily: 4000 / 30,
       daysCount: 30,
@@ -66,7 +69,7 @@ describe('getSummaryQuery', () => {
     const result = await getSummaryQuery({ month: '2024-03' });
 
     expect(result).toEqual({
-      total: { income: 3000, expense: 0 },
+      total: { income: 3000, expense: 0, subs: 0 },
       diff: 3000,
       daily: 3000 / 31,
       daysCount: 31,
@@ -83,7 +86,7 @@ describe('getSummaryQuery', () => {
     const result = await getSummaryQuery({ month: '2024-02' });
 
     expect(result).toEqual({
-      total: { income: 0, expense: 2000 },
+      total: { income: 0, expense: 2000, subs: 0 },
       diff: -2000,
       daily: -2000 / 28,
       daysCount: 28,
@@ -100,7 +103,7 @@ describe('getSummaryQuery', () => {
     const result = await getSummaryQuery({ month: '2024-01' });
 
     expect(result).toEqual({
-      total: { income: 0, expense: 0 },
+      total: { income: 0, expense: 0, subs: 0 },
       diff: 0,
       daily: 0,
       daysCount: 30,
@@ -117,7 +120,7 @@ describe('getSummaryQuery', () => {
     const result = await getSummaryQuery({ month: '2024-01' });
 
     expect(result).toEqual({
-      total: { income: 0, expense: 0 },
+      total: { income: 0, expense: 0, subs: 0 },
       diff: 0,
       daily: 0,
       daysCount: 30,
@@ -137,7 +140,7 @@ describe('getSummaryQuery', () => {
     const result = await getSummaryQuery({ month: '2024-01' });
 
     expect(result).toEqual({
-      total: { income: 0, expense: 1000 },
+      total: { income: 0, expense: 1000, subs: 0 },
       diff: -1000,
       daily: -1000 / 30,
       daysCount: 30,
@@ -154,7 +157,7 @@ describe('getSummaryQuery', () => {
     const result = await getSummaryQuery({ month: 'invalid-month' });
 
     expect(result).toEqual({
-      total: { income: 3000, expense: 0 },
+      total: { income: 3000, expense: 0, subs: 0 },
       diff: 3000,
       daily: 3000 / 1,
       daysCount: 1,

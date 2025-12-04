@@ -16,7 +16,7 @@ import { repeatsOptions } from './utils/repeats';
 
 interface Props {
   close: () => void;
-  defaultType?: string;
+  defaultType?: ItemSelect['type'];
   item?: ItemSelect;
 }
 
@@ -39,7 +39,7 @@ export const ItemForm: React.FC<Props> = ({
     resolver: zodResolver(itemSchema),
     defaultValues: {
       amount: item?.amount ?? 0,
-      type: (item?.type as ItemSelect['type']) ?? defaultType,
+      type: item?.type ?? defaultType,
       category: item?.category ?? 'other',
       description: item?.description ?? '',
       month: item?.month ?? month,

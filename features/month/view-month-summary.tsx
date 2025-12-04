@@ -30,13 +30,13 @@ export const MonthSummaryView: React.FC<Summary> = ({
         />
         <MonthItem
           title="Income left"
-          description="Expenses - Income"
+          description="Expenses - (Income + Subs)"
           amount={diff}
         />
         <MonthItem
           title="Subscriptions"
-          description="Subscriptions total"
-          amount={diff}
+          description="Spent on subscriptions"
+          amount={total.subs}
         />
         <MonthItem
           title={`Daily (${daysCount} days)`}

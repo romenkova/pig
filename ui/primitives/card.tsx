@@ -44,10 +44,20 @@ export const Card: React.FC<IProps> = ({
         className={cn(
           'flex items-center justify-between',
           titleSize === 'sm' && 'text-xl mb-2',
+          titleSize === 'sm' && 'mb-2',
           size === 'none' && 'px-4'
         )}
       >
-        {title && <div className="text-2xl font-bold ">{title}</div>}
+        {title && (
+          <div
+            className={cn(
+              'font-bold',
+              titleSize === 'sm' ? 'text-xl' : 'text-2xl'
+            )}
+          >
+            {title}
+          </div>
+        )}
         {Buttons}
       </div>
       <div>{children}</div>

@@ -20,7 +20,7 @@ type TProps = Readonly<{ children: ReactNode }>;
 export default async function RootLayout({ children }: TProps) {
   return (
     <html lang="en">
-      <body className={`${font.className} bg-primary-50 pb-10`}>
+      <body className={`${font.className} bg-primary-50`}>
         <UserPrefs>
           {children}
           <Toaster />

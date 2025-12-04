@@ -27,6 +27,13 @@ export function useItemDate({
 
     const result = new Date(startPay);
     result.setFullYear(currentYear, currentMonth);
+
+    // Handle month-end edge cases (e.g., 31st in a 30-day month)
+    // If the day overflowed to the next month, clamp to last day of current month
+    if (result.getMonth() !== currentMonth) {
+      result.setDate(0);
+    }
+
     return result;
   }
 
