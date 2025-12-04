@@ -16,9 +16,10 @@ export const Header: React.FC = () => {
   return (
     <>
       <div className="w-full py-2">
-        <div className="flex justify-between items-center min-h-9 px-6">
+        <div className="flex justify-between items-center min-h-9 px-2">
           <Link
             aria-label="Home"
+            className="ml-2"
             href={isAuthenticated ? routes.currentMonth() : '/'}
           >
             <Logo />

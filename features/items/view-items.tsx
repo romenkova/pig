@@ -24,7 +24,7 @@ export const ItemsView: React.FC<IProps> = ({
     <Card
       titleSize="sm"
       size="none"
-      className="pb-0"
+      className="pb-0 max-w-xl"
       title={`${capitalize(title)}`}
       Buttons={type === 'subscription' && <SubsFilter />}
     >
