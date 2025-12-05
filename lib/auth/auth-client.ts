@@ -1,6 +1,5 @@
 import { createAuthClient } from 'better-auth/react';
 import { anonymousClient, emailOTPClient } from 'better-auth/client/plugins';
-import { useEffect } from 'react';
 
 export const authClient = createAuthClient({
   plugins: [emailOTPClient(), anonymousClient()],
@@ -15,12 +14,7 @@ export const {
 
 export function useSession() {
   const { data, ...rest } = useSessionBase();
-  const user = data?.user;
-  const isAuthenticated = !!user?.id;
-
-  useEffect(() => {
-    if (isAuthenticated) window.umami?.identify(user.id, { email: user.email });
-  }, [user?.email, user?.id, isAuthenticated]);
+  const isAuthenticated = !!data?.user?.id;
 
   return { isAuthenticated, ...data, ...rest };
 }
