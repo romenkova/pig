@@ -30,7 +30,6 @@ export const auth = betterAuth({
     }),
     anonymous({
       onLinkAccount: async ({ anonymousUser, newUser }) => {
-        console.log({ anonymousUser, newUser });
         transferItemsToUser(anonymousUser.user.id, newUser.user.id);
       },
     }),
