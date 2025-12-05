@@ -22,9 +22,5 @@ export function useSession() {
     if (isAuthenticated) window.umami?.identify(user.id, { email: user.email });
   }, [user?.email, user?.id, isAuthenticated]);
 
-  if (isAuthenticated) {
-    window.umami?.identify(data.user.id, { email: data.user.email });
-  }
-
   return { isAuthenticated, ...data, ...rest };
 }
