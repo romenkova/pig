@@ -35,15 +35,13 @@ export const getSummaryQuery = async ({
 
   const totalSubs =
     subs
-      ?.filter(({ repeats, repeatsCount, startPay, name }) => {
-        console.log({ name });
+      ?.filter(({ repeats, repeatsCount, startPay }) => {
         const nextPayment = getNextPayment({
           repeats,
           repeatsCount,
           startPay,
           currentDate: slugToDate(month) ?? undefined,
         });
-        console.log({ nextPayment });
         return isPaymentInMonth(nextPayment, month);
       })
       .reduce((acc, item) => {

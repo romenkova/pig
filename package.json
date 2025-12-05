@@ -55,6 +55,7 @@
     "@types/pg": "^8.15.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/umami-browser": "^2.18.0",
     "@types/web-push": "^3.6.4",
     "babel-jest": "^30.2.0",
     "drizzle-kit": "^0.31.7",

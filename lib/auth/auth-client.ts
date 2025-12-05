@@ -16,5 +16,9 @@ export function useSession() {
   const { data, ...rest } = useSessionBase();
   const isAuthenticated = !!data?.user.id;
 
+  if (isAuthenticated) {
+    window.umami?.identify(data.user.id, { email: data.user.email });
+  }
+
   return { isAuthenticated, ...data, ...rest };
 }
