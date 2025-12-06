@@ -51,7 +51,7 @@ export const getSummaryQuery = async ({
   const daysCount = slugToDaysCount(month) ?? 1;
 
   const diff = totalIncome - totalExpense - totalSubs;
-  const daily = diff / daysCount;
+  const daily = Math.round(diff / daysCount);
 
   return {
     total: { income: totalIncome, expense: totalExpense, subs: totalSubs },

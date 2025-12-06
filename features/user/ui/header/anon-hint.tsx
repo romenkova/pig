@@ -26,7 +26,7 @@ export const AnonHint: React.FC = () => {
           exit={{
             translateY: '80px',
           }}
-          className="fixed -bottom-16 w-full mx-auto"
+          className="fixed -bottom-16 w-full mx-auto z-50"
           transition={{ type: 'spring', duration: 1 }}
         >
           <Container size="sm">

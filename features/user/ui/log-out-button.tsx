@@ -8,7 +8,7 @@ export const LogOutButton: React.FC = () => {
   return (
     <Button
       className="w-full"
-      variant="white"
+      variant="ghost"
       onClick={async () => {
         await signOut();
         window.location.href = '/';

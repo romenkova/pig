@@ -52,7 +52,7 @@ describe('getSummaryQuery', () => {
     expect(result).toEqual({
       total: { income: 6000, expense: 2000, subs: 0 },
       diff: 4000,
-      daily: 4000 / 30,
+      daily: Math.round(4000 / 30),
       daysCount: 30,
     });
     expect(mockGetItems).toHaveBeenCalledWith({ month: '2024-01' });
@@ -71,7 +71,7 @@ describe('getSummaryQuery', () => {
     expect(result).toEqual({
       total: { income: 3000, expense: 0, subs: 0 },
       diff: 3000,
-      daily: 3000 / 31,
+      daily: Math.round(3000 / 31),
       daysCount: 31,
     });
   });
@@ -88,7 +88,7 @@ describe('getSummaryQuery', () => {
     expect(result).toEqual({
       total: { income: 0, expense: 2000, subs: 0 },
       diff: -2000,
-      daily: -2000 / 28,
+      daily: Math.round(-2000 / 28),
       daysCount: 28,
     });
   });
@@ -142,7 +142,7 @@ describe('getSummaryQuery', () => {
     expect(result).toEqual({
       total: { income: 0, expense: 1000, subs: 0 },
       diff: -1000,
-      daily: -1000 / 30,
+      daily: Math.round(-1000 / 30),
       daysCount: 30,
     });
   });

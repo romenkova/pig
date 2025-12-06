@@ -37,6 +37,7 @@ export const ItemsView: React.FC<IProps> = ({
         variant="white"
         Icon={Plus}
         href={routes.createItem(type)}
+        scroll={false}
       />
     </Card>
   );

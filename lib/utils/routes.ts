@@ -5,6 +5,7 @@ export enum SearchParamsKey {
   new = 'new',
   id = 'id',
   details = 'details',
+  settings = 'settings',
 }
 
 export const routes = {
@@ -14,5 +15,5 @@ export const routes = {
   month: (month: string) => `/${month}`,
   currentMonth: () => `/${getCurrentMonthSlug()}`,
   sign: () => `/sign`,
-  user: () => `/user`,
+  settings: () => `?${SearchParamsKey.settings}=true`,
 };
