@@ -23,7 +23,8 @@ export const BaseInput: React.FC<IProps> = ({
       {...props}
       disabled={disabled}
       className={cn(
-        'min-w-10 rounded-lg px-3 py-1.5 block border border-neutral-200 dark:border-neutral-500',
+        'min-w-10 rounded-lg px-3 py-1.5 block border border-neutral-200',
+        'dark:border-neutral-500 dark:text-neutral-100',
         'w-full',
         !disabled &&
           error &&
@@ -33,7 +34,7 @@ export const BaseInput: React.FC<IProps> = ({
           ),
         !disabled &&
           !error &&
-          'bg-white dark:bg-neutral-800 outline-neutral-800 dark:outline-neutral-50',
+          'bg-white dark:bg-neutral-800 outline-neutral-800 dark:outline-neutral-200',
         disabled && 'bg-neutral-50 dark:bg-neutral-600 opacity-50',
         className
       )}

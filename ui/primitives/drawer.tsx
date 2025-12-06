@@ -90,7 +90,8 @@ export const Drawer: React.FC<IProps> = ({
             className={cn(
               'fixed inset-x-0 z-50 max-w-md mx-auto bottom-0 pb-6',
               'bg-white shadow-2xl px-4 pt-4 rounded-t-[10px] max-h-[95vh] overflow-auto',
-              'focus:outline-none'
+              'focus:outline-none',
+              'dark:bg-neutral-800'
             )}
             drag="y"
             dragConstraints={{ top: 0, bottom: 0 }}

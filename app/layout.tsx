@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: TProps) {
         src="https://umami.shpsm.dev/script.js"
         data-website-id="e815ea13-c733-4cc8-ae45-775fccda2976"
       />
-      <body className={`${font.className} bg-primary-50`}>
+      <body className={`${font.className} bg-primary-50 dark:bg-neutral-800`}>
         <AuthProvider
           isAuthenticated={!!session}
           isAnon={!!session?.user.isAnonymous}

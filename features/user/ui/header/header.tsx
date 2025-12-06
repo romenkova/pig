@@ -1,11 +1,12 @@
 'use client';
 
 import React from 'react';
-import { HeaderUserNav } from './header-user-nav';
 import { routes } from '@/lib/utils';
 import Link from 'next/link';
 import { AnonHint } from './anon-hint';
 import { Logo } from '@/ui/domain';
+import { Button } from '@/ui/primitives';
+import { Settings } from 'lucide-react';
 
 export const Header: React.FC = () => {
   return (
@@ -15,7 +16,12 @@ export const Header: React.FC = () => {
           <Link aria-label="Home" className="ml-2" href={routes.currentMonth()}>
             <Logo />
           </Link>
-          <HeaderUserNav />
+          <Button
+            aria-label="Settings"
+            href={routes.settings()}
+            variant="ghost"
+            Icon={Settings}
+          />
         </div>
       </div>
       <AnonHint />
