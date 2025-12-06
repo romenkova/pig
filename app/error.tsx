@@ -1,7 +1,7 @@
 'use client';
 
+import { authClient } from '@/lib/auth/auth-client';
 import { routes } from '@/lib/utils';
-import { UnauthorizedError } from '@/types/errors';
 import { Button, Container } from '@/ui/primitives';
 import { redirect } from 'next/navigation';
 
@@ -11,9 +11,8 @@ interface IProps {
 }
 
 export default function Error({ error, reset }: IProps) {
-  console.error(error);
-
-  if (error instanceof UnauthorizedError) {
+  if (error.message === 'Unauthorized') {
+    authClient.signOut();
     redirect(routes.sign());
   }
 
