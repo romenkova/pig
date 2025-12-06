@@ -1,4 +1,4 @@
-import { mockDrizzle } from '@/lib/test/mock-db';
+import { mockDrizzle } from '@/test/mocks/mock-db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { updateUserPrefs, UserPrefsSchema } from './update-prefs';
 import { UnauthorizedError } from '@/types/errors';

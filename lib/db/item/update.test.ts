@@ -1,4 +1,4 @@
-import { mockDrizzle } from '@/lib/test/mock-db';
+import { mockDrizzle } from '@/test/mocks/mock-db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { updateItem, UpdateItemInput } from './update';
 import { ZodError } from 'zod';

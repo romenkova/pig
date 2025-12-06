@@ -1,4 +1,4 @@
-import { mockDrizzle } from '@/lib/test/mock-db';
+import { mockDrizzle } from '@/test/mocks/mock-db';
 import { transferPrefsToUser } from './transfer-to-user';
 
 jest.mock('@/lib/db/db', () => ({
