@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 type TProps = Readonly<{ children: ReactNode }>;
 
 export default async function RootLayout({ children }: TProps) {
-  const session = auth.api.getSession({ headers: await headers() });
+  const session = await auth.api.getSession({ headers: await headers() });
 
   return (
     <html lang="en">
@@ -32,7 +32,10 @@ export default async function RootLayout({ children }: TProps) {
         data-website-id="e815ea13-c733-4cc8-ae45-775fccda2976"
       />
       <body className={`${font.className} bg-primary-50`}>
-        <AuthProvider isAuthenticated={!!session}>
+        <AuthProvider
+          isAuthenticated={!!session}
+          isAnon={!!session?.user.isAnonymous}
+        >
           <UserPrefs>
             {children}
             <Toaster />

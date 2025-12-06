@@ -2,7 +2,7 @@ import { Grid } from '@/features/dashboard/entrypoint-grid';
 import { Sidebar } from '@/features/dashboard/entrypoint-sidebar';
 import { CreateItem } from '@/features/item/entrypoint-create';
 import { EditItem } from '@/features/item/entrypoint-update';
-import { Settings } from '@/features/user/entrypoint-settings';
+import { SettingsView } from '@/features/user/view-settings';
 import { SearchParamsKey } from '@/lib/utils';
 
 export default async function Home({
@@ -21,7 +21,7 @@ export default async function Home({
       <Grid month={month} />
       <EditItem id={id} />
       <CreateItem />
-      <Settings />
+      <SettingsView />
     </div>
   );
 }

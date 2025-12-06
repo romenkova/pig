@@ -5,7 +5,6 @@ import { HeaderUserNav } from './header-user-nav';
 import { routes } from '@/lib/utils';
 import Link from 'next/link';
 import { AnonHint } from './anon-hint';
-import { AnimatePresence } from 'motion/react';
 import { Logo } from '@/ui/domain';
 
 export const Header: React.FC = () => {
@@ -16,9 +15,7 @@ export const Header: React.FC = () => {
           <Link aria-label="Home" className="ml-2" href={routes.currentMonth()}>
             <Logo />
           </Link>
-          <AnimatePresence>
-            <HeaderUserNav />
-          </AnimatePresence>
+          <HeaderUserNav />
         </div>
       </div>
       <AnonHint />

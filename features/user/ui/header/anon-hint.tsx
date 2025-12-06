@@ -1,16 +1,16 @@
 'use client';
 
-import { useSession } from '@/lib/auth/auth-client';
 import { Button, Container, Hint } from '@/ui/primitives';
 import React from 'react';
 import { routes } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
+import { useAuth } from '@/context/auth-context';
 
 export const AnonHint: React.FC = () => {
-  const { user, isPending } = useSession();
+  const { isAnon } = useAuth();
   const pathname = usePathname();
 
-  const isVisible = pathname !== '/sign' && !isPending && !!user?.isAnonymous;
+  const isVisible = pathname !== '/sign' && isAnon;
 
   if (!isVisible) return null;
 

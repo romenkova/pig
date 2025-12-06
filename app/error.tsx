@@ -11,7 +11,7 @@ interface IProps {
 }
 
 export default function Error({ error, reset }: IProps) {
-  if (error.message === 'Unauthorized') {
+  if (error.name === 'UnauthorizedError') {
     authClient.signOut();
     redirect(routes.sign());
   }

@@ -24,7 +24,7 @@ export function useSearchParam(key: string) {
   const toggle = (scroll = false) => {
     const current = get();
     if (current) remove(scroll);
-    else set('true');
+    else set('true', scroll);
   };
 
   return { remove, set, get, toggle };

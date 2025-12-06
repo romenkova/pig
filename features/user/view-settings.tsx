@@ -12,7 +12,7 @@ export const SettingsView: React.FC = () => {
   const isOpen = get() === 'true';
 
   return (
-    <Drawer isOpen={isOpen} onOpenChange={remove}>
+    <Drawer isOpen={isOpen} onOpenChange={(value) => !value && remove()}>
       <PrefsForm />
       <LogOutButton />
     </Drawer>
