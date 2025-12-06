@@ -15,7 +15,7 @@ export const CreateItemView = () => {
 
   return (
     <Modal title="Create record" isOpen={isCreating} onOpenChange={remove}>
-      <ItemForm defaultType={type ?? 'income'} close={remove} />
+      <ItemForm defaultType={type ?? 'income'} />
     </Modal>
   );
 };

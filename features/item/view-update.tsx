@@ -16,7 +16,7 @@ export const UpdateItemView: React.FC<IProps> = ({ item }) => {
 
   return (
     <Modal title="Edit record" isOpen={!!id && !!item} onOpenChange={remove}>
-      {item && <ItemForm item={item} close={remove} />}
+      <ItemForm item={item ?? undefined} />
     </Modal>
   );
 };

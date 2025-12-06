@@ -15,16 +15,11 @@ import { DeleteView } from './view-delete';
 import { repeatsOptions } from './utils/repeats';
 
 interface Props {
-  close: () => void;
   defaultType?: ItemSelect['type'];
   item?: ItemSelect;
 }
 
-export const ItemForm: React.FC<Props> = ({
-  close,
-  defaultType = 'income',
-  item,
-}) => {
+export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
   const { month } = useMonthSlug();
   const [pending, startTransition] = useTransition();
   const isUpdate = !!item?.id;
@@ -191,14 +186,9 @@ export const ItemForm: React.FC<Props> = ({
         )}
       />
       {isUpdate && <DeleteView close={close} id={item.id} />}
-      <div className="grid grid-cols-2 gap-4">
-        <Button type="button" variant="secondary" onClick={close}>
-          Cancel
-        </Button>
-        <Button type="submit" isLoading={pending}>
-          Save
-        </Button>
-      </div>
+      <Button className="w-full" type="submit" isLoading={pending}>
+        Save
+      </Button>
     </form>
   );
 };

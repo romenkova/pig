@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useId } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useCallback, useEffect, useId, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Container } from './container';
 import { Button } from './button';
@@ -21,9 +20,17 @@ export const Modal: React.FC<IProps> = ({
   title,
 }) => {
   const titleId = useId();
+  const [isVisible, setIsVisible] = useState(isOpen);
+
+  useEffect(() => {
+    setIsVisible(isOpen);
+  }, [isOpen]);
 
   const onClose = useCallback(() => {
-    onOpenChange(false);
+    setIsVisible(false);
+    setTimeout(() => {
+      onOpenChange(false);
+    }, 100);
   }, [onOpenChange]);
 
   useEffect(() => {
@@ -43,57 +50,52 @@ export const Modal: React.FC<IProps> = ({
     };
   }, [isOpen]);
 
+  if (!isOpen) return null;
+
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={title ? titleId : undefined}
-            tabIndex={-1}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className={cn(
-              'fixed inset-x-0 mx-auto',
-              'grid place-items-center h-svh'
-            )}
-            transition={{ type: 'spring', stiffness: 300, damping: 35 }}
-          >
-            {/* Backdrop */}
-            <motion.div
-              aria-hidden="true"
-              animate={{ opacity: 1 }}
-              className="fixed inset-0 bg-neutral-700/70 bottom-0 z-40"
-              exit={{ opacity: 0 }}
-              initial={{ opacity: 0 }}
-              onClick={onClose}
-            />
-            {/* Modal */}
-            <div
-              className={cn(
-                'sm:my-4 w-full sm:max-w-md h-svh sm:h-auto',
-                'bg-white dark:bg-neutral-800 shadow-2xl sm:rounded-xl overflow-auto',
-                'focus:outline-none z-50'
-              )}
-            >
-              <Container
-                className={cn(
-                  'py-2 border-b border-primary-200 flex justify-between items-center space-x-2',
-                  'bg-primary-100 sticky top-0 z-50'
-                )}
-              >
-                <h2 id={titleId} className="text-lg font-bold">
-                  {title}
-                </h2>
-                <Button onClick={onClose} size="sm" variant="ghost" Icon={X} />
-              </Container>
-              <Container className="py-4">{children}</Container>
-            </div>
-          </motion.div>
-        </>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={title ? titleId : undefined}
+      tabIndex={-1}
+      className={cn(
+        'fixed inset-x-0 mx-auto',
+        'grid place-items-center h-svh',
+        'transition-opacity duration-200 ease-out',
+        isVisible ? 'opacity-100' : 'opacity-0'
       )}
-    </AnimatePresence>
+    >
+      {/* Backdrop */}
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className={cn(
+          'fixed inset-0 bg-neutral-700/70 bottom-0 z-40',
+          'transition-opacity duration-200 ease-out'
+        )}
+      />
+      {/* Modal */}
+      <div
+        className={cn(
+          'sm:my-4 w-full sm:max-w-md h-svh sm:h-auto',
+          'bg-white dark:bg-neutral-800 shadow-2xl sm:rounded-xl overflow-auto',
+          'focus:outline-none z-50',
+          'transition-all duration-200 ease-out'
+        )}
+      >
+        <Container
+          className={cn(
+            'py-2 border-b border-primary-200 flex justify-between items-center space-x-2',
+            'bg-primary-100 sticky top-0 z-50'
+          )}
+        >
+          <h2 id={titleId} className="text-lg font-bold">
+            {title}
+          </h2>
+          <Button onClick={onClose} size="sm" variant="ghost" Icon={X} />
+        </Container>
+        <Container className="py-4">{children}</Container>
+      </div>
+    </div>
   );
 };
