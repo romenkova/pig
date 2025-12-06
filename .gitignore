@@ -16,7 +16,6 @@
 # next.js
 /.next/
 /out/
-.turbo
 
 # production
 /build
@@ -44,4 +43,3 @@ next-env.d.ts
 /lib/generated/prisma
 
 dev.db
-
