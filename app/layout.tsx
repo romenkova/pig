@@ -4,6 +4,9 @@ import { Rubik } from 'next/font/google';
 import { Toaster } from '@/ui/primitives';
 import { UserPrefs } from '@/context/user-prefs';
 import Script from 'next/script';
+import { AuthProvider } from '@/context/auth-context';
+import { auth } from '@/lib/auth/auth';
+import { headers } from 'next/headers';
 
 import './globals.css';
 
@@ -19,6 +22,8 @@ export const metadata: Metadata = {
 type TProps = Readonly<{ children: ReactNode }>;
 
 export default async function RootLayout({ children }: TProps) {
+  const session = auth.api.getSession({ headers: await headers() });
+
   return (
     <html lang="en">
       <Script
@@ -27,10 +32,12 @@ export default async function RootLayout({ children }: TProps) {
         data-website-id="e815ea13-c733-4cc8-ae45-775fccda2976"
       />
       <body className={`${font.className} bg-primary-50`}>
-        <UserPrefs>
-          {children}
-          <Toaster />
-        </UserPrefs>
+        <AuthProvider isAuthenticated={!!session}>
+          <UserPrefs>
+            {children}
+            <Toaster />
+          </UserPrefs>
+        </AuthProvider>
       </body>
     </html>
   );
