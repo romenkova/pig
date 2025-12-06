@@ -99,7 +99,7 @@ export const Drawer: React.FC<IProps> = ({
             onAnimationComplete={() => setIsClosing(false)}
             initial={{ y: '100%' }}
             style={{ zIndex: 101 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 35 }}
             onDragEnd={(_, info) => {
               if (
                 (info.velocity.y > 500 ||
