@@ -12,7 +12,7 @@ export const SubsFilter: React.FC = () => {
       <Button
         size="sm"
         variant={shouldShowDetails ? 'primary' : 'secondary'}
-        onClick={toggle}
+        onClick={() => toggle(false)}
       >
         Show all
       </Button>
