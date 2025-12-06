@@ -63,7 +63,8 @@ export const Select: React.FC<IProps> = ({
             onChangeValue?.(e.target.value);
           }}
           className={cn(
-            'rounded-xl px-3 py-1.5 block border border-neutral-200 dark:border-neutral-500',
+            'rounded-xl px-3 py-1.5 block border border-neutral-200',
+            'dark:border-neutral-500 dark:text-neutral-100',
             'w-full appearance-none',
             !disabled &&
               error &&
@@ -73,7 +74,7 @@ export const Select: React.FC<IProps> = ({
               ),
             !disabled &&
               !error &&
-              'bg-white dark:bg-neutral-800 outline-neutral-800 dark:outline-neutral-50',
+              'bg-white dark:bg-neutral-800 outline-neutral-800 dark:outline-neutral-200',
             disabled && 'bg-neutral-50 dark:bg-neutral-600 opacity-50',
             FinalIconLeft && 'pl-9',
             (isLoading || isClearable) && 'pr-9'
@@ -83,12 +84,16 @@ export const Select: React.FC<IProps> = ({
         </select>
         {isLoading && (
           <LoaderCircle
-            className={cn('absolute right-2 size-4 animate-spin')}
+            className={cn(
+              'absolute right-2 size-4 animate-spin dark:text-neutral-100'
+            )}
           />
         )}
         {!isLoading && (
           <ChevronDown
-            className={cn('absolute right-2 size-4 pointer-events-none')}
+            className={cn(
+              'absolute right-2 size-4 pointer-events-none dark:text-neutral-100'
+            )}
           />
         )}
       </div>

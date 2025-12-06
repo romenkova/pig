@@ -50,8 +50,8 @@ export const Item: React.FC<ItemSelect> = ({
     return null;
 
   return (
-    <div className="border-b border-primary-200 first-of-type:border-t">
-      <Container className="py-1 hover:bg-primary-50 transition-colors">
+    <div className="border-b border-primary-200 dark:border-primary-700 first-of-type:border-t">
+      <Container className="py-1 hover:bg-primary-50 dark:hover:bg-primary-800 transition-colors">
         <Link className="block" scroll={false} href={routes.updateItem(id)}>
           <div className="py-1">
             <div className="flex space-x-4 items-start">

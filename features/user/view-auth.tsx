@@ -17,7 +17,9 @@ export const AuthView: React.FC = () => {
       <div className="space-y-4">
         {isSent ? (
           <>
-            <h1 className="text-2xl font-bold">Confirm email</h1>
+            <h1 className="text-2xl font-bold dark:text-neutral-100">
+              Confirm email
+            </h1>
             <p className="text-primary-500">
               We have sent code to {email}.<br />
               Please input code from the email below:
@@ -26,7 +28,9 @@ export const AuthView: React.FC = () => {
           </>
         ) : (
           <>
-            <h1 className="text-2xl font-bold">Sign In</h1>
+            <h1 className="text-2xl font-bold dark:text-neutral-100">
+              Sign In
+            </h1>
             <p className="text-primary-500">
               We will send one-time-code to that email.
             </p>

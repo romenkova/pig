@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react';
 import { MonthSelector } from '../month/ui/month-selector';
 import { Month } from '../month/entrypoint-month';
 import { Button, Container } from '@/ui/primitives';
-import { routes } from '@/lib/utils';
+import { cn, routes } from '@/lib/utils';
 
 interface IProps {
   month?: string;
@@ -12,10 +12,20 @@ interface IProps {
 
 export const Sidebar: React.FC<IProps> = ({ month }) => {
   return (
-    <div className="sm:max-w-xs border-b sm:border-b-0 bg-white h-full sm:h-screen border-r border-primary-200">
+    <div
+      className={cn(
+        'sm:max-w-xs border-b sm:border-b-0 bg-white h-full sm:h-screen border-r border-primary-200',
+        'dark:bg-neutral-800 dark:border-primary-700'
+      )}
+    >
       <Header />
 
-      <Container className="px-6 py-4 bg-primary-50 border-y border-primary-200">
+      <Container
+        className={cn(
+          'px-6 py-4 bg-primary-50 border-y border-primary-200 ',
+          'dark:bg-primary-700 dark:border-primary-700'
+        )}
+      >
         <MonthSelector />
       </Container>
 

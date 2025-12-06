@@ -64,7 +64,7 @@ export const Textarea: React.FC<IProps> = ({
               ),
             !disabled &&
               !error &&
-              'bg-white dark:bg-neutral-800 outline-neutral-800 dark:outline-neutral-50',
+              'bg-white dark:bg-neutral-800 outline-neutral-800 dark:outline-neutral-200',
             disabled && 'bg-neutral-50 dark:bg-neutral-600 opacity-50',
             isLoading && 'pr-9'
           )}

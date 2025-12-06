@@ -13,7 +13,9 @@ export const Amount: React.FC<IProps> = ({ amount, type, currencyLabel }) => {
     <div
       className={cn(
         'font-medium text-nowrap py-0.5 px-2 rounded-lg',
-        type === 'income' ? 'bg-green-100' : 'bg-red-100'
+        type === 'income'
+          ? 'bg-green-100 dark:bg-green-300 dark:text-neutral-900'
+          : 'bg-red-100 dark:bg-red-300 dark:text-neutral-900'
       )}
     >
       {type === 'income' ? '+' : '-'}{' '}
