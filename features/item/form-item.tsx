@@ -88,7 +88,7 @@ export const ItemForm: React.FC<Props> = ({
   const type = useWatch({ name: 'type', control });
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 pb-4">
+    <form onSubmit={onSubmit} className="space-y-4">
       <Controller
         control={control}
         name="type"
@@ -191,7 +191,7 @@ export const ItemForm: React.FC<Props> = ({
         )}
       />
       {isUpdate && <DeleteView close={close} id={item.id} />}
-      <div className="grid grid-cols-2 gap-4 pt-2">
+      <div className="grid grid-cols-2 gap-4">
         <Button type="button" variant="secondary" onClick={close}>
           Cancel
         </Button>

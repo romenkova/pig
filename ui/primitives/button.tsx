@@ -51,7 +51,7 @@ const variantColorsClasses: Record<TVariant, string> = {
 
 const sizeClasses: Record<TSize, string> = {
   base: 'cursor-pointer px-3 py-2 rounded-xl text-base',
-  sm: 'cursor-pointer px-3 py-1 rounded-xl text-sm',
+  sm: 'cursor-pointer p-1 rounded-lg text-sm',
 };
 
 const iconSizeClasses: Record<TSize, string> = {

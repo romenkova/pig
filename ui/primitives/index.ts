@@ -4,7 +4,7 @@ export * from './card';
 export * from './checkbox';
 export * from './container';
 export * from './copy-button';
-export * from './drawer';
+export * from './modal';
 export * from './hint';
 export * from './input';
 export * from './select';

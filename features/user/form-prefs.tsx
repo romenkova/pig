@@ -48,7 +48,7 @@ export function PrefsForm() {
   });
 
   return (
-    <form className="space-y-4 pb-4" onSubmit={onSubmit}>
+    <form className="space-y-4 pb-2" onSubmit={onSubmit}>
       <div>
         <Input
           placeholder="$"

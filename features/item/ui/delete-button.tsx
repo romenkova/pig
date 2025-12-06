@@ -23,7 +23,7 @@ export const DeleteButton: React.FC<IProps> = ({ onClick, isLoading }) => {
     <Button
       isLoading={isLoading}
       onClick={clickHandler}
-      variant={counter === 0 ? 'secondary' : 'red'}
+      variant={counter === 0 ? 'white' : 'red'}
       className="w-full"
     >
       {counter === 0 ? 'Delete' : 'Click again to confirm'}

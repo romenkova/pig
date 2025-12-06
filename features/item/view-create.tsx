@@ -1,7 +1,7 @@
 'use client';
 
 import { SearchParamsKey } from '@/lib/utils';
-import { Drawer } from '@/ui/primitives';
+import { Modal } from '@/ui/primitives';
 import { ItemForm } from './form-item';
 import { useSearchParam } from '@/hooks/use-search-param';
 import { ItemSelect } from '@/lib/db/types';
@@ -14,8 +14,8 @@ export const CreateItemView = () => {
   const type = typeParam as ItemSelect['type'];
 
   return (
-    <Drawer isOpen={isCreating} onOpenChange={remove}>
+    <Modal title="Create record" isOpen={isCreating} onOpenChange={remove}>
       <ItemForm defaultType={type ?? 'income'} close={remove} />
-    </Drawer>
+    </Modal>
   );
 };

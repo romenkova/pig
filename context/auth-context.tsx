@@ -5,11 +5,13 @@ import React, { PropsWithChildren, useContext } from 'react';
 interface ContextValue {
   isAuthenticated?: boolean;
   isAnon?: boolean;
+  email: string;
 }
 
 const defaultValue: ContextValue | null = {
   isAuthenticated: false,
   isAnon: false,
+  email: '',
 };
 
 const AuthContext = React.createContext(defaultValue);
@@ -18,6 +20,7 @@ export const AuthProvider: React.FC<PropsWithChildren & ContextValue> = ({
   children,
   isAuthenticated,
   isAnon,
+  email,
 }) => {
   const sessionData = useSession();
 
@@ -26,6 +29,7 @@ export const AuthProvider: React.FC<PropsWithChildren & ContextValue> = ({
       value={{
         isAuthenticated: isAuthenticated || sessionData.isAuthenticated,
         isAnon: (isAnon || sessionData.user?.isAnonymous) ?? false,
+        email: (email || sessionData.user?.email) ?? '',
       }}
     >
       {children}

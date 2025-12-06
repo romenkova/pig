@@ -35,6 +35,7 @@ export default async function RootLayout({ children }: TProps) {
         <AuthProvider
           isAuthenticated={!!session}
           isAnon={!!session?.user.isAnonymous}
+          email={session?.user.email ?? ''}
         >
           <UserPrefs>
             {children}
