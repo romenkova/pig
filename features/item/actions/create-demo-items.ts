@@ -17,7 +17,7 @@ export async function createDemoItemsAction() {
         category: 'work',
         repeats: 'none',
         repeatsCount: 0,
-        startPay: new Date(0),
+        startPay: new Date(),
       },
       {
         name: 'House Utilities',

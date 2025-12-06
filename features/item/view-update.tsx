@@ -14,11 +14,9 @@ export const UpdateItemView: React.FC<IProps> = ({ item }) => {
   const { remove, get } = useSearchParam(SearchParamsKey.id);
   const id = get();
 
-  if (!item) return null;
-
   return (
-    <Drawer isOpen={!!id} onOpenChange={remove}>
-      <ItemForm item={item} close={remove} />
+    <Drawer isOpen={!!id && !!item} onOpenChange={remove}>
+      {item && <ItemForm item={item} close={remove} />}
     </Drawer>
   );
 };

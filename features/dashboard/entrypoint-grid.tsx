@@ -7,7 +7,7 @@ interface IProps {
 
 export const Grid: React.FC<IProps> = ({ month }) => {
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 w-full p-4 sm:max-h-screen sm:overflow-y-auto">
+    <div className="space-y-4 xl:grid xl:grid-cols-3 gap-4 w-full p-4 sm:max-h-screen sm:overflow-y-auto pb-24 sm:pb-4">
       <div>
         <Items title="Income" type="income" month={month} />
       </div>

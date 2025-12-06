@@ -1,5 +1,6 @@
 'use client';
-import React, { useCallback, useEffect, useId, useRef } from 'react';
+
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
 
@@ -19,6 +20,7 @@ export const Drawer: React.FC<IProps> = ({
   const titleId = useId();
   const drawerRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
+  const [isClosing, setIsClosing] = useState(false);
 
   const onClose = useCallback(() => {
     onOpenChange(false);
@@ -84,7 +86,7 @@ export const Drawer: React.FC<IProps> = ({
             aria-labelledby={title ? titleId : undefined}
             tabIndex={-1}
             dragDirectionLock
-            animate={{ y: 2 }}
+            animate={{ y: isClosing ? '100%' : 0 }}
             className={cn(
               'fixed inset-x-0 z-50 max-w-md mx-auto bottom-0 pb-6',
               'bg-white shadow-2xl px-4 pt-4 rounded-t-[10px] max-h-[95vh] overflow-auto',
@@ -94,16 +96,19 @@ export const Drawer: React.FC<IProps> = ({
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: -0.0001, bottom: 0.7 }}
             exit={{ y: '100%' }}
+            onAnimationComplete={() => setIsClosing(false)}
             initial={{ y: '100%' }}
             style={{ zIndex: 101 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 35 }}
             onDragEnd={(_, info) => {
               if (
                 (info.velocity.y > 500 ||
                   info.point.y > window.innerHeight * 0.75) &&
                 info.offset.y > 100
-              )
+              ) {
+                setIsClosing(true);
                 onClose();
+              }
             }}
           >
             {/* Drag handle */}

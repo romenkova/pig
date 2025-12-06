@@ -5,26 +5,26 @@ export function useSearchParam(key: string) {
   const router = useRouter();
   const pathname = usePathname();
 
-  const remove = () => {
+  const remove = (scroll = false) => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete(key);
     const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname);
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll });
   };
 
-  const set = (value: string) => {
+  const set = (value: string, scroll = false) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set(key, value);
     const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname);
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll });
   };
 
   const get = () => searchParams.get(key);
 
-  const toggle = () => {
+  const toggle = (scroll = false) => {
     const current = get();
-    if (current) remove();
-    else set('true');
+    if (current) remove(scroll);
+    else set('true', scroll);
   };
 
   return { remove, set, get, toggle };

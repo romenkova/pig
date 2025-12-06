@@ -14,7 +14,7 @@ export const HeaderUserNav: React.FC = () => {
       />
       <Button
         aria-label="Settings"
-        href={routes.user()}
+        href={routes.settings()}
         variant="ghost"
         Icon={Settings}
       />

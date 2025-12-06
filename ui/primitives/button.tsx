@@ -19,6 +19,7 @@ export interface IProps extends THTMLButtonProps {
   isLoading?: boolean;
   Icon?: React.FC<{ className?: string }>;
   href?: string;
+  scroll?: boolean;
 }
 
 const variantColorsClasses: Record<TVariant, string> = {
@@ -69,9 +70,11 @@ export const Button: React.FC<IProps> = ({
   Icon,
   type = 'button',
   href,
+  scroll = true,
   ...props
 }) => {
   const classNames = cn(
+    'text-nowrap',
     sizeClasses[size],
     variantColorsClasses[variant],
     disabled && 'opacity-50 pointer-events-none',
@@ -107,6 +110,7 @@ export const Button: React.FC<IProps> = ({
         className={classNames}
         onClick={disabled || isLoading ? undefined : onClick}
         aria-label={props['aria-label']}
+        scroll={!!scroll}
       >
         {innerComponents}
       </Link>
@@ -118,6 +122,7 @@ export const Button: React.FC<IProps> = ({
       type={type}
       className={classNames}
       onClick={isLoading ? undefined : onClick}
+      disabled={disabled || isLoading}
     >
       {innerComponents}
     </button>

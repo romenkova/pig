@@ -12,7 +12,10 @@ export default async function Home() {
 
   return (
     <>
-      <Container size="sm" className="text-center flex flex-col items-center">
+      <Container
+        size="sm"
+        className="text-center flex flex-col items-center min-h-screen justify-center"
+      >
         <div className="mb-6 flex flex-col items-center">
           <PiggyBank strokeWidth={2} className="size-16 mb-4" />
           <h1 className="text-4xl font-bold ">Pig</h1>

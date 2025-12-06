@@ -21,7 +21,7 @@ export const Sidebar: React.FC<IProps> = ({ month }) => {
 
       <Container className="py-6 space-y-6">
         <Month month={month} />
-        <Button Icon={Plus} href={routes.createItem('income')}>
+        <Button Icon={Plus} scroll={false} href={routes.createItem('income')}>
           Add record
         </Button>
       </Container>
