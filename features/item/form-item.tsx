@@ -2,7 +2,7 @@
 
 import { useTransition } from 'react';
 import { createItemAction } from './actions/create';
-import { Button, Input, Select, toast } from '@/ui/primitives';
+import { Button, ErrorText, Input, Select, toast } from '@/ui/primitives';
 import { TypeSelector } from './ui/type-selector';
 import { ItemSelect } from '@/lib/db/types';
 import { useMonthSlug } from '@/hooks';
@@ -46,7 +46,9 @@ export const ItemForm: React.FC<Props> = ({
       name: item?.name ?? '',
       repeats: item?.repeats ?? 'none',
       repeatsCount: item?.repeatsCount ?? 0,
-      startPay: (item?.startPay ?? new Date()).toISOString().split('T')[0],
+      startPay: item?.startPay
+        ? (item?.startPay).toISOString().split('T')[0]
+        : '',
     },
   });
 
@@ -128,31 +130,44 @@ export const ItemForm: React.FC<Props> = ({
         <label className="text-sm text-neutral-600 dark:text-neutral-400 block mb-1">
           Repeat
         </label>
-        <div className="flex items-center space-x-4">
-          {repeats !== 'none' && (
+        <div>
+          <div className="flex items-center space-x-4">
+            {repeats !== 'none' && (
+              <>
+                <span>Every</span>
+                <Input
+                  className="w-16"
+                  error={!!errors.repeatsCount?.message}
+                  type="tel"
+                  {...register('repeatsCount')}
+                />
+              </>
+            )}
+            <Controller
+              control={control}
+              name="repeats"
+              render={({ field: { onChange, value } }) => (
+                <Select
+                  error={!!errors.repeats?.message}
+                  className="w-40"
+                  value={value}
+                  onChange={onChange}
+                >
+                  {repeatsOptions.map(({ id, label }) => (
+                    <option key={`${id}-${label}`} value={id ?? 'other'}>
+                      {label}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            />
+          </div>
+          {(!!errors.repeats?.message || !!errors.repeatsCount?.message) && (
             <>
-              <span>Every</span>
-              <Input
-                error={errors.repeatsCount?.message}
-                className="w-16"
-                type="tel"
-                {...register('repeatsCount')}
-              />
+              <ErrorText>{errors.repeats?.message}</ErrorText>
+              <ErrorText>{errors.repeatsCount?.message}</ErrorText>
             </>
           )}
-          <Controller
-            control={control}
-            name="repeats"
-            render={({ field: { onChange, value } }) => (
-              <Select className="w-40" value={value} onChange={onChange}>
-                {repeatsOptions.map(({ id, label }) => (
-                  <option key={`${id}-${label}`} value={id ?? 'other'}>
-                    {label}
-                  </option>
-                ))}
-              </Select>
-            )}
-          />
         </div>
       </div>
       <Input

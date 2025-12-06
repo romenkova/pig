@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils';
 import { LoaderCircle, XIcon } from 'lucide-react';
 import { useRef } from 'react';
+import { ErrorText } from './error-text';
 
 type THTMLTextareaProps = React.DetailedHTMLProps<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -84,9 +85,7 @@ export const Textarea: React.FC<IProps> = ({
           />
         )}
       </div>
-      {error && (
-        <div className="text-sm text-red-800 dark:text-red-400">{error}</div>
-      )}
+      {error && <ErrorText>{error}</ErrorText>}
     </div>
   );
 };

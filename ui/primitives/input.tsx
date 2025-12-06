@@ -9,6 +9,7 @@ import {
   XIcon,
 } from 'lucide-react';
 import { useId, useMemo, useRef, useState } from 'react';
+import { ErrorText } from './error-text';
 
 type THTMLInputProps = React.DetailedHTMLProps<
   React.InputHTMLAttributes<HTMLInputElement>,
@@ -19,7 +20,7 @@ interface IProps extends THTMLInputProps {
   onChangeValue?: (value: string) => void;
   Icon?: React.FC<{ className?: string }>;
   className?: string;
-  error?: string;
+  error?: string | boolean;
   isLoading?: boolean;
   label?: string;
   isClearable?: boolean;
@@ -148,14 +149,10 @@ export const Input: React.FC<IProps> = ({
           </button>
         )}
       </div>
-      {error && (
-        <div
-          id={errorId}
-          role="alert"
-          className="text-sm text-red-800 dark:text-red-400 mt-1"
-        >
+      {error && typeof error === 'string' && (
+        <ErrorText id={errorId} role="alert" className="mt-1">
           {error}
-        </div>
+        </ErrorText>
       )}
     </div>
   );

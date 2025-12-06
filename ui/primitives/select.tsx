@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils';
 import { ChevronDown, LoaderCircle, TriangleAlertIcon } from 'lucide-react';
 import { useMemo, useRef } from 'react';
+import { ErrorText } from './error-text';
 
 type THTMLSelectProps = React.DetailedHTMLProps<
   React.SelectHTMLAttributes<HTMLSelectElement>,
@@ -13,7 +14,7 @@ interface IProps extends THTMLSelectProps {
   onChangeValue?: (value: string) => void;
   Icon?: React.FC<{ className?: string }>;
   className?: string;
-  error?: string;
+  error?: string | boolean;
   isLoading?: boolean;
   label?: string;
   isClearable?: boolean;
@@ -97,9 +98,7 @@ export const Select: React.FC<IProps> = ({
           />
         )}
       </div>
-      {error && (
-        <div className="text-sm text-red-800 dark:text-red-400">{error}</div>
-      )}
+      {error && typeof error === 'string' && <ErrorText>{error}</ErrorText>}
     </div>
   );
 };

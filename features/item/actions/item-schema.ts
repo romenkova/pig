@@ -13,15 +13,31 @@ export const itemSchema = z
     repeatsCount: z.coerce.number<number>('Invalid value').min(0),
     repeats: z.enum(repeats),
   })
-  .refine(
-    (data) => {
-      if (data.repeats !== 'none' && !data.startPay) return false;
-      return true;
-    },
-    {
-      message: 'Start payment date is required for recurring subscriptions',
-      path: ['startPay'],
-    }
-  );
 
+  .superRefine((data, ctx) => {
+    if (data.type !== 'subscription') return;
+    if (data.repeats !== 'none' && !data.startPay) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Start payment date is required for recurring subscriptions',
+        path: ['startPay'],
+      });
+    }
+
+    if (data.repeats === 'none') {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Repeat interval is required for recurring subscriptions',
+        path: ['repeats'],
+      });
+    }
+
+    if (data.repeatsCount === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Repeat interval should not be 0',
+        path: ['repeatsCount'],
+      });
+    }
+  });
 export type ItemSchemaType = z.infer<typeof itemSchema>;
