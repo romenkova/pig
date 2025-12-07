@@ -1,4 +1,4 @@
-import z from 'zod';
+import { z } from 'zod';
 import { formatValidationErrors } from './format-validation-errors';
 
 describe('formatValidationErrors', () => {

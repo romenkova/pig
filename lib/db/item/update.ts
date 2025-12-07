@@ -5,7 +5,7 @@ import { item } from '@schema';
 import { and, eq } from 'drizzle-orm';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { createUpdateSchema } from 'drizzle-zod';
-import z from 'zod';
+import { z } from 'zod';
 import { UnauthorizedError } from '@/types/errors';
 
 export const updateItemSchema = createUpdateSchema(item).omit({

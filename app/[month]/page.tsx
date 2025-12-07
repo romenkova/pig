@@ -1,9 +1,9 @@
-import { Grid } from '@/features/dashboard/entrypoint-grid';
-import { Sidebar } from '@/features/dashboard/entrypoint-sidebar';
-import { CreateItem } from '@/features/item/entrypoint-create';
-import { EditItem } from '@/features/item/entrypoint-update';
-import { SettingsView } from '@/features/user/view-settings';
+import { Grid } from '@/features/dashboard/grid';
+import { Sidebar } from '@/features/month/sidebar';
+import { CreateItem } from '@/features/item/create';
+import { EditItem } from '@/features/item/update';
 import { SearchParamsKey } from '@/lib/utils';
+import { Settings } from '@/features/user/settings';
 
 export default async function Home({
   searchParams,
@@ -21,7 +21,7 @@ export default async function Home({
       <Grid month={month} />
       <EditItem id={id} />
       <CreateItem />
-      <SettingsView />
+      <Settings />
     </div>
   );
 }

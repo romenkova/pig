@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/db';
 import { pushSubscription } from '@schema';
-import { sendToSubscriptions } from '@/features/push-notifications/send-to-subscriptions';
+import { sendToSubscriptions } from '@/features/_experimental-push-notifications/send-to-subscriptions';
 
 export async function GET(request: Request) {
   const authHeader = request.headers.get('authorization');

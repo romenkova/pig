@@ -1,4 +1,4 @@
-import z from 'zod';
+import { z } from 'zod';
 
 export function formatValidationErrors<TFieldType>(error: z.ZodError) {
   const errors = error.issues
