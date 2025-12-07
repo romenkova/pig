@@ -51,7 +51,7 @@ const variantColorsClasses: Record<TVariant, string> = {
 
 const sizeClasses: Record<TSize, string> = {
   base: 'cursor-pointer px-3 py-2 rounded-xl text-base',
-  sm: 'cursor-pointer p-1 rounded-lg text-sm',
+  sm: 'cursor-pointer px-2 py-1 rounded-lg text-sm',
 };
 
 const iconSizeClasses: Record<TSize, string> = {
@@ -79,6 +79,7 @@ export const Button: React.FC<IProps> = ({
     variantColorsClasses[variant],
     disabled && 'opacity-50 pointer-events-none',
     'transition-all relative flex justify-center items-center cursor-pointer',
+    Icon && size === 'sm' && 'px-1',
     className
   );
 

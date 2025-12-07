@@ -4,8 +4,8 @@ import { db } from '../db';
 import { and, desc, eq } from 'drizzle-orm';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { item } from '@/schema';
-import { UnauthorizedError } from '@/types/errors';
 import { ItemSelect } from '../types';
+import { isRedirectError } from 'next/dist/client/components/redirect-error';
 
 interface IFilters {
   month?: string;
@@ -28,7 +28,7 @@ export async function getItems({ month, type }: IFilters) {
 
     return { status: 'ok', data: posts };
   } catch (error) {
-    if (error instanceof UnauthorizedError) throw error;
+    if (isRedirectError(error)) throw error;
 
     console.error('Can not get items', error);
     return { status: 'error', data: null };

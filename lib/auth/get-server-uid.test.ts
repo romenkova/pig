@@ -1,4 +1,3 @@
-import { UnauthorizedError } from '@/types/errors';
 import { getServerUID } from './get-server-uid';
 
 jest.mock('@/lib/auth/auth', () => ({
@@ -35,7 +34,7 @@ describe('getServerUID', () => {
 
   it('should throw on no session', async () => {
     mockGetSession.mockResolvedValue(null);
-    await expect(getServerUID()).rejects.toThrow(UnauthorizedError);
+    await expect(getServerUID()).rejects.toThrow();
   });
 
   it('should handle auth API errors', async () => {
