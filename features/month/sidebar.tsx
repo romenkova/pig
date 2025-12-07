@@ -10,7 +10,7 @@ interface IProps {
   month?: string;
 }
 
-export const Sidebar: React.FC<IProps> = async ({ month }) => {
+export const Sidebar: React.FC<IProps> = ({ month }) => {
   return (
     <div
       className={cn(

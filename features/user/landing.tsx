@@ -1,6 +1,6 @@
 import { routes } from '@/lib/utils';
-import { Button } from '@/ui/primitives';
-import { Container, PiggyBank } from 'lucide-react';
+import { Button, Container } from '@/ui/primitives';
+import { PiggyBank } from 'lucide-react';
 import React from 'react';
 import AnonButton from './views/ui/anon-button';
 
