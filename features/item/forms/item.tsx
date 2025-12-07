@@ -12,7 +12,7 @@ import { repeatsOptions } from '../utils/repeats';
 import { itemSchema, ItemSchemaType } from './item-schema';
 import { updateItemAction } from '../server/actions/update';
 import { createItemAction } from '../server/actions/create';
-import { TypeSelector } from '../views/ui/category-selector';
+import { TypeSelector } from '../views/ui/type-selector';
 
 interface Props {
   defaultType?: ItemSelect['type'];
@@ -33,14 +33,14 @@ export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
   } = useForm<ItemSchemaType>({
     resolver: zodResolver(itemSchema),
     defaultValues: {
-      amount: item?.amount ?? 0,
+      amount: item?.amount ?? undefined,
       type: item?.type ?? defaultType,
       category: item?.category ?? 'other',
       description: item?.description ?? '',
       month: item?.month ?? month,
       name: item?.name ?? '',
       repeats: item?.repeats ?? 'none',
-      repeatsCount: item?.repeatsCount ?? 0,
+      repeatsCount: item?.repeatsCount ?? undefined,
       startPay: item?.startPay
         ? (item?.startPay).toISOString().split('T')[0]
         : '',
@@ -118,6 +118,7 @@ export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
             type="date"
             value={typeof value === 'string' ? value : undefined}
             onChange={onChange}
+            placeholder="Date"
           />
         )}
       />
@@ -134,6 +135,7 @@ export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
                   className="w-16"
                   error={!!errors.repeatsCount?.message}
                   type="tel"
+                  placeholder="1"
                   {...register('repeatsCount')}
                 />
               </>
