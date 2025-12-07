@@ -40,7 +40,7 @@ export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
       month: item?.month ?? month,
       name: item?.name ?? '',
       repeats: item?.repeats ?? 'none',
-      repeatsCount: item?.repeatsCount ?? undefined,
+      repeatsCount: item?.repeatsCount ?? 0,
       startPay: item?.startPay
         ? (item?.startPay).toISOString().split('T')[0]
         : '',

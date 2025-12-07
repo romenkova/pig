@@ -1,3 +1,5 @@
+import 'server-only';
+
 import { getServerUID } from './get-server-uid';
 
 export async function getIsAuthenticated() {
