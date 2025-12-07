@@ -7,9 +7,13 @@ jest.mock('@/lib/db/db', () => ({
   },
 }));
 
-jest.mock('@/features/push-notifications/send-to-subscriptions', () => ({
-  sendToSubscriptions: (...args: unknown[]) => mockSendToSubscriptions(...args),
-}));
+jest.mock(
+  '@/features/_experimental-push-notifications/send-to-subscriptions',
+  () => ({
+    sendToSubscriptions: (...args: unknown[]) =>
+      mockSendToSubscriptions(...args),
+  })
+);
 
 // Must import after mocks are set up
 import { GET } from './route';

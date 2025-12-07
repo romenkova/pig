@@ -4,7 +4,7 @@ import { db } from '../db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { item } from '@/schema';
 import { createSelectSchema } from 'drizzle-zod';
-import z from 'zod';
+import { z } from 'zod';
 import { UnauthorizedError } from '@/types/errors';
 
 export const createItemSchema = createSelectSchema(item).omit({

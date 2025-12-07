@@ -1,5 +1,4 @@
-'use server';
-import { Auth } from '@/features/user/entrypoint-auth';
+import { Auth } from '@/features/user/auth';
 import { Container } from '@/ui/primitives';
 import { Suspense } from 'react';
 
