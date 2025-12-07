@@ -5,7 +5,7 @@ import { getServerUID } from '@/lib/auth/get-server-uid';
 import { item } from '@/schema';
 import { createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
-import { UnauthorizedError } from '@/types/errors';
+import { isRedirectError } from 'next/dist/client/components/redirect-error';
 
 export const createItemSchema = createSelectSchema(item).omit({
   userId: true,
@@ -25,7 +25,7 @@ export async function createItem(values: CreateItemInput) {
 
     return { status: 'ok' };
   } catch (error) {
-    if (error instanceof UnauthorizedError) throw error;
+    if (isRedirectError(error)) throw error;
 
     if (error instanceof z.ZodError) throw error;
 

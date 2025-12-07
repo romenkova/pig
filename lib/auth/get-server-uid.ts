@@ -2,16 +2,14 @@ import 'server-only';
 
 import { headers } from 'next/headers';
 import { auth } from './auth';
-import { UnauthorizedError } from '@/types/errors';
+import { redirect } from 'next/navigation';
 
 export async function getServerUID() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
 
-  if (!session) {
-    throw new UnauthorizedError();
-  }
+  if (!session) redirect('/sign');
 
   const userId = session.user.id;
 

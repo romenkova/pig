@@ -1,7 +1,6 @@
 import { subscribeUser } from './subscribe';
 import { db } from '@/lib/db/db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
-import { UnauthorizedError } from '@/types/errors';
 
 jest.mock('@/lib/db/db', () => ({
   db: {
@@ -43,14 +42,6 @@ describe('subscribeUser', () => {
 
     expect(result).toEqual({ status: 'ok' });
     expect(mockGetServerUID).toHaveBeenCalled();
-  });
-
-  it('should rethrow UnauthorizedError', async () => {
-    mockGetServerUID.mockRejectedValue(new UnauthorizedError());
-
-    await expect(subscribeUser(mockSubscription)).rejects.toThrow(
-      UnauthorizedError
-    );
   });
 
   it('should return error status for db insert errors', async () => {
