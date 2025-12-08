@@ -5,6 +5,7 @@ import { pushSubscription } from '@schema';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { UnauthorizedError } from '@/types/errors';
 import { SubscriptionInput } from '../types';
+import { unauthorized } from 'next/navigation';
 
 export async function subscribeUser(sub: SubscriptionInput) {
   try {
@@ -29,7 +30,7 @@ export async function subscribeUser(sub: SubscriptionInput) {
 
     return { status: 'ok' };
   } catch (error) {
-    if (error instanceof UnauthorizedError) throw error;
+    if (error instanceof UnauthorizedError) unauthorized();
 
     console.error('Can not subscribe user', error);
     return { status: 'error' };

@@ -9,9 +9,7 @@ export async function getServerUID() {
     headers: await headers(),
   });
 
-  if (!session) {
-    throw new UnauthorizedError();
-  }
+  if (!session) throw new UnauthorizedError();
 
   const userId = session.user.id;
 

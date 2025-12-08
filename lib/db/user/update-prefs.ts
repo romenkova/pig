@@ -6,6 +6,7 @@ import { getServerUID } from '@/lib/auth/get-server-uid';
 import { createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
 import { UnauthorizedError } from '@/types/errors';
+import { unauthorized } from 'next/navigation';
 
 export const userPrefsSchema = createSelectSchema(userPrefs).omit({
   userId: true,
@@ -29,7 +30,7 @@ export async function updateUserPrefs(values: UserPrefsSchema) {
 
     return { status: 'ok' };
   } catch (error) {
-    if (error instanceof UnauthorizedError) throw error;
+    if (error instanceof UnauthorizedError) unauthorized();
 
     if (error instanceof z.ZodError) throw error;
 

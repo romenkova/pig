@@ -6,6 +6,7 @@ import { getServerUID } from '@/lib/auth/get-server-uid';
 import { item } from '@/schema';
 import { UnauthorizedError } from '@/types/errors';
 import { ItemSelect } from '../types';
+import { unauthorized } from 'next/navigation';
 
 interface IFilters {
   month?: string;
@@ -28,7 +29,7 @@ export async function getItems({ month, type }: IFilters) {
 
     return { status: 'ok', data: posts };
   } catch (error) {
-    if (error instanceof UnauthorizedError) throw error;
+    if (error instanceof UnauthorizedError) unauthorized();
 
     console.error('Can not get items', error);
     return { status: 'error', data: null };

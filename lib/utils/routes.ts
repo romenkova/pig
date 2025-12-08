@@ -14,6 +14,6 @@ export const routes = {
   updateItem: (id: number) => `?${SearchParamsKey.id}=${id}`,
   month: (month: string) => `/${month}`,
   currentMonth: () => `/${getCurrentMonthSlug()}`,
-  sign: () => `/sign`,
+  sign: () => `/sign-in`,
   settings: () => `?${SearchParamsKey.settings}=true`,
 };

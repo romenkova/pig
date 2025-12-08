@@ -4,6 +4,7 @@ import { createItem, CreateItemInput } from '@/lib/db/item/create';
 import { getCurrentMonthSlug } from '@/lib/utils';
 import { UnauthorizedError } from '@/types/errors';
 import { revalidatePath } from 'next/cache';
+import { unauthorized } from 'next/navigation';
 
 export async function createDemoItemsAction() {
   try {
@@ -49,7 +50,7 @@ export async function createDemoItemsAction() {
 
     return { status: 'ok' };
   } catch (error) {
-    if (error instanceof UnauthorizedError) throw error;
+    if (error instanceof UnauthorizedError) unauthorized();
 
     console.error('Can not create demo items', error);
     return { status: 'error' };

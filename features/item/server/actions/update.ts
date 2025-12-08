@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { formatValidationErrors } from '@/lib/utils';
 import { updateItem, UpdateItemInput } from '@/lib/db/item/update';
 import { UnauthorizedError } from '@/types/errors';
+import { unauthorized } from 'next/navigation';
 
 export async function updateItemAction(id: number, data: UpdateItemInput) {
   try {
@@ -13,7 +14,7 @@ export async function updateItemAction(id: number, data: UpdateItemInput) {
 
     return { data: { status } };
   } catch (error) {
-    if (error instanceof UnauthorizedError) throw error;
+    if (error instanceof UnauthorizedError) unauthorized();
 
     if (error instanceof z.ZodError)
       return {

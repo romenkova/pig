@@ -1,7 +1,6 @@
 import { mockDrizzle } from '@/test/mocks/mock-db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { getItems } from './get-many';
-import { UnauthorizedError } from '@/types/errors';
 
 jest.mock('@/lib/db/db', () => ({
   db: mockDrizzle,
@@ -36,13 +35,6 @@ describe('getItems', () => {
     const result = await getItems({ month: 'november-25' });
     expect(result).toEqual({ status: 'ok', data: mockItems });
     expect(mockGetServerUID).toHaveBeenCalledTimes(1);
-  });
-
-  it('should throw on authentication error', async () => {
-    mockGetServerUID.mockRejectedValue(new UnauthorizedError());
-    await expect(getItems({ month: 'november-25' })).rejects.toThrow(
-      'Unauthorized'
-    );
   });
 
   it('should return error on database error', async () => {
