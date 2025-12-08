@@ -36,7 +36,6 @@ export default async function RootLayout({ children }: TProps) {
           <Toaster />
         </AuthProvider>
         <Script
-          defer
           src="https://umami.shpsm.dev/script.js"
           data-website-id="e815ea13-c733-4cc8-ae45-775fccda2976"
           strategy="afterInteractive"

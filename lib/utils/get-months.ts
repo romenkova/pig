@@ -38,9 +38,12 @@ export function getMonthSlugs() {
 }
 
 export function validateMonthSlug(slug?: string) {
-  const [month, year] = slug?.split('-') ?? '';
+  if (!slug) return false;
+
+  const [month, year] = slug.split('-');
   if (!months.includes(month)) return false;
   if (!year || year.length !== 2 || isNaN(Number(year))) return false;
+
   return true;
 }
 

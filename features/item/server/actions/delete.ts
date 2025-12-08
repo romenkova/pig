@@ -8,7 +8,7 @@ import { unauthorized } from 'next/navigation';
 
 export async function deleteItemAction(id: number) {
   try {
-    if (!id) return { data: { status: 'error' } };
+    if (!id || !Number.isInteger(id)) return { data: { status: 'error' } };
 
     const { status } = await deleteItem(id);
     revalidatePath('/');

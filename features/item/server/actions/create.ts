@@ -21,7 +21,7 @@ export async function createItemAction(data: CreateItemInput) {
         validationErrors: formatValidationErrors<CreateItemInput>(error),
       };
 
-    logger.error('Server error:', error);
+    logger.error('Can not create item:', error);
     return { serverError: 'Creation failed' };
   }
 }

@@ -7,7 +7,7 @@ interface IProps {
   reset: () => void;
 }
 
-export default function NotFound({ error, reset }: IProps) {
+export default function Error({ error, reset }: IProps) {
   return (
     <Container>
       <div className="h-screen flex justify-center items-center flex-col gap-10 text-center">

@@ -21,7 +21,7 @@ export async function updateItemAction(id: number, data: UpdateItemInput) {
         validationErrors: formatValidationErrors<UpdateItemInput>(error),
       };
 
-    logger.error('Server error:', error);
+    logger.error('Can not update item:', error);
     return { serverError: 'Update failed' };
   }
 }

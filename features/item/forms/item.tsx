@@ -66,6 +66,7 @@ export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
 
       if (res.data?.status === 'ok') {
         toast.success(`Record ${isUpdate ? 'updated' : 'created'}`);
+        remove();
         return;
       }
 

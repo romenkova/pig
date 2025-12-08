@@ -2,7 +2,7 @@
 
 import { Button, Container } from '@/ui/primitives';
 
-export default function Error() {
+export default function NotFound() {
   return (
     <Container>
       <div className="h-screen flex justify-center items-center flex-col gap-10 text-center">
