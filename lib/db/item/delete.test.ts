@@ -1,6 +1,7 @@
 import { mockDrizzle } from '@/test/mocks/mock-db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { deleteItem } from './delete';
+import { UnauthorizedError } from '@/types/errors';
 
 jest.mock('@/lib/db/db', () => ({
   db: mockDrizzle,
@@ -31,6 +32,11 @@ describe('deleteItem', () => {
   it('should return error on missing id', async () => {
     const result = await deleteItem(undefined as unknown as number); // Intentional falsy value
     expect(result).toEqual({ status: 'error' });
+  });
+
+  it('should throw on authentication error', async () => {
+    mockGetServerUID.mockRejectedValue(new UnauthorizedError());
+    await expect(deleteItem(123)).rejects.toThrow(UnauthorizedError);
   });
 
   it('should error on database error', async () => {

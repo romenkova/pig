@@ -1,6 +1,9 @@
 'use client';
 
+import { authClient } from '@/lib/auth/auth-client';
+import { routes } from '@/lib/utils';
 import { Button, Container } from '@/ui/primitives';
+import { redirect } from 'next/navigation';
 
 interface IProps {
   error: Error & { digest?: string };
@@ -8,6 +11,11 @@ interface IProps {
 }
 
 export default function Error({ error, reset }: IProps) {
+  if (error.name === 'UnauthorizedError') {
+    authClient.signOut();
+    redirect(routes.sign());
+  }
+
   return (
     <Container>
       <div className="h-screen flex justify-center items-center flex-col gap-10 text-center">

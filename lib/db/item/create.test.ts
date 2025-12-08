@@ -2,6 +2,7 @@ import { mockDrizzle } from '@/test/mocks/mock-db';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { createItem, CreateItemInput } from './create';
 import { ZodError } from 'zod';
+import { UnauthorizedError } from '@/types/errors';
 
 jest.mock('@/lib/db/db', () => ({
   db: mockDrizzle,
@@ -48,6 +49,12 @@ describe('createItem', () => {
     const invalidInput = { name: '' } as CreateItemInput; // Intentional type assertion for testing
 
     await expect(createItem(invalidInput)).rejects.toThrow(ZodError);
+  });
+
+  it('should throw on authentication error', async () => {
+    mockGetServerUID.mockRejectedValue(new UnauthorizedError());
+
+    await expect(createItem(validInput)).rejects.toThrow(UnauthorizedError);
   });
 
   it('should error on database error', async () => {
