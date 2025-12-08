@@ -3,6 +3,7 @@ import 'server-only';
 import { db } from '../db';
 import { userPrefs } from '@schema';
 import { eq } from 'drizzle-orm';
+import { logger } from '@/lib/utils';
 
 export async function transferPrefsToUser(
   prevUserId: string,
@@ -18,7 +19,7 @@ export async function transferPrefsToUser(
 
     return { status: 'ok' };
   } catch (error) {
-    console.error('Can not transfer prefs', error);
+    logger.error('Can not transfer prefs', error);
     return { status: 'error' };
   }
 }

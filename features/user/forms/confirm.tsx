@@ -38,7 +38,6 @@ export function ConfirmForm({ email = '' }) {
       }
 
       if (res.validationErrors) {
-        // TODO: need to handle email validation error
         res.validationErrors.forEach(({ fieldName, message }) => {
           setError(fieldName, { message });
         });

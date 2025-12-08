@@ -1,6 +1,7 @@
 'use server';
 
 import { updateUserPrefs } from '@/lib/db/user/update-prefs';
+import { logger } from '@/lib/utils';
 import { revalidatePath } from 'next/cache';
 
 export async function createDemoPrefsAction() {
@@ -10,7 +11,7 @@ export async function createDemoPrefsAction() {
 
     return { status: 'ok' };
   } catch (error) {
-    console.error('Server error:', error);
+    logger.error('Server error:', error);
     return { status: 'error' };
   }
 }

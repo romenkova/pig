@@ -3,7 +3,7 @@
 import { useTransition } from 'react';
 import { Button, ErrorText, Input, Select, toast } from '@/ui/primitives';
 import { ItemSelect } from '@/lib/db/types';
-import { useMonthSlug } from '@/hooks';
+import { useMonthSlug, useSearchParam } from '@/hooks';
 import { categories } from '../utils/categories';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -13,6 +13,7 @@ import { itemSchema, ItemSchemaType } from './item-schema';
 import { updateItemAction } from '../server/actions/update';
 import { createItemAction } from '../server/actions/create';
 import { TypeSelector } from '../views/ui/type-selector';
+import { SearchParamsKey } from '@/lib/utils';
 
 interface Props {
   defaultType?: ItemSelect['type'];
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
+  const { remove } = useSearchParam(SearchParamsKey.id);
   const { month } = useMonthSlug();
   const [pending, startTransition] = useTransition();
   const isUpdate = !!item?.id;
@@ -186,14 +188,7 @@ export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
           </Select>
         )}
       />
-      {isUpdate && (
-        <DeleteView
-          close={() => {
-            // TODO: remove item id query param, nuqs?
-          }}
-          id={item.id}
-        />
-      )}
+      {isUpdate && <DeleteView close={remove} id={item.id} />}
       <Button className="w-full" type="submit" isLoading={pending}>
         Save
       </Button>

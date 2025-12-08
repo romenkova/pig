@@ -2,11 +2,11 @@
 
 import { Modal } from '@/ui/primitives';
 import React from 'react';
-import { useSearchParam } from '@/hooks/use-search-param';
 import { SearchParamsKey } from '@/lib/utils';
 import { PrefsForm } from '../forms/prefs';
 import { UserInfoView } from './user';
 import { LogOutButton } from './ui/log-out-button';
+import { useSearchParam } from '@/hooks';
 
 export const SettingsView: React.FC = () => {
   const { remove, get } = useSearchParam(SearchParamsKey.settings);

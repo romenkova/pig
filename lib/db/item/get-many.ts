@@ -7,6 +7,7 @@ import { item } from '@/schema';
 import { UnauthorizedError } from '@/types/errors';
 import { ItemSelect } from '../types';
 import { unauthorized } from 'next/navigation';
+import { logger } from '@/lib/utils';
 
 interface IFilters {
   month?: string;
@@ -31,7 +32,7 @@ export async function getItems({ month, type }: IFilters) {
   } catch (error) {
     if (error instanceof UnauthorizedError) unauthorized();
 
-    console.error('Can not get items', error);
+    logger.error('Can not get items', error);
     return { status: 'error', data: null };
   }
 }

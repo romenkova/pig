@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { formatValidationErrors } from '@/lib/utils';
+import { formatValidationErrors, logger } from '@/lib/utils';
 import { updateItem, UpdateItemInput } from '@/lib/db/item/update';
 import { UnauthorizedError } from '@/types/errors';
 import { unauthorized } from 'next/navigation';
@@ -21,8 +21,7 @@ export async function updateItemAction(id: number, data: UpdateItemInput) {
         validationErrors: formatValidationErrors<UpdateItemInput>(error),
       };
 
-    // TODO: should be through logger
-    console.error('Server error:', error);
+    logger.error('Server error:', error);
     return { serverError: 'Update failed' };
   }
 }

@@ -3,7 +3,7 @@
 import { createItem, CreateItemInput } from '@/lib/db/item/create';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { formatValidationErrors } from '@/lib/utils';
+import { formatValidationErrors, logger } from '@/lib/utils';
 import { UnauthorizedError } from '@/types/errors';
 import { unauthorized } from 'next/navigation';
 
@@ -21,8 +21,7 @@ export async function createItemAction(data: CreateItemInput) {
         validationErrors: formatValidationErrors<CreateItemInput>(error),
       };
 
-    // TODO: should be through logger
-    console.error('Server error:', error);
+    logger.error('Server error:', error);
     return { serverError: 'Creation failed' };
   }
 }

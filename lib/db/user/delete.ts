@@ -3,6 +3,7 @@ import 'server-only';
 import { db } from '../db';
 import { user } from '@schema';
 import { eq } from 'drizzle-orm';
+import { logger } from '@/lib/utils';
 
 export async function deleteUser(id: string) {
   try {
@@ -11,7 +12,7 @@ export async function deleteUser(id: string) {
     await db.delete(user).where(eq(user.id, id));
     return { status: 'ok' };
   } catch (error) {
-    console.error('Can not delete user', error);
+    logger.error('Can not delete user', error);
     return { status: 'error' };
   }
 }

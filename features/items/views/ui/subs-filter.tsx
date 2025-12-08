@@ -1,4 +1,4 @@
-import { useSearchParam } from '@/hooks/use-search-param';
+import { useSearchParam } from '@/hooks';
 import { SearchParamsKey } from '@/lib/utils';
 import { Button } from '@/ui/primitives';
 import React from 'react';

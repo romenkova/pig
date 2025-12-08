@@ -1,7 +1,7 @@
 'use server';
 
 import { createItem, CreateItemInput } from '@/lib/db/item/create';
-import { getCurrentMonthSlug } from '@/lib/utils';
+import { getCurrentMonthSlug, logger } from '@/lib/utils';
 import { UnauthorizedError } from '@/types/errors';
 import { revalidatePath } from 'next/cache';
 import { unauthorized } from 'next/navigation';
@@ -52,7 +52,7 @@ export async function createDemoItemsAction() {
   } catch (error) {
     if (error instanceof UnauthorizedError) unauthorized();
 
-    console.error('Can not create demo items', error);
+    logger.error('Can not create demo items', error);
     return { status: 'error' };
   }
 }

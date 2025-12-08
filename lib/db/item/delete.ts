@@ -6,6 +6,7 @@ import { getServerUID } from '@/lib/auth/get-server-uid';
 import { item } from '@/schema';
 import { UnauthorizedError } from '@/types/errors';
 import { unauthorized } from 'next/navigation';
+import { logger } from '@/lib/utils';
 
 export async function deleteItem(id: number) {
   try {
@@ -18,7 +19,7 @@ export async function deleteItem(id: number) {
   } catch (error) {
     if (error instanceof UnauthorizedError) unauthorized();
 
-    console.error('Can not delete item', error);
+    logger.error('Can not delete item', error);
     return { status: 'error' };
   }
 }

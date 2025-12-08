@@ -3,7 +3,7 @@
 import { revalidateTag } from 'next/cache';
 import { z } from 'zod';
 import { updateUserPrefs } from '@/lib/db/user/update-prefs';
-import { formatValidationErrors } from '@/lib/utils';
+import { formatValidationErrors, logger } from '@/lib/utils';
 import { UpdateUserPrefsSchemaType } from './schema';
 
 export async function updateUserPrefsAction(data: UpdateUserPrefsSchemaType) {
@@ -22,8 +22,7 @@ export async function updateUserPrefsAction(data: UpdateUserPrefsSchemaType) {
           formatValidationErrors<UpdateUserPrefsSchemaType>(error),
       };
 
-    // TODO: should be through logger
-    console.error('Server error:', error);
+    logger.error('Server error:', error);
     return { serverError: 'Update failed' };
   }
 }

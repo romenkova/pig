@@ -14,7 +14,7 @@ export default async function MonthDashboard({
   params: Promise<{ month?: string }>;
 }) {
   const id = (await searchParams)[SearchParamsKey.id];
-  const month = (await params).month; // TODO: validate month value, not found
+  const month = (await params).month;
 
   if (!validateMonthSlug(month)) notFound();
 
