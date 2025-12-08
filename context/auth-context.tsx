@@ -8,7 +8,7 @@ interface ContextValue {
   email: string;
 }
 
-const defaultValue: ContextValue | null = {
+const defaultValue: ContextValue = {
   isAuthenticated: false,
   isAnon: false,
   email: '',
@@ -38,5 +38,7 @@ export const AuthProvider: React.FC<PropsWithChildren & ContextValue> = ({
 };
 
 export const useAuth = () => {
-  return useContext(AuthContext);
+  const context = useContext(AuthContext);
+
+  return context;
 };

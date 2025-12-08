@@ -9,7 +9,7 @@ export async function getServerUID() {
     headers: await headers(),
   });
 
-  if (!session) redirect('/sign');
+  if (!session) redirect('/sign'); // TODO: bad idea, wants always to make throw check
 
   const userId = session.user.id;
 

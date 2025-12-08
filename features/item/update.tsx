@@ -1,5 +1,3 @@
-'use server';
-
 import { getItemQuery } from './server/queries/get';
 import { UpdateItemView } from './views/update';
 

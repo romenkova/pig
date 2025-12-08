@@ -63,7 +63,6 @@ export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
       }
 
       if (res.data?.status === 'ok') {
-        close();
         toast.success(`Record ${isUpdate ? 'updated' : 'created'}`);
         return;
       }
@@ -187,7 +186,14 @@ export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
           </Select>
         )}
       />
-      {isUpdate && <DeleteView close={close} id={item.id} />}
+      {isUpdate && (
+        <DeleteView
+          close={() => {
+            // TODO: remove item id query param, nuqs?
+          }}
+          id={item.id}
+        />
+      )}
       <Button className="w-full" type="submit" isLoading={pending}>
         Save
       </Button>

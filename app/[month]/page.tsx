@@ -13,7 +13,7 @@ export default async function Home({
   params: Promise<{ month?: string }>;
 }) {
   const id = (await searchParams)[SearchParamsKey.id];
-  const month = (await params).month;
+  const month = (await params).month; // TODO: validate month value, not found
 
   return (
     <div className="flex flex-col sm:flex-row">

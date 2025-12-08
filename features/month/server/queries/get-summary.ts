@@ -1,5 +1,3 @@
-'use server';
-
 import { getItems } from '@/lib/db/item/get-many';
 import {
   slugToDaysCount,
