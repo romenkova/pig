@@ -2,10 +2,11 @@ import { Grid } from '@/features/dashboard/grid';
 import { Sidebar } from '@/features/month/sidebar';
 import { CreateItem } from '@/features/item/create';
 import { EditItem } from '@/features/item/update';
-import { SearchParamsKey } from '@/lib/utils';
+import { SearchParamsKey, validateMonthSlug } from '@/lib/utils';
 import { Settings } from '@/features/user/settings';
+import { notFound } from 'next/navigation';
 
-export default async function Home({
+export default async function MonthDashboard({
   searchParams,
   params,
 }: {
@@ -14,6 +15,8 @@ export default async function Home({
 }) {
   const id = (await searchParams)[SearchParamsKey.id];
   const month = (await params).month; // TODO: validate month value, not found
+
+  if (!validateMonthSlug(month)) notFound();
 
   return (
     <div className="flex flex-col sm:flex-row">
