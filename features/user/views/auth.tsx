@@ -20,7 +20,7 @@ export const AuthView: React.FC = () => {
             <h1 className="text-2xl font-bold dark:text-neutral-100">
               Confirm email
             </h1>
-            <p className="text-primary-500">
+            <p className="text-neutral-500">
               We have sent code to {email}.<br />
               Please input code from the email below:
             </p>
@@ -31,7 +31,7 @@ export const AuthView: React.FC = () => {
             <h1 className="text-2xl font-bold dark:text-neutral-100">
               Sign In
             </h1>
-            <p className="text-primary-500">
+            <p className="text-neutral-500">
               We will send one-time-code to that email.
             </p>
             <AuthForm

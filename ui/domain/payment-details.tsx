@@ -39,7 +39,7 @@ export const PaymentDetails: React.FC<IProps> = ({
 
   if (shouldShowDetails && repeats !== 'none' && startPay)
     return (
-      <div className="text-sm text-primary-500">
+      <div className="text-sm text-neutral-500">
         <p>
           {startPay > new Date() ? 'Will start on' : 'Started on'}{' '}
           {formatDate(startPay)}

@@ -70,7 +70,7 @@ export const Modal: React.FC<IProps> = ({
         aria-hidden="true"
         onClick={onClose}
         className={cn(
-          'fixed inset-0 bg-neutral-700/70 bottom-0 z-40',
+          'fixed inset-0 bg-neutral-700/70 dark:bg-neutral-900/70 bottom-0 z-40',
           'transition-opacity duration-200 ease-out'
         )}
       />
@@ -78,18 +78,18 @@ export const Modal: React.FC<IProps> = ({
       <div
         className={cn(
           'sm:my-4 w-full sm:max-w-md h-svh sm:h-auto',
-          'bg-white dark:bg-neutral-800 shadow-2xl sm:rounded-xl overflow-auto',
+          'bg-white dark:bg-neutral-800 shadow-2xl sm:rounded-2xl overflow-auto',
           'focus:outline-none z-50',
           'transition-all duration-200 ease-out'
         )}
       >
         <Container
           className={cn(
-            'py-2 border-b border-primary-200 flex justify-between items-center space-x-2',
-            'bg-primary-100 sticky top-0 z-50'
+            'py-2 border-b border-neutral-200 dark:border-neutral-600  flex justify-between items-center space-x-2',
+            'bg-neutral-100 dark:bg-neutral-800 sticky top-0 z-50'
           )}
         >
-          <h2 id={titleId} className="text-lg font-bold">
+          <h2 id={titleId} className="text-lg font-bold dark:text-neutral-50">
             {title}
           </h2>
           <Button onClick={onClose} size="sm" variant="ghost" Icon={X} />

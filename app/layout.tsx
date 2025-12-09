@@ -6,9 +6,11 @@ import { UserPrefs } from '@/context/user-prefs';
 import Script from 'next/script';
 import { AuthProvider } from '@/context/auth-context';
 import { auth } from '@/lib/auth/auth';
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 
 import './globals.css';
+import { DARK_MODE_COOKIE_NAME } from '@/features/user/views/ui/header/constants';
+import { cn } from '@/lib/utils';
 
 const font = Rubik({
   subsets: ['latin', 'cyrillic'],
@@ -23,10 +25,18 @@ type TProps = Readonly<{ children: ReactNode }>;
 
 export default async function RootLayout({ children }: TProps) {
   const session = await auth.api.getSession({ headers: await headers() });
+  const cookie = await cookies();
+  const isDarkMode = cookie.get(DARK_MODE_COOKIE_NAME)?.value === 'true';
 
   return (
     <html lang="en">
-      <body className={`${font.className} bg-primary-50 dark:bg-neutral-800`}>
+      <body
+        className={cn(
+          `bg-neutral-50 dark:bg-neutral-900`,
+          font.className,
+          isDarkMode && 'dark'
+        )}
+      >
         <AuthProvider
           isAuthenticated={!!session}
           isAnon={!!session?.user.isAnonymous}

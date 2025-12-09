@@ -12,8 +12,8 @@ export const Category: React.FC<IProps> = ({ category }) => {
   return (
     <span
       className={cn(
-        'text-xs text-nowrap py-0.5 px-2 rounded-lg bg-primary-100 text-primary-600',
-        'dark:bg-primary-800 dark:text-primary-400'
+        'text-xs text-nowrap py-0.5 px-2 rounded-lg bg-neutral-100 text-neutral-600',
+        'dark:bg-neutral-800 dark:text-neutral-400'
       )}
     >
       {category}
