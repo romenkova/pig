@@ -3,8 +3,8 @@
 import { SearchParamsKey } from '@/lib/utils';
 import { Modal } from '@/ui/primitives';
 import { ItemForm } from '../forms/item';
-import { useSearchParam } from '@/hooks/use-search-param';
 import { ItemSelect } from '@/lib/db/types';
+import { useSearchParam } from '@/hooks';
 
 export const CreateItemView = () => {
   const { remove, get } = useSearchParam(SearchParamsKey.new);

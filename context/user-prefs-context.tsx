@@ -1,4 +1,5 @@
 'use client';
+import { isRedirectError } from 'next/dist/client/components/redirect-error';
 import React, { PropsWithChildren, useContext, useState } from 'react';
 
 interface ContextValue {
@@ -6,7 +7,7 @@ interface ContextValue {
   refetch: () => Promise<void>;
 }
 
-const defaultValue: ContextValue | null = {
+const defaultValue: ContextValue = {
   currencyLabel: '$',
   refetch: async () => undefined,
 };
@@ -15,18 +16,21 @@ const UserPrefsContext = React.createContext(defaultValue);
 
 export const getUserPrefsQueryClient = async () => {
   const res = await fetch(`/api/user/prefs`);
-  if (!res.ok) throw new Error('Failed to load prefs');
   return res.json();
 };
 
 export const UserPrefsProvider: React.FC<
-  PropsWithChildren & { prefs: ContextValue }
+  PropsWithChildren & { prefs: Omit<ContextValue, 'refetch'> }
 > = ({ children, prefs }) => {
   const [value, setValue] = useState(prefs);
 
   const refetch = async () => {
-    const prefs = await getUserPrefsQueryClient();
-    if (prefs.status === 'ok') setValue(prefs.data);
+    try {
+      const prefs = await getUserPrefsQueryClient();
+      if (prefs.status === 'ok') setValue(prefs.data);
+    } catch (error) {
+      if (isRedirectError(error)) throw error;
+    }
   };
 
   return (
@@ -37,5 +41,7 @@ export const UserPrefsProvider: React.FC<
 };
 
 export const usePrefs = () => {
-  return useContext(UserPrefsContext);
+  const context = useContext(UserPrefsContext);
+
+  return context;
 };

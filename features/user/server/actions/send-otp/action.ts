@@ -3,7 +3,7 @@
 import { auth } from '@/lib/auth/auth';
 import { revalidateTag } from 'next/cache';
 import { z } from 'zod';
-import { formatValidationErrors } from '@/lib/utils';
+import { formatValidationErrors, logger } from '@/lib/utils';
 import { SendOtpSchemaType } from './schema';
 
 export async function sendOtpAction(data: SendOtpSchemaType) {
@@ -24,8 +24,7 @@ export async function sendOtpAction(data: SendOtpSchemaType) {
         validationErrors: formatValidationErrors<SendOtpSchemaType>(error),
       };
 
-    // TODO: should be through logger
-    console.error('Server error:', error);
+    logger.error('Server error:', error);
     return {
       serverError: 'Can not send verification, please try again later.',
     };

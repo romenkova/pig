@@ -37,6 +37,16 @@ export function getMonthSlugs() {
   return [...monthsThisYear, ...monthsNextYear];
 }
 
+export function validateMonthSlug(slug?: string) {
+  if (!slug) return false;
+
+  const [month, year] = slug.split('-');
+  if (!months.includes(month)) return false;
+  if (!year || year.length !== 2 || isNaN(Number(year))) return false;
+
+  return true;
+}
+
 export function getCurrentMonthSlug() {
   const now = new Date();
   return dateToSlug(now);
@@ -49,6 +59,8 @@ export function dateToSlug(date: Date) {
 }
 
 export function slugToDate(slug: string): Date | null {
+  if (!validateMonthSlug(slug)) return null;
+
   const [month, year] = slug.split('-');
 
   if (!month || !year) return null;
@@ -61,6 +73,8 @@ export function slugToDate(slug: string): Date | null {
 }
 
 export function slugToDaysCount(slug: string) {
+  if (!validateMonthSlug(slug)) return null;
+
   const [month, year] = slug.split('-');
 
   if (!month || !year) return null;
@@ -72,6 +86,8 @@ export function slugToDaysCount(slug: string) {
 }
 
 export function formatSlugToLabel(slug: string) {
+  if (!validateMonthSlug(slug)) return null;
+
   const [mo, year] = slug.split('-');
   const label = capitalize(`${mo} ${year}`);
   return label;

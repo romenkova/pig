@@ -1,5 +1,3 @@
-'use server';
-
 import { getItem } from '@/lib/db/item/get-one';
 
 export const getItemQuery = async (id?: string) => {

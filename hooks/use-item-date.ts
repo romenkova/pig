@@ -1,9 +1,4 @@
-import { ItemSelect } from '@/lib/db/types';
-
-export type UseItemDateParams = Pick<
-  ItemSelect,
-  'repeats' | 'repeatsCount' | 'startPay'
->;
+import { UseItemDateParams } from './types';
 
 export function useItemDate({
   repeats,

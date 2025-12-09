@@ -3,6 +3,7 @@ import 'server-only';
 import { db } from '../db';
 import { userPrefs } from '@schema';
 import { eq } from 'drizzle-orm';
+import { logger } from '@/lib/utils';
 
 export async function getUserPrefs(userId: string) {
   try {
@@ -15,7 +16,7 @@ export async function getUserPrefs(userId: string) {
 
     return { status: 'ok', data: prefs[0] ?? null };
   } catch (error) {
-    console.error('Can not get prefs', error);
+    logger.error('Can not get prefs', error);
     return { status: 'error', data: null };
   }
 }

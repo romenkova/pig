@@ -7,3 +7,4 @@ export * from './format-validation-errors';
 export * from './url-base64-to-uint8-array';
 export * from './format-repeats';
 export * from './get-next-payment';
+export * from './logger';

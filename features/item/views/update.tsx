@@ -4,7 +4,7 @@ import { Modal } from '@/ui/primitives';
 import { ItemSelect } from '@/lib/db/types';
 import { SearchParamsKey } from '@/lib/utils';
 import { ItemForm } from '../forms/item';
-import { useSearchParam } from '@/hooks/use-search-param';
+import { useSearchParam } from '@/hooks';
 
 interface IProps {
   item: ItemSelect | null;

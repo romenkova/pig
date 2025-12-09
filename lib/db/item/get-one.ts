@@ -4,7 +4,9 @@ import { db } from '../db';
 import { item } from '@schema';
 import { and, eq } from 'drizzle-orm';
 import { getServerUID } from '@/lib/auth/get-server-uid';
-import { isRedirectError } from 'next/dist/client/components/redirect-error';
+import { UnauthorizedError } from '@/types/errors';
+import { unauthorized } from 'next/navigation';
+import { logger } from '@/lib/utils';
 
 export async function getItem(id: number | null) {
   try {
@@ -18,9 +20,9 @@ export async function getItem(id: number | null) {
 
     return { status: 'ok', data: posts[0] };
   } catch (error) {
-    if (isRedirectError(error)) throw error;
+    if (error instanceof UnauthorizedError) unauthorized();
 
-    console.error('Can not get item', error);
+    logger.error('Can not get item', error);
     return { status: 'error', data: null };
   }
 }

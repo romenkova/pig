@@ -4,7 +4,9 @@ import { db } from '../db';
 import { and, eq } from 'drizzle-orm';
 import { getServerUID } from '@/lib/auth/get-server-uid';
 import { item } from '@/schema';
-import { isRedirectError } from 'next/dist/client/components/redirect-error';
+import { UnauthorizedError } from '@/types/errors';
+import { unauthorized } from 'next/navigation';
+import { logger } from '@/lib/utils';
 
 export async function deleteItem(id: number) {
   try {
@@ -15,8 +17,9 @@ export async function deleteItem(id: number) {
 
     return { status: 'ok' };
   } catch (error) {
-    if (isRedirectError(error)) throw error;
-    console.error('Can not delete item', error);
+    if (error instanceof UnauthorizedError) unauthorized();
+
+    logger.error('Can not delete item', error);
     return { status: 'error' };
   }
 }

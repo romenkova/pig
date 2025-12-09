@@ -5,7 +5,7 @@ import { auth } from '@/lib/auth/auth';
 import { deleteUser } from '@/lib/db/user/delete';
 import { transferPrefsToUser } from '@/lib/db/user/transfer-to-user';
 import { transferItemsToUser } from '@/lib/db/item/transfer-to-user';
-import { formatValidationErrors } from '@/lib/utils';
+import { formatValidationErrors, logger } from '@/lib/utils';
 import { ConfirmOtpSchemaType } from './schema';
 
 export async function confirmOtpAction(data: ConfirmOtpSchemaType) {
@@ -22,17 +22,17 @@ export async function confirmOtpAction(data: ConfirmOtpSchemaType) {
 
       const itemsResult = await transferItemsToUser(data.anonUID, newUserId);
       if (itemsResult.status === 'error') {
-        console.error('Failed to transfer items');
+        logger.error('Failed to transfer items');
       }
 
       const prefsResult = await transferPrefsToUser(data.anonUID, newUserId);
       if (prefsResult.status === 'error') {
-        console.error('Failed to transfer prefs');
+        logger.error('Failed to transfer prefs');
       }
 
       const deleteResult = await deleteUser(data.anonUID);
       if (deleteResult.status === 'error') {
-        console.error('Failed to delete anonymous user');
+        logger.error('Failed to delete anonymous user');
       }
     }
 
