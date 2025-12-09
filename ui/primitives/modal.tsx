@@ -78,7 +78,7 @@ export const Modal: React.FC<IProps> = ({
       <div
         className={cn(
           'sm:my-4 w-full sm:max-w-md h-svh sm:h-auto',
-          'bg-white dark:bg-neutral-800 shadow-2xl sm:rounded-xl overflow-auto',
+          'bg-white dark:bg-neutral-800 shadow-2xl sm:rounded-2xl overflow-auto',
           'focus:outline-none z-50',
           'transition-all duration-200 ease-out'
         )}

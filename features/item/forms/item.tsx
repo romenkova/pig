@@ -21,7 +21,9 @@ interface Props {
 }
 
 export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
-  const { remove } = useSearchParam(SearchParamsKey.id);
+  const idParam = useSearchParam(SearchParamsKey.id);
+  const newParam = useSearchParam(SearchParamsKey.new);
+
   const { month } = useMonthSlug();
   const [pending, startTransition] = useTransition();
   const isUpdate = !!item?.id;
@@ -66,7 +68,8 @@ export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
 
       if (res.data?.status === 'ok') {
         toast.success(`Record ${isUpdate ? 'updated' : 'created'}`);
-        remove();
+        idParam.remove();
+        newParam.remove();
         return;
       }
 
@@ -189,7 +192,7 @@ export const ItemForm: React.FC<Props> = ({ defaultType = 'income', item }) => {
           </Select>
         )}
       />
-      {isUpdate && <DeleteView close={remove} id={item.id} />}
+      {isUpdate && <DeleteView close={idParam.remove} id={item.id} />}
       <Button className="w-full" type="submit" isLoading={pending}>
         Save
       </Button>
