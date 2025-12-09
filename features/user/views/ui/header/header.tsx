@@ -7,6 +7,7 @@ import { AnonHint } from './anon-hint';
 import { Logo } from '@/ui/domain';
 import { Button } from '@/ui/primitives';
 import { Settings } from 'lucide-react';
+import { DarkModeSwitcher } from './dark-mode-switcher';
 
 export const Header: React.FC = () => {
   return (
@@ -16,12 +17,15 @@ export const Header: React.FC = () => {
           <Link aria-label="Home" className="ml-2" href={routes.currentMonth()}>
             <Logo />
           </Link>
-          <Button
-            aria-label="Settings"
-            href={routes.settings()}
-            variant="ghost"
-            Icon={Settings}
-          />
+          <div className="flex space-x-1">
+            <DarkModeSwitcher />
+            <Button
+              aria-label="Settings"
+              href={routes.settings()}
+              variant="ghost"
+              Icon={Settings}
+            />
+          </div>
         </div>
       </div>
       <AnonHint />

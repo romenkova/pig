@@ -15,7 +15,7 @@ export const AnonHint: React.FC = () => {
   if (!isVisible) return null;
 
   return (
-    <div key="anon-hint" className="fixed bottom-4 w-full mx-auto z-50">
+    <div key="anon-hint" className="fixed bottom-4 w-full mx-auto">
       <Container size="sm">
         <Hint className="flex justify-between items-center" type="warn">
           <div>
