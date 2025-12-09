@@ -30,9 +30,9 @@ export const Card: React.FC<IProps> = ({
     <div
       {...props}
       className={cn(
-        'rounded-xl bg-white border-primary-200 overflow-hidden',
-        'dark:border-primary-600 dark:bg-neutral-800',
-        'text-primary-900 dark:text-primary-200',
+        'rounded-xl bg-white border-neutral-200 overflow-hidden',
+        'dark:border-neutral-600 dark:bg-neutral-800',
+        'text-neutral-900 dark:text-neutral-200',
         size === 'base' && 'p-4',
         size === 'sm' && 'p-2',
         size === 'none' && 'px-0 py-4',

@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: TProps) {
     <html lang="en">
       <body
         className={cn(
-          `bg-primary-50 dark:bg-neutral-900`,
+          `bg-neutral-50 dark:bg-neutral-900`,
           font.className,
           isDarkMode && 'dark'
         )}

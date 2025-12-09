@@ -26,7 +26,7 @@ export const Hint: React.FC<IProps> = ({
       className={cn(
         'rounded-xl px-3 py-2 text-sm',
         type === 'base' &&
-          'bg-primary-50 dark:bg-primary-600 border border-primary-100',
+          'bg-neutral-50 dark:bg-neutral-600 border border-neutral-100',
         type === 'warn' &&
           'bg-amber-100 text-amber-950 dark:bg-amber-200 dark:text-amber-950 border border-amber-200',
         type === 'error' &&

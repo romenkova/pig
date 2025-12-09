@@ -85,8 +85,8 @@ export const Modal: React.FC<IProps> = ({
       >
         <Container
           className={cn(
-            'py-2 border-b border-primary-200 dark:border-primary-600  flex justify-between items-center space-x-2',
-            'bg-primary-100 dark:bg-primary-800 sticky top-0 z-50'
+            'py-2 border-b border-neutral-200 dark:border-neutral-600  flex justify-between items-center space-x-2',
+            'bg-neutral-100 dark:bg-neutral-800 sticky top-0 z-50'
           )}
         >
           <h2 id={titleId} className="text-lg font-bold dark:text-neutral-50">

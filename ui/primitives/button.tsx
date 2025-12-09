@@ -29,19 +29,19 @@ const variantColorsClasses: Record<TVariant, string> = {
   ),
   secondary: cn(
     'bg-primary-100 hover:bg-primary-200 border border-primary-200 dark:border-primary-500 text-primary-950',
-    'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-neutral-100'
+    'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-primary-100'
   ),
   white: cn(
-    'bg-white hover:bg-primary-100 border border-primary-200 dark:border-primary-700 text-primary-950',
-    'dark:bg-primary-900 dark:hover:bg-primary-500 dark:text-neutral-100'
+    'bg-white hover:bg-neutral-100 border border-neutral-200 dark:border-neutral-700 text-neutral-950',
+    'dark:bg-neutral-900 dark:hover:bg-neutral-500 dark:text-neutral-100'
   ),
   dashed: cn(
-    'hover:bg-white text-primary-500 border-2 border-dashed border-primary-200 dark:border-primary-500',
-    'dark:bg-primary-600 dark:hover:bg-primary-500 dark:text-neutral-100'
+    'hover:bg-white text-neutral-500 border-2 border-dashed border-neutral-200 dark:border-neutral-500',
+    'dark:bg-neutral-600 dark:hover:bg-neutral-500 dark:text-neutral-100'
   ),
   ghost: cn(
-    'text-primary-950 hover:bg-primary-100 border border-transparent',
-    'dark:hover:bg-primary-500 dark:text-neutral-100'
+    'text-neutral-950 hover:bg-neutral-100 border border-transparent',
+    'dark:hover:bg-neutral-500 dark:text-neutral-100'
   ),
   red: cn(
     'bg-red-50 hover:bg-red-200 text-red-800 border border-red-100 dark:border-red-300',

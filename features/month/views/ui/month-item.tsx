@@ -16,7 +16,7 @@ export const MonthItem: React.FC<IProps> = ({ amount, description, title }) => {
     <div className="flex justify-between">
       <div className="w-[70%]">
         <div className="font-medium">{title}</div>
-        <div className="text-primary-500 text-sm">{description}</div>
+        <div className="text-neutral-500 text-sm">{description}</div>
       </div>
       <div className="text-nowrap">{formatCurrency(amount, currencyLabel)}</div>
     </div>
